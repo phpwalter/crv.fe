@@ -1,0 +1,49 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/cards.njk" import showCard, genreCard %}
+
+{% block preload %}
+  <link rel="preload" as="image" imagesrcset="{{ home.hero.srcset }}" imagesizes="{{ home.hero.sizes }}" fetchpriority="high">
+{% endblock %}
+
+{% block main %}
+<section class="hero" aria-labelledby="hero-title">
+  {# The title lettering is part of the art: the image is the heading. #}
+  <h1 id="hero-title" class="hero__title">
+    <img src="{{ home.hero.src }}" srcset="{{ home.hero.srcset }}" sizes="{{ home.hero.sizes }}"
+         width="{{ home.hero.width }}" height="{{ home.hero.height }}" alt="{{ home.hero.alt }}" fetchpriority="high">
+  </h1>
+  <div class="hero__text">
+    <p class="hero__subtitle">{{ home.subtitle }}</p>
+    <p class="hero__intro">{{ home.intro }}</p>
+  </div>
+  <a class="hero__cta" href="/shows/">Explore the Archive <span aria-hidden="true">→</span></a>
+</section>
+
+<ul class="stats" aria-label="The collection">
+  {% for s in home.stats %}
+  <li><strong>{{ s.value }}</strong> <span>{{ s.label }}</span></li>
+  {% endfor %}
+</ul>
+
+<section class="shelf" aria-labelledby="featured-title">
+  <div class="shelf__head">
+    <h2 id="featured-title">Featured Radio Programs</h2>
+    <span class="shelf__rule" aria-hidden="true"></span>
+    <a class="shelf__more" href="/shows/">Browse all shows <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="grid grid--shows">
+    {% for show in home.shows %}{{ showCard(show) }}{% endfor %}
+  </ul>
+</section>
+
+<section class="shelf" aria-labelledby="genres-title">
+  <div class="shelf__head">
+    <h2 id="genres-title">Explore by Genre</h2>
+    <span class="shelf__rule" aria-hidden="true"></span>
+    <a class="shelf__more" href="/genre/">View all genres <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="grid grid--genres">
+    {% for genre in home.genres %}{{ genreCard(genre) }}{% endfor %}
+  </ul>
+</section>
+{% endblock %}
