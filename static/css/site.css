@@ -1,0 +1,409 @@
+/* Classic Radio Vault — site styles
+   Desktop and tablet first. Phone art and layout come later (see ARCHITECTURE.md). */
+
+/* ---------- Fonts (self-hosted, SIL OFL — see fonts/EB-Garamond-OFL.txt) ---------- */
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/eb-garamond-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/eb-garamond-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/eb-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/eb-garamond-latin-700-normal.woff2") format("woff2"); }
+
+/* ---------- Design tokens ---------- */
+:root {
+  --red-950: #240203;
+  --red-900: #3a0508;
+  --red-700: #8c1416;
+  --red-600: #a11c1c;
+  --gold-200: #fbe7b5;
+  --gold-300: #f4cf7e;
+  --gold-500: #e2a237;
+  --gold-700: #b8741d;
+  --cream: #fbeccb;
+  --parchment: #f2dfb8;
+  --parchment-dark: #e6c98f;
+  --ink: #163b4c;
+  --ink-soft: #2d4c5a;
+
+  --gold-line: linear-gradient(90deg, var(--gold-700), var(--gold-300) 50%, var(--gold-700));
+  --font: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+
+  --page-w: 1680px;
+  --gutter: 20px;
+
+  /* Header: the bar image is 143px tall at source (gold edge at ~99px, tab to 119px). */
+  --hdr-h: 130px;                              /* rendered height of the whole bar image  */
+  --hdr-bar: calc(var(--hdr-h) * 90 / 143);    /* the bar itself, down to the gold edge   */
+  --hdr-left-w: calc(var(--hdr-h) * 470 / 143);/* fixed left piece (tab + curve)           */
+  --ftr-h: 84px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html {
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(255, 248, 228, .7), transparent 900px),
+    linear-gradient(var(--parchment), var(--parchment-dark)) var(--parchment-dark);
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 100;
+  background: var(--red-900); color: var(--cream); padding: .5rem 1rem; border: 1px solid var(--gold-500);
+}
+.skip-link:focus { top: 1rem; }
+
+.site-main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: calc(var(--page-w) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 14px var(--gutter) 28px;
+}
+
+/* ---------- Art Deco lines (shared) ---------- */
+/* Double horizontal rule centred on y = 53px / 58px of the 90px header bar. */
+.deco-run {
+  flex: 1 1 0;
+  min-width: 12px;
+  align-self: stretch;
+  background:
+    var(--gold-line) 0 53px / 100% 1.5px no-repeat,
+    var(--gold-line) 0 58px / 100% 1.5px no-repeat;
+}
+.deco-run--short { flex: 0 0 22px; }
+.deco-step { flex: 0 0 30px; align-self: stretch; height: auto; overflow: visible; }
+.deco-step path { fill: none; stroke: var(--gold-500); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+/* End caps: three short verticals plus the start of the double rule. */
+.deco-cap {
+  flex: 0 0 clamp(40px, 4.5vw, 80px);
+  align-self: stretch;
+  background:
+    linear-gradient(var(--gold-500), var(--gold-500)) 14px 36px / 1.5px calc(100% - 36px) no-repeat,
+    linear-gradient(var(--gold-500), var(--gold-500)) 20px 40px / 1.5px calc(100% - 40px) no-repeat,
+    linear-gradient(var(--gold-500), var(--gold-500)) 26px 44px / 1.5px calc(100% - 44px) no-repeat,
+    var(--gold-line) 26px 53px / 100% 1.5px no-repeat,
+    var(--gold-line) 26px 58px / 100% 1.5px no-repeat;
+}
+.deco-cap--right { transform: scaleX(-1); }
+.site-header .deco-cap--left { flex-basis: 80px; }   /* fixed: keeps the logo over the tab */
+
+/* ---------- Header ---------- */
+.site-header {
+  position: relative;
+  z-index: 10;
+  height: var(--hdr-h);
+  margin-bottom: calc(var(--hdr-bar) - var(--hdr-h));   /* the tab overhangs the page */
+  pointer-events: none;                                  /* clicks pass through the transparent tab area */
+  background-image: var(--hdr-left), var(--hdr-fill);
+  background-repeat: no-repeat, no-repeat;
+  background-position: left top, var(--hdr-left-w) top;
+  background-size: var(--hdr-left-w) 100%, calc(100% - var(--hdr-left-w)) 100%;
+  filter: drop-shadow(0 4px 5px rgba(40, 10, 0, .45));
+}
+.site-header__inner {
+  height: var(--hdr-bar);
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+.site-logo {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin: 7px 6px 0 6px;
+}
+.site-logo img { height: clamp(66px, 5.6vw, 84px); width: auto; }
+
+.site-nav ul { display: flex; gap: clamp(.8rem, 1.6vw, 2.6rem); padding: 0 .4rem; }
+.site-nav {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding-bottom: 6px;
+  background:
+    var(--gold-line) 0 81px / 100% 1.5px no-repeat,
+    var(--gold-line) 0 86px / 100% 1.5px no-repeat;
+}
+.site-nav a {
+  position: relative;
+  display: block;
+  padding: .3rem .1rem;
+  color: var(--cream);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: clamp(15px, 1.28vw, 19px);
+  letter-spacing: .05em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+  white-space: nowrap;
+}
+.site-nav a::after {
+  content: "";
+  position: absolute; left: -10%; right: -10%; bottom: -3px;
+  height: 5px;
+  border-top: 1.5px solid var(--gold-500);
+  border-bottom: 1.5px solid var(--gold-500);
+  opacity: 0;
+  transition: opacity .15s;
+}
+.site-nav a:hover { color: var(--gold-200); }
+.site-nav a:hover::after { opacity: .55; }
+.site-nav a[aria-current="page"] { color: var(--gold-300); }
+.site-nav a[aria-current="page"]::after { opacity: 1; }
+
+.site-search {
+  flex: 0 1 clamp(260px, 20vw, 380px);
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  border: 1.5px solid var(--gold-200);
+  border-radius: 7px;
+  background: rgba(20, 2, 3, .55);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .4);
+}
+.site-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 .8rem;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  font: 400 clamp(16px, 1.28vw, 19px)/1 var(--font);
+}
+.site-search input::placeholder { color: rgba(251, 236, 203, .8); }
+.site-search input:focus { outline: none; }
+.site-search:focus-within { border-color: var(--gold-300); box-shadow: 0 0 0 2px rgba(226, 162, 55, .5); }
+.site-search button {
+  flex: 0 0 42px; height: 100%;
+  border: 0; background: transparent; cursor: pointer; color: var(--gold-300);
+}
+.site-search button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  flex-shrink: 0;
+  height: var(--ftr-h);
+  background: var(--ftr-bg) center / 100% 100% no-repeat, var(--red-950);
+  color: var(--cream);
+}
+.site-footer__inner {
+  height: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr auto;
+  align-items: center;
+  column-gap: 1.5rem;
+}
+.site-footer .deco-cap { flex: none; width: clamp(40px, 4.5vw, 80px); height: 100%; }
+.site-footer .deco-cap {
+  background:
+    linear-gradient(var(--gold-500), var(--gold-500)) 14px 4px / 1.5px 38px no-repeat,
+    linear-gradient(var(--gold-500), var(--gold-500)) 20px 4px / 1.5px 34px no-repeat,
+    linear-gradient(var(--gold-500), var(--gold-500)) 26px 4px / 1.5px 30px no-repeat,
+    var(--gold-line) 26px 32px / 100% 1.5px no-repeat,
+    var(--gold-line) 26px 37px / 100% 1.5px no-repeat;
+}
+.footer-nav ul { display: flex; align-items: center; }
+.footer-nav li + li::before {
+  content: "";
+  display: inline-block;
+  width: 1.5px; height: 1.1em;
+  margin: 0 1.1rem;
+  vertical-align: -0.15em;
+  background: var(--gold-500);
+}
+.footer-nav a { color: var(--cream); text-decoration: none; font-size: 19px; }
+.footer-nav a:hover { color: var(--gold-300); text-decoration: underline; text-underline-offset: 4px; }
+
+.social { display: flex; gap: 16px; }
+.social a {
+  display: grid; place-items: center;
+  width: 42px; height: 42px;
+  border: 1.5px solid var(--gold-500);
+  border-radius: 50%;
+  color: var(--gold-500);
+  transition: color .15s, border-color .15s, background-color .15s;
+}
+.social a:hover { color: var(--gold-200); border-color: var(--gold-200); background: rgba(226, 162, 55, .12); }
+.social .icon { width: 22px; height: 22px; fill: currentColor; }
+
+.copyright { margin: 0; justify-self: end; text-align: left; font-size: 15px; line-height: 1.3; }
+
+/* ---------- Hero ---------- */
+/* Text sits on the empty areas of the art, positioned in % of the image and
+   sized in container units (cqw) so it scales with the image. */
+.hero {
+  position: relative;
+  container-type: inline-size;
+  container-name: hero;
+}
+.hero__title { margin: 0; }
+.hero__title img { width: 100%; }
+
+.hero__text {
+  position: absolute;
+  left: 9.6%;
+  top: 58.2%;
+  width: 31%;
+  height: 20.6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.hero__subtitle {
+  margin: 0 0 .3em;
+  font-style: italic;
+  font-size: 1.38cqw;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.hero__intro {
+  margin: 0;
+  font-size: 0.98cqw;
+  line-height: 1.22;
+  color: var(--ink-soft);
+}
+.hero__cta {
+  position: absolute;
+  left: 12.94%;
+  top: 80%;
+  width: 24.5%;
+  height: 12.3%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  color: var(--gold-200);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 1.32cqw;
+  letter-spacing: .12em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+  border-radius: 4px;
+  transition: color .15s, box-shadow .15s;
+}
+.hero__cta:hover { color: #fff; box-shadow: 0 0 14px rgba(244, 207, 126, .55); }
+
+/* Narrow (tablet portrait): text moves under the art. Phone art comes later. */
+@container hero (max-width: 1000px) {
+  .hero__text, .hero__cta { position: static; width: auto; height: auto; }
+  .hero__text { padding: 1rem 1rem .5rem; }
+  .hero__subtitle { font-size: 1.35rem; }
+  .hero__intro { font-size: 1.05rem; max-width: 42em; margin: 0 auto; }
+  .hero__cta {
+    width: fit-content; margin: .5rem auto 0; padding: .6rem 1.6rem; font-size: 1rem;
+    background: linear-gradient(var(--red-700), var(--red-900));
+    border: 1.5px solid var(--gold-500);
+  }
+}
+
+/* ---------- Stats strip ---------- */
+.stats {
+  display: flex;
+  align-items: center;
+  margin: 18px 0 6px;
+  text-align: center;
+}
+.stats::before, .stats::after {
+  content: "";
+  flex: 1 1 0;
+  max-width: 160px;
+  height: 1.5px;
+  background: var(--gold-line);
+}
+.stats li {
+  flex: 1 1 0;
+  padding: 0 1rem;
+  line-height: 1.05;
+}
+.stats li + li { border-left: 1.5px solid var(--gold-700); }
+.stats strong {
+  display: block;
+  font-size: 2.3rem;
+  font-weight: 500;
+  color: var(--red-600);
+}
+.stats span {
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ---------- Shelves (section heading + card grid) ---------- */
+.shelf { margin-top: 16px; }
+.shelf__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 10px;
+}
+.shelf__head h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--red-600);
+  white-space: nowrap;
+}
+.shelf__rule { flex: 1; height: 1.5px; background: var(--gold-line); }
+.shelf__more {
+  color: var(--red-600);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.shelf__more:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.grid { display: grid; gap: 14px; }
+.grid--shows { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.grid--genres { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) {
+  .grid--shows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid--genres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.card a {
+  display: block;
+  border-radius: 8px;
+  transition: transform .15s ease, filter .15s ease;
+}
+.card img { width: 100%; object-fit: cover; }
+.card--show img { aspect-ratio: 5 / 4; }
+.card--genre img { aspect-ratio: 4 / 1; }
+.card a:hover, .card a:focus-visible {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 6px 10px rgba(80, 30, 0, .45)) drop-shadow(0 0 6px rgba(244, 207, 126, .6));
+}
+@media (prefers-reduced-motion: reduce) {
+  .card a, .site-nav a::after, .hero__cta { transition: none; }
+  .card a:hover { transform: none; }
+}

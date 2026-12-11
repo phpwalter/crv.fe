@@ -1,0 +1,26 @@
+{% from "partials/icons.njk" import socialIcon %}
+<footer class="site-footer" style="--ftr-bg: url('{{ images.footerBar }}');">
+  <div class="site-footer__inner">
+    <span class="deco-cap deco-cap--left" aria-hidden="true"></span>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <ul>
+        {% for item in footerNav %}
+        <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    {% if social.length %}
+    <ul class="social">
+      {% for s in social %}
+      <li><a href="{{ s.url }}" rel="me noopener" aria-label="{{ site.name }} on {{ s.name }}">{{ socialIcon(s.key) }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <p class="copyright">© {{ site.year }} {{ site.name }}<br>All rights reserved.</p>
+
+    <span class="deco-cap deco-cap--right" aria-hidden="true"></span>
+  </div>
+</footer>
