@@ -30,11 +30,19 @@
   --page-w: 1680px;
   --gutter: 20px;
 
-  /* Header: the bar image is 143px tall at source (gold edge at ~99px, tab to 119px). */
-  --hdr-h: 130px;                              /* rendered height of the whole bar image  */
-  --hdr-bar: calc(var(--hdr-h) * 90 / 143);    /* the bar itself, down to the gold edge   */
-  --hdr-left-w: calc(var(--hdr-h) * 470 / 143);/* fixed left piece (tab + curve)           */
+  /* Header: the bar image is 143px tall at source; its gold edge starts at 94px
+     and the logo tab reaches 119px. Rendered at 131px, the gold edge starts at 86px. */
+  --hdr-h: 131px;                               /* rendered height of the whole bar image   */
+  --hdr-bar: 86px;                              /* the bar down to the top of its gold edge */
+  --hdr-left-w: calc(var(--hdr-h) * 470 / 143); /* fixed left piece (tab + curve)           */
   --ftr-h: 84px;
+
+  /* Art Deco line positions, measured from the top of the header bar.
+     Every line piece uses these, so they always meet. */
+  --line-hi: 41px;     /* upper double line: level with the menu text and search box */
+  --line-lo: 71px;     /* lower double line: under the menu */
+  --line-gap: 5px;     /* distance between the two lines of a pair */
+  --line-w: 1.5px;
 }
 
 /* ---------- Base ---------- */
@@ -80,32 +88,36 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 /* ---------- Art Deco lines (shared) ---------- */
-/* Double horizontal rule centred on y = 53px / 58px of the 90px header bar. */
+/* Horizontal double line at the upper level. Stretches. */
 .deco-run {
   flex: 1 1 0;
   min-width: 12px;
   align-self: stretch;
   background:
-    var(--gold-line) 0 53px / 100% 1.5px no-repeat,
-    var(--gold-line) 0 58px / 100% 1.5px no-repeat;
+    var(--gold-line) 0 var(--line-hi) / 100% var(--line-w) no-repeat,
+    var(--gold-line) 0 calc(var(--line-hi) + var(--line-gap)) / 100% var(--line-w) no-repeat;
 }
 .deco-run--short { flex: 0 0 22px; }
-.deco-step { flex: 0 0 30px; align-self: stretch; height: auto; overflow: visible; }
-.deco-step path { fill: none; stroke: var(--gold-500); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 
-/* End caps: three short verticals plus the start of the double rule. */
+/* Angled pieces joining the upper and lower levels. Drawn 1:1 in a box exactly
+   as tall as the bar (viewBox height = --hdr-bar), so their ends land on the lines. */
+.deco-step { flex: 0 0 30px; width: 30px; height: var(--hdr-bar); align-self: flex-start; overflow: visible; }
+.deco-step path { fill: none; stroke: var(--gold-500); stroke-width: 1.5; }
+
+/* End caps: three verticals running down to the bar's edge, plus the start of the
+   upper double line. The right cap is the left one mirrored; the footer flips both. */
 .deco-cap {
-  flex: 0 0 clamp(40px, 4.5vw, 80px);
+  flex: 0 0 80px;
+  width: 80px;
   align-self: stretch;
   background:
-    linear-gradient(var(--gold-500), var(--gold-500)) 14px 36px / 1.5px calc(100% - 36px) no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 20px 40px / 1.5px calc(100% - 40px) no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 26px 44px / 1.5px calc(100% - 44px) no-repeat,
-    var(--gold-line) 26px 53px / 100% 1.5px no-repeat,
-    var(--gold-line) 26px 58px / 100% 1.5px no-repeat;
+    linear-gradient(var(--gold-500), var(--gold-500)) 14px calc(var(--line-hi) - 17px) / var(--line-w) 100% no-repeat,
+    linear-gradient(var(--gold-500), var(--gold-500)) 20px calc(var(--line-hi) - 13px) / var(--line-w) 100% no-repeat,
+    linear-gradient(var(--gold-500), var(--gold-500)) 26px calc(var(--line-hi) - 9px) / var(--line-w) 100% no-repeat,
+    var(--gold-line) 26px var(--line-hi) / 100% var(--line-w) no-repeat,
+    var(--gold-line) 26px calc(var(--line-hi) + var(--line-gap)) / 100% var(--line-w) no-repeat;
 }
 .deco-cap--right { transform: scaleX(-1); }
-.site-header .deco-cap--left { flex-basis: 80px; }   /* fixed: keeps the logo over the tab */
 
 /* ---------- Header ---------- */
 .site-header {
@@ -138,10 +150,9 @@ ul { list-style: none; margin: 0; padding: 0; }
   align-self: stretch;
   display: flex;
   align-items: center;
-  padding-bottom: 6px;
   background:
-    var(--gold-line) 0 81px / 100% 1.5px no-repeat,
-    var(--gold-line) 0 86px / 100% 1.5px no-repeat;
+    var(--gold-line) 0 var(--line-lo) / 100% var(--line-w) no-repeat,
+    var(--gold-line) 0 calc(var(--line-lo) + var(--line-gap)) / 100% var(--line-w) no-repeat;
 }
 .site-nav a {
   position: relative;
@@ -158,10 +169,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .site-nav a::after {
   content: "";
-  position: absolute; left: -10%; right: -10%; bottom: -3px;
-  height: 5px;
-  border-top: 1.5px solid var(--gold-500);
-  border-bottom: 1.5px solid var(--gold-500);
+  position: absolute; left: -8%; right: -8%; bottom: 0;
+  height: 0;
+  border-top: 2px solid var(--gold-500);
   opacity: 0;
   transition: opacity .15s;
 }
@@ -214,15 +224,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   align-items: center;
   column-gap: 1.5rem;
 }
-.site-footer .deco-cap { flex: none; width: clamp(40px, 4.5vw, 80px); height: 100%; }
-.site-footer .deco-cap {
-  background:
-    linear-gradient(var(--gold-500), var(--gold-500)) 14px 4px / 1.5px 38px no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 20px 4px / 1.5px 34px no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 26px 4px / 1.5px 30px no-repeat,
-    var(--gold-line) 26px 32px / 100% 1.5px no-repeat,
-    var(--gold-line) 26px 37px / 100% 1.5px no-repeat;
-}
+.site-footer .deco-cap--left { transform: scaleY(-1); }
+.site-footer .deco-cap--right { transform: scale(-1, -1); }
 .footer-nav ul { display: flex; align-items: center; }
 .footer-nav li + li::before {
   content: "";

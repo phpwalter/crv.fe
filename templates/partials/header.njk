@@ -12,8 +12,9 @@
     </a>
 
     <span class="deco-run" aria-hidden="true"></span>
-    <svg class="deco-step deco-step--down" viewBox="0 0 30 90" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 53 L6 53 L28 81 L30 81 M0 58 L4 58 L26 86 L30 86" />
+    {# Step down from the upper lines (y 41/46) to the lower lines (y 71/76): same coordinates as --line-hi/--line-lo. #}
+    <svg class="deco-step deco-step--down" viewBox="0 0 30 86" aria-hidden="true">
+      <path d="M0 41.75 H6 L30 71.75 M0 46.75 H2 L26 76.75 H30" />
     </svg>
 
     <nav class="site-nav" aria-label="Main">
@@ -24,10 +25,10 @@
       </ul>
     </nav>
 
-    <svg class="deco-step deco-step--up" viewBox="0 0 30 90" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 81 L2 81 L24 53 L30 53 M0 86 L4 86 L26 58 L30 58" />
+    <svg class="deco-step deco-step--up" viewBox="0 0 30 86" aria-hidden="true">
+      <path d="M0 71.75 L24 41.75 H30 M0 76.75 H4 L28 46.75 H30" />
     </svg>
-    <span class="deco-run deco-run--short" aria-hidden="true"></span>
+    <span class="deco-run" aria-hidden="true"></span>
 
     <form class="site-search" role="search" action="/search/" method="get">
       <label class="visually-hidden" for="site-search-q">Search shows or episodes</label>
@@ -37,7 +38,7 @@
       </button>
     </form>
 
-    <span class="deco-run" aria-hidden="true"></span>
+    <span class="deco-run deco-run--short" aria-hidden="true"></span>
     <span class="deco-cap deco-cap--right" aria-hidden="true"></span>
   </div>
 </header>
