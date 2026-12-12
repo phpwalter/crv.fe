@@ -415,12 +415,20 @@ ul { list-style: none; margin: 0; padding: 0; }
   filter: drop-shadow(0 1px 1px rgba(60, 25, 0, .35)) drop-shadow(0 4px 6px rgba(60, 25, 0, .30));
   transition: transform .15s ease, filter .15s ease;
 }
+.card picture { display: block; }
 .card img { width: 100%; object-fit: cover; }
 .card--show img { aspect-ratio: 5 / 4; }
 .card--genre img { aspect-ratio: 4 / 1; }
 .card a:hover, .card a:focus-visible {
   transform: translateY(-3px);
   filter: drop-shadow(0 2px 2px rgba(60, 25, 0, .35)) drop-shadow(0 9px 12px rgba(60, 25, 0, .38)) drop-shadow(0 0 6px rgba(244, 207, 126, .55));
+}
+/* Narrow screens: show cards stack one per row using their wide "-mobile" art
+   (MOBILE_MAX in crv.gen/src/images/cards.js). Cards without mobile art keep
+   their regular shape. */
+@media (max-width: 700px) {
+  .grid--shows { grid-template-columns: minmax(0, 1fr); }
+  .card--show img { aspect-ratio: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card a, .site-nav a::after, .hero__cta { transition: none; }

@@ -5,8 +5,15 @@
 {% macro showCard(show, loading='lazy') %}
 <li class="card card--show">
   <a href="/shows/{{ show.slug }}/">
-    <img src="{{ show.img.src }}" srcset="{{ show.img.srcset }}" sizes="{{ show.img.sizes }}"
-         width="{{ show.img.width }}" height="{{ show.img.height }}" alt="{{ show.alt }}" loading="{{ loading }}" decoding="async">
+    <picture>
+      {% if show.img.mobile %}
+      {# Narrow screens: the wide version of the same card (same lettering, same alt text). #}
+      <source media="{{ show.img.mobile.media }}" srcset="{{ show.img.mobile.srcset }}" sizes="{{ show.img.mobile.sizes }}"
+              width="{{ show.img.mobile.width }}" height="{{ show.img.mobile.height }}">
+      {% endif %}
+      <img src="{{ show.img.src }}" srcset="{{ show.img.srcset }}" sizes="{{ show.img.sizes }}"
+           width="{{ show.img.width }}" height="{{ show.img.height }}" alt="{{ show.alt }}" loading="{{ loading }}" decoding="async">
+    </picture>
   </a>
 </li>
 {% endmacro %}
