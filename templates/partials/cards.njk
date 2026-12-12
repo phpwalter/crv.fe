@@ -2,10 +2,18 @@
   Cards: the art carries the lettering, so the alt text repeats it word for
   word and doubles as the link's anchor text. No captions.
 #}
-{% macro showCard(show, loading='lazy') %}
-<li class="card card--show" data-sort-title="{{ show.sortKey }}" data-sort-year="{{ show.firstYear or 9999 }}">
+{#
+  showCard(show)           regular 5:4 card (wide "-mobile" art on narrow screens)
+  showCard(show, 'lazy', true)   wide card at every size, for 4-across lists
+#}
+{% macro showCard(show, loading='lazy', wide=false) %}
+<li class="card card--show{% if wide %} card--wide{% endif %}" data-sort-title="{{ show.sortKey }}" data-sort-year="{{ show.firstYear or 9999 }}">
   <a href="/shows/{{ show.slug }}/">
-    {% if show.img %}
+    {% if show.img and wide and show.img.mobile %}
+    <img src="{{ show.img.mobile.src }}" srcset="{{ show.img.mobile.srcset }}"
+         sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1100px) calc(50vw - 30px), 410px"
+         width="{{ show.img.mobile.width }}" height="{{ show.img.mobile.height }}" alt="{{ show.alt }}" loading="{{ loading }}" decoding="async">
+    {% elif show.img %}
     <picture>
       {% if show.img.mobile %}
       {# Narrow screens: the wide version of the same card (same lettering, same alt text). #}

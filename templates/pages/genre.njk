@@ -40,8 +40,8 @@
     {% endif %}
   </div>
   {% if shows.length %}
-  <ul class="grid grid--shows" id="genre-shows">
-    {% for show in shows %}{{ showCard(show, 'eager' if loop.index <= 6 else 'lazy') }}{% endfor %}
+  <ul class="grid grid--shows-wide" id="genre-shows">
+    {% for show in shows %}{{ showCard(show, 'eager' if loop.index <= 8 else 'lazy', true) }}{% endfor %}
   </ul>
   {% else %}
   <p class="empty">{{ genre.name }} shows are being added to the collection. Check back soon.</p>
