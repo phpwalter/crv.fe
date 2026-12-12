@@ -28,6 +28,7 @@
   --font: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
 
   --page-w: 1680px;
+  --page-min: 880px;   /* phone layout comes later (see ARCHITECTURE.md) */
   --gutter: 20px;
 
   /* Header: the bar image is 143px tall at source; its gold edge starts at 94px
@@ -56,6 +57,7 @@ html {
 }
 body {
   margin: 0;
+  min-width: var(--page-min);      /* the layout never changes below this; narrower windows scroll */
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -235,7 +237,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   vertical-align: -0.15em;
   background: var(--gold-500);
 }
-.footer-nav a { color: var(--cream); text-decoration: none; font-size: 19px; }
+.footer-nav a { color: var(--cream); text-decoration: none; font-size: 19px; white-space: nowrap; }
 .footer-nav a:hover { color: var(--gold-300); text-decoration: underline; text-underline-offset: 4px; }
 
 .social { display: flex; gap: 16px; }
@@ -250,7 +252,34 @@ ul { list-style: none; margin: 0; padding: 0; }
 .social a:hover { color: var(--gold-200); border-color: var(--gold-200); background: rgba(226, 162, 55, .12); }
 .social .icon { width: 22px; height: 22px; fill: currentColor; }
 
-.copyright { margin: 0; justify-self: end; text-align: left; font-size: 15px; line-height: 1.3; }
+.copyright { margin: 0; justify-self: end; text-align: left; font-size: 15px; line-height: 1.3; white-space: nowrap; }
+
+/* ---------- Header and footer, 880–1100px ---------- */
+@media (max-width: 1100px) {
+  .site-logo img { height: 56px; margin-top: 4px; }
+  .site-nav ul { gap: .7rem; padding: 0 .2rem; }
+  .site-nav a { font-size: 14px; letter-spacing: .04em; }
+  .site-search { flex-basis: 170px; min-width: 150px; height: 38px; }
+  .site-search input { font-size: 15px; padding: 0 .5rem; }
+  .site-search button { flex-basis: 34px; }
+  .site-header .deco-run--short { flex-basis: 10px; }
+  .deco-cap--right { flex-basis: 40px; width: 40px; }
+
+  .site-footer__inner { column-gap: .9rem; }
+  .site-footer .deco-cap { flex-basis: 40px; width: 40px; }
+  .footer-nav li + li::before { margin: 0 .6rem; }
+  .footer-nav a { font-size: 16px; }
+  .social { gap: 10px; }
+  .social a { width: 34px; height: 34px; }
+  .social .icon { width: 18px; height: 18px; }
+  .copyright { font-size: 13px; }
+}
+
+@media (max-width: 960px) {
+  .site-logo img { height: 52px; }
+  .site-nav ul { gap: .55rem; }
+  .site-search { flex-basis: 150px; min-width: 132px; }
+}
 
 /* ---------- Hero ---------- */
 /* Text sits on the empty areas of the art, positioned in % of the image and
@@ -361,14 +390,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   text-transform: uppercase;
   color: var(--ink);
 }
-@media (max-width: 640px) {
-  .stats { display: grid; grid-template-columns: 1fr 1fr; row-gap: 14px; }
-  .stats::before, .stats::after { display: none; }
-  .stats li { border-left: 0 !important; }
-  .stats li:nth-child(even) { border-left: 1.5px solid var(--gold-700) !important; }
-  .stats strong { font-size: 1.6rem; }
-  .stats span { font-size: .7rem; }
-}
 
 /* ---------- Shelves (section heading + card grid) ---------- */
 .shelf { margin-top: 16px; }
@@ -406,7 +427,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 .grid--shows-wide { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .card--show.card--wide img, .card--show.card--wide .card__text { aspect-ratio: 2.84 / 1; }
 @media (max-width: 1100px) { .grid--shows-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 700px)  { .grid--shows-wide { grid-template-columns: minmax(0, 1fr); } }
 
 @media (max-width: 1100px) {
   .grid--shows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -428,13 +448,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 .card a:hover, .card a:focus-visible {
   transform: translateY(-3px);
   filter: drop-shadow(0 2px 2px rgba(60, 25, 0, .35)) drop-shadow(0 9px 12px rgba(60, 25, 0, .38)) drop-shadow(0 0 6px rgba(244, 207, 126, .55));
-}
-/* Narrow screens: show cards stack one per row using their wide "-mobile" art
-   (MOBILE_MAX in crv.gen/src/images/cards.js). Cards without mobile art keep
-   their regular shape. */
-@media (max-width: 700px) {
-  .grid--shows { grid-template-columns: minmax(0, 1fr); }
-  .card--show img { aspect-ratio: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card a, .site-nav a::after, .hero__cta { transition: none; }
@@ -507,7 +520,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* All-genres page: three across */
 .grid--genre-index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 1100px) { .grid--genre-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 700px) { .grid--genre-index { grid-template-columns: minmax(0, 1fr); } }
 
 /* Text card: a show or genre without card art yet */
 .card__text {
@@ -527,4 +539,3 @@ ul { list-style: none; margin: 0; padding: 0; }
 .card--genre .card__text { aspect-ratio: 4 / 1; }
 .card__title { font-size: clamp(1.1rem, 1.6vw, 1.6rem); font-weight: 600; line-height: 1.15; color: var(--red-700); }
 .card__years { font-size: .9rem; font-weight: 600; letter-spacing: .1em; color: var(--ink); }
-@media (max-width: 700px) { .card--show .card__text { aspect-ratio: 2.84 / 1; } }

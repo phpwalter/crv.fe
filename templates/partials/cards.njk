@@ -11,11 +11,11 @@
   <a href="/shows/{{ show.slug }}/">
     {% if show.img and wide and show.img.mobile %}
     <img src="{{ show.img.mobile.src }}" srcset="{{ show.img.mobile.srcset }}"
-         sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1100px) calc(50vw - 30px), 410px"
+         sizes="(max-width: 1100px) calc(50vw - 30px), 410px"
          width="{{ show.img.mobile.width }}" height="{{ show.img.mobile.height }}" alt="{{ show.alt }}" loading="{{ loading }}" decoding="async">
     {% elif show.img %}
     <picture>
-      {% if show.img.mobile %}
+      {% if show.img.mobile and show.img.mobile.media %}
       {# Narrow screens: the wide version of the same card (same lettering, same alt text). #}
       <source media="{{ show.img.mobile.media }}" srcset="{{ show.img.mobile.srcset }}" sizes="{{ show.img.mobile.sizes }}"
               width="{{ show.img.mobile.width }}" height="{{ show.img.mobile.height }}">
