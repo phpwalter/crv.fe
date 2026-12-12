@@ -1,0 +1,67 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/cards.njk" import showCard, genreCard %}
+
+{% block preload %}
+{% if genre.banner %}
+  <link rel="preload" as="image" imagesrcset="{{ genre.banner.srcset }}" imagesizes="{{ genre.banner.sizes }}" fetchpriority="high">
+{% endif %}
+{% endblock %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+<header class="genre-head">
+  {% if genre.banner %}
+  {# The banner's lettering is the genre name: the image is the heading. #}
+  <h1 class="genre-banner">
+    <img src="{{ genre.banner.src }}" srcset="{{ genre.banner.srcset }}" sizes="{{ genre.banner.sizes }}"
+         width="{{ genre.banner.width }}" height="{{ genre.banner.height }}" alt="{{ genre.alt }}" fetchpriority="high">
+  </h1>
+  {% else %}
+  <h1 class="page-title">{{ genre.name }}</h1>
+  {% endif %}
+  {% if genre.intro %}<p class="genre-intro">{{ genre.intro }}</p>{% endif %}
+  {% if genre.summary %}<p class="genre-summary">{{ genre.summary }}</p>{% endif %}
+</header>
+
+<section class="shelf" aria-labelledby="shows-title">
+  <div class="shelf__head">
+    <h2 id="shows-title">{{ genre.name }} Shows</h2>
+    <span class="shelf__rule" aria-hidden="true"></span>
+    {% if shows.length > 1 %}
+    {# Shown by listings.js; without JavaScript the list stays A–Z. #}
+    <div class="sort" data-sort-for="genre-shows" hidden>
+      <span class="sort__label" id="sort-label">Sort</span>
+      <div role="group" aria-labelledby="sort-label">
+        <button type="button" data-sort="title" aria-pressed="true">A–Z</button>
+        <button type="button" data-sort="year" aria-pressed="false">Years</button>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  {% if shows.length %}
+  <ul class="grid grid--shows" id="genre-shows">
+    {% for show in shows %}{{ showCard(show, 'eager' if loop.index <= 6 else 'lazy') }}{% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">{{ genre.name }} shows are being added to the collection. Check back soon.</p>
+  {% endif %}
+</section>
+
+{% if moreGenres.length %}
+<section class="shelf" aria-labelledby="more-title">
+  <div class="shelf__head">
+    <h2 id="more-title">More Genres</h2>
+    <span class="shelf__rule" aria-hidden="true"></span>
+    <a class="shelf__more" href="/genre/">View all genres <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="grid grid--genres">
+    {% for g in moreGenres %}{{ genreCard(g) }}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ assets.js }}/listings.js" defer></script>
+{% endblock %}

@@ -3,8 +3,9 @@
   word and doubles as the link's anchor text. No captions.
 #}
 {% macro showCard(show, loading='lazy') %}
-<li class="card card--show">
+<li class="card card--show" data-sort-title="{{ show.sortKey }}" data-sort-year="{{ show.firstYear }}">
   <a href="/shows/{{ show.slug }}/">
+    {% if show.img %}
     <picture>
       {% if show.img.mobile %}
       {# Narrow screens: the wide version of the same card (same lettering, same alt text). #}
@@ -14,6 +15,13 @@
       <img src="{{ show.img.src }}" srcset="{{ show.img.srcset }}" sizes="{{ show.img.sizes }}"
            width="{{ show.img.width }}" height="{{ show.img.height }}" alt="{{ show.alt }}" loading="{{ loading }}" decoding="async">
     </picture>
+    {% else %}
+    {# No card art yet: the title and years as text, until art is added. #}
+    <span class="card__text">
+      <span class="card__title">{{ show.title }}</span>
+      <span class="card__years">{{ show.firstYear }}–{{ show.lastYear }}</span>
+    </span>
+    {% endif %}
   </a>
 </li>
 {% endmacro %}
@@ -21,8 +29,12 @@
 {% macro genreCard(genre, loading='lazy') %}
 <li class="card card--genre">
   <a href="/genre/{{ genre.slug }}/">
+    {% if genre.img %}
     <img src="{{ genre.img.src }}" srcset="{{ genre.img.srcset }}" sizes="{{ genre.img.sizes }}"
          width="{{ genre.img.width }}" height="{{ genre.img.height }}" alt="{{ genre.alt }}" loading="{{ loading }}" decoding="async">
+    {% else %}
+    <span class="card__text"><span class="card__title">{{ genre.name }}</span></span>
+    {% endif %}
   </a>
 </li>
 {% endmacro %}
