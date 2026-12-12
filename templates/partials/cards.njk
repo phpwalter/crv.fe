@@ -3,7 +3,7 @@
   word and doubles as the link's anchor text. No captions.
 #}
 {% macro showCard(show, loading='lazy') %}
-<li class="card card--show" data-sort-title="{{ show.sortKey }}" data-sort-year="{{ show.firstYear }}">
+<li class="card card--show" data-sort-title="{{ show.sortKey }}" data-sort-year="{{ show.firstYear or 9999 }}">
   <a href="/shows/{{ show.slug }}/">
     {% if show.img %}
     <picture>
@@ -19,7 +19,7 @@
     {# No card art yet: the title and years as text, until art is added. #}
     <span class="card__text">
       <span class="card__title">{{ show.title }}</span>
-      <span class="card__years">{{ show.firstYear }}–{{ show.lastYear }}</span>
+      {% if show.years %}<span class="card__years">{{ show.years }}</span>{% endif %}
     </span>
     {% endif %}
   </a>
