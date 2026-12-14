@@ -1,0 +1,174 @@
+{% extends "layouts/base.njk" %}
+
+{% block preload %}
+{% if show.img %}
+  <link rel="preload" as="image" imagesrcset="{{ show.img.srcset }}" imagesizes="(max-width: 1100px) 34vw, 440px" fetchpriority="high">
+{% endif %}
+{% endblock %}
+
+{% macro person(p) %}{% if linked.people %}<a href="/people/{{ p.slug }}/">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% endmacro %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+<article class="show">
+  <header class="show-head">
+    {% if show.img %}
+    {# The card's lettering is the title: the image is the heading (alt = the lettering, word for word). #}
+    <h1 class="show-art">
+      <img src="{{ show.img.src }}" srcset="{{ show.img.srcset }}" sizes="(max-width: 1100px) 34vw, 440px"
+           width="{{ show.img.width }}" height="{{ show.img.height }}" alt="{{ show.alt }}" fetchpriority="high">
+    </h1>
+    {% else %}
+    <div class="show-art show-art--text">
+      <h1 class="card__text">
+        <span class="card__title">{{ show.title }}</span>
+        {% if show.years %}<span class="card__years">{{ show.years }}</span>{% endif %}
+      </h1>
+    </div>
+    {% endif %}
+
+    <div class="show-about">
+      {% if show.facts.length %}
+      <dl class="facts">
+        {% for f in show.facts %}
+        <div class="facts__row">
+          <dt>{{ f.label }}</dt>
+          <dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+      {% endif %}
+
+      {% for para in show.paragraphs %}
+      <p class="show-description{% if loop.first %} show-description--lead{% endif %}">{{ para }}</p>
+      {% endfor %}
+
+      {% if show.alternateTitles.length %}
+      <p class="show-aka"><span class="label">Also known as</span> {{ show.alternateTitles | join(' · ') }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if show.runs.length %}
+  <section class="shelf" aria-labelledby="runs-title">
+    <div class="shelf__head">
+      <h2 id="runs-title">On the Air</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    <ul class="runs">
+      {% for run in show.runs %}<li>{{ run }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if cast.featured.length %}
+  <section class="shelf" aria-labelledby="cast-title">
+    <div class="shelf__head">
+      <h2 id="cast-title">Cast</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    <ul class="cast">
+      {% for p in cast.featured %}
+      <li class="cast__item">
+        {% if p.thumb %}
+        <img class="cast__photo" src="{{ p.thumb.src }}" srcset="{{ p.thumb.srcset }}" sizes="{{ p.thumb.sizes }}"
+             width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+        {% else %}
+        <span class="cast__photo cast__photo--none" aria-hidden="true"></span>
+        {% endif %}
+        <span class="cast__text">
+          <span class="cast__name">{{ person(p) }}</span>
+          {% if p.characters and p.characters.length %}<span class="cast__as">as {{ p.characters | join(', ') }}</span>
+          {% elif p.role.code != 'actor' %}<span class="cast__as">{{ p.role.name }}</span>{% endif %}
+          {% if p.line %}<span class="cast__line">{{ p.line }}</span>{% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if cast.more.length %}
+    <details class="more-cast">
+      <summary>{{ cast.more.length }} more cast members</summary>
+      <ul class="name-list">
+        {% for p in cast.more %}<li>{{ person(p) }}{% if p.characters and p.characters.length %} <span class="name-list__as">as {{ p.characters | join(', ') }}</span>{% endif %}</li>{% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if cast.crew.length %}
+  <section class="shelf" aria-labelledby="crew-title">
+    <div class="shelf__head">
+      <h2 id="crew-title">Writers &amp; Crew</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    <div class="crew">
+      {% for group in cast.crew %}
+      <div class="crew__group">
+        <h3>{{ group.role }}{% if group.people.length > 1 %}s{% endif %}</h3>
+        <ul class="name-list">
+          {% for p in group.people %}<li>{{ person(p) }}{% if p.episodes %} <span class="name-list__as">{{ p.episodes }} ep.</span>{% endif %}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if show.characters.length %}
+  <section class="shelf" aria-labelledby="characters-title">
+    <div class="shelf__head">
+      <h2 id="characters-title">Characters</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    <dl class="characters">
+      {% for ch in show.characters %}
+      <div class="characters__item">
+        <dt>{{ ch.name }}</dt>
+        {% if ch.description %}<dd>{{ ch.description }}</dd>{% endif %}
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  <section class="shelf" aria-labelledby="episodes-title">
+    <div class="shelf__head">
+      <h2 id="episodes-title">Episodes</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      {% if episodes.length %}<span class="shelf__count">{{ episodes.length }}</span>{% endif %}
+    </div>
+    {% if episodes.length %}
+    <table class="episodes">
+      <thead>
+        <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Title</th><th scope="col" class="episodes__date">Aired</th><th scope="col" class="episodes__status">Recording</th></tr>
+      </thead>
+      <tbody>
+        {% for e in episodes %}
+        <tr>
+          <td class="episodes__no">{{ e.episode_number if e.episode_number else '' }}</td>
+          <td>{% if e.href %}<a href="{{ e.href }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}{% if e.arc_title %} <span class="episodes__arc">{{ e.arc_title }}{% if e.arc_part %}, part {{ e.arc_part }}{% endif %}</span>{% endif %}</td>
+          <td class="episodes__date">{{ e.date }}</td>
+          <td class="episodes__status">{% if e.status %}<span class="status status--{{ e.recording_status | replace(' ', '-') }}">{{ e.status }}</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">The episode log for {{ show.title }} is being prepared. Check back soon.</p>
+    {% endif %}
+  </section>
+
+  {% if show.sources.length %}
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <ul>
+      {% for s in show.sources %}
+      <li>{% if s.url %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.source or s.url }}</a>{% else %}{{ s.source }}{% endif %}{% if s.notes %} <span class="sources__note">{{ s.notes }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}
