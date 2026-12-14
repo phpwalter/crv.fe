@@ -28,13 +28,22 @@
   --font: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
 
   --page-w: 1680px;
+  --page-min: 880px;   /* phone layout comes later (see ARCHITECTURE.md) */
   --gutter: 20px;
 
-  /* Header: the bar image is 143px tall at source (gold edge at ~99px, tab to 119px). */
-  --hdr-h: 130px;                              /* rendered height of the whole bar image  */
-  --hdr-bar: calc(var(--hdr-h) * 90 / 143);    /* the bar itself, down to the gold edge   */
-  --hdr-left-w: calc(var(--hdr-h) * 470 / 143);/* fixed left piece (tab + curve)           */
+  /* Header: the bar image is 143px tall at source; its gold edge starts at 94px
+     and the logo tab reaches 119px. Rendered at 131px, the gold edge starts at 86px. */
+  --hdr-h: 131px;                               /* rendered height of the whole bar image   */
+  --hdr-bar: 86px;                              /* the bar down to the top of its gold edge */
+  --hdr-left-w: calc(var(--hdr-h) * 470 / 143); /* fixed left piece (tab + curve)           */
   --ftr-h: 84px;
+
+  /* Art Deco line positions, measured from the top of the header bar.
+     Every line piece uses these, so they always meet. */
+  --line-hi: 41px;     /* upper double line: level with the menu text and search box */
+  --line-lo: 71px;     /* lower double line: under the menu */
+  --line-gap: 5px;     /* distance between the two lines of a pair */
+  --line-w: 1.5px;
 }
 
 /* ---------- Base ---------- */
@@ -48,6 +57,7 @@ html {
 }
 body {
   margin: 0;
+  min-width: var(--page-min);      /* the layout never changes below this; narrower windows scroll */
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -80,32 +90,36 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 /* ---------- Art Deco lines (shared) ---------- */
-/* Double horizontal rule centred on y = 53px / 58px of the 90px header bar. */
+/* Horizontal double line at the upper level. Stretches. */
 .deco-run {
   flex: 1 1 0;
   min-width: 12px;
   align-self: stretch;
   background:
-    var(--gold-line) 0 53px / 100% 1.5px no-repeat,
-    var(--gold-line) 0 58px / 100% 1.5px no-repeat;
+    var(--gold-line) 0 var(--line-hi) / 100% var(--line-w) no-repeat,
+    var(--gold-line) 0 calc(var(--line-hi) + var(--line-gap)) / 100% var(--line-w) no-repeat;
 }
 .deco-run--short { flex: 0 0 22px; }
-.deco-step { flex: 0 0 30px; align-self: stretch; height: auto; overflow: visible; }
-.deco-step path { fill: none; stroke: var(--gold-500); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 
-/* End caps: three short verticals plus the start of the double rule. */
+/* Angled pieces joining the upper and lower levels. Drawn 1:1 in a box exactly
+   as tall as the bar (viewBox height = --hdr-bar), so their ends land on the lines. */
+.deco-step { flex: 0 0 30px; width: 30px; height: var(--hdr-bar); align-self: flex-start; overflow: visible; }
+.deco-step path { fill: none; stroke: var(--gold-500); stroke-width: 1.5; }
+
+/* End caps: three verticals running down to the bar's edge, plus the start of the
+   upper double line. The right cap is the left one mirrored; the footer flips both. */
 .deco-cap {
-  flex: 0 0 clamp(40px, 4.5vw, 80px);
+  flex: 0 0 80px;
+  width: 80px;
   align-self: stretch;
   background:
-    linear-gradient(var(--gold-500), var(--gold-500)) 14px 36px / 1.5px calc(100% - 36px) no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 20px 40px / 1.5px calc(100% - 40px) no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 26px 44px / 1.5px calc(100% - 44px) no-repeat,
-    var(--gold-line) 26px 53px / 100% 1.5px no-repeat,
-    var(--gold-line) 26px 58px / 100% 1.5px no-repeat;
+    linear-gradient(var(--gold-500), var(--gold-500)) 14px calc(var(--line-hi) - 17px) / var(--line-w) 100% no-repeat,
+    linear-gradient(var(--gold-500), var(--gold-500)) 20px calc(var(--line-hi) - 13px) / var(--line-w) 100% no-repeat,
+    linear-gradient(var(--gold-500), var(--gold-500)) 26px calc(var(--line-hi) - 9px) / var(--line-w) 100% no-repeat,
+    var(--gold-line) 26px var(--line-hi) / 100% var(--line-w) no-repeat,
+    var(--gold-line) 26px calc(var(--line-hi) + var(--line-gap)) / 100% var(--line-w) no-repeat;
 }
 .deco-cap--right { transform: scaleX(-1); }
-.site-header .deco-cap--left { flex-basis: 80px; }   /* fixed: keeps the logo over the tab */
 
 /* ---------- Header ---------- */
 .site-header {
@@ -138,10 +152,9 @@ ul { list-style: none; margin: 0; padding: 0; }
   align-self: stretch;
   display: flex;
   align-items: center;
-  padding-bottom: 6px;
   background:
-    var(--gold-line) 0 81px / 100% 1.5px no-repeat,
-    var(--gold-line) 0 86px / 100% 1.5px no-repeat;
+    var(--gold-line) 0 var(--line-lo) / 100% var(--line-w) no-repeat,
+    var(--gold-line) 0 calc(var(--line-lo) + var(--line-gap)) / 100% var(--line-w) no-repeat;
 }
 .site-nav a {
   position: relative;
@@ -158,10 +171,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .site-nav a::after {
   content: "";
-  position: absolute; left: -10%; right: -10%; bottom: -3px;
-  height: 5px;
-  border-top: 1.5px solid var(--gold-500);
-  border-bottom: 1.5px solid var(--gold-500);
+  position: absolute; left: -8%; right: -8%; bottom: 0;
+  height: 0;
+  border-top: 2px solid var(--gold-500);
   opacity: 0;
   transition: opacity .15s;
 }
@@ -214,25 +226,20 @@ ul { list-style: none; margin: 0; padding: 0; }
   align-items: center;
   column-gap: 1.5rem;
 }
-.site-footer .deco-cap { flex: none; width: clamp(40px, 4.5vw, 80px); height: 100%; }
-.site-footer .deco-cap {
-  background:
-    linear-gradient(var(--gold-500), var(--gold-500)) 14px 4px / 1.5px 38px no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 20px 4px / 1.5px 34px no-repeat,
-    linear-gradient(var(--gold-500), var(--gold-500)) 26px 4px / 1.5px 30px no-repeat,
-    var(--gold-line) 26px 32px / 100% 1.5px no-repeat,
-    var(--gold-line) 26px 37px / 100% 1.5px no-repeat;
-}
-.footer-nav ul { display: flex; align-items: center; }
+.site-footer .deco-cap--left { transform: scaleY(-1); }
+.site-footer .deco-cap--right { transform: scale(-1, -1); }
+/* Each separator stays with its link on one line, and the footer never squeezes the list. */
+.footer-nav { min-width: max-content; }
+.footer-nav ul { display: flex; flex-wrap: nowrap; align-items: center; }
+.footer-nav li { display: flex; align-items: center; flex-shrink: 0; white-space: nowrap; }
 .footer-nav li + li::before {
   content: "";
-  display: inline-block;
+  flex: none;
   width: 1.5px; height: 1.1em;
   margin: 0 1.1rem;
-  vertical-align: -0.15em;
   background: var(--gold-500);
 }
-.footer-nav a { color: var(--cream); text-decoration: none; font-size: 19px; }
+.footer-nav a { color: var(--cream); text-decoration: none; font-size: 19px; white-space: nowrap; }
 .footer-nav a:hover { color: var(--gold-300); text-decoration: underline; text-underline-offset: 4px; }
 
 .social { display: flex; gap: 16px; }
@@ -247,7 +254,34 @@ ul { list-style: none; margin: 0; padding: 0; }
 .social a:hover { color: var(--gold-200); border-color: var(--gold-200); background: rgba(226, 162, 55, .12); }
 .social .icon { width: 22px; height: 22px; fill: currentColor; }
 
-.copyright { margin: 0; justify-self: end; text-align: left; font-size: 15px; line-height: 1.3; }
+.copyright { margin: 0; justify-self: end; text-align: left; font-size: 15px; line-height: 1.3; white-space: nowrap; }
+
+/* ---------- Header and footer, 880–1100px ---------- */
+@media (max-width: 1100px) {
+  .site-logo img { height: 56px; margin-top: 4px; }
+  .site-nav ul { gap: .7rem; padding: 0 .2rem; }
+  .site-nav a { font-size: 14px; letter-spacing: .04em; }
+  .site-search { flex-basis: 170px; min-width: 150px; height: 38px; }
+  .site-search input { font-size: 15px; padding: 0 .5rem; }
+  .site-search button { flex-basis: 34px; }
+  .site-header .deco-run--short { flex-basis: 10px; }
+  .deco-cap--right { flex-basis: 40px; width: 40px; }
+
+  .site-footer__inner { column-gap: .9rem; }
+  .site-footer .deco-cap { flex-basis: 40px; width: 40px; }
+  .footer-nav li + li::before { margin: 0 .6rem; }
+  .footer-nav a { font-size: 16px; }
+  .social { gap: 10px; }
+  .social a { width: 34px; height: 34px; }
+  .social .icon { width: 18px; height: 18px; }
+  .copyright { font-size: 13px; }
+}
+
+@media (max-width: 960px) {
+  .site-logo img { height: 52px; }
+  .site-nav ul { gap: .55rem; }
+  .site-search { flex-basis: 150px; min-width: 132px; }
+}
 
 /* ---------- Hero ---------- */
 /* Text sits on the empty areas of the art, positioned in % of the image and
@@ -320,6 +354,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 /* ---------- Stats strip ---------- */
+/* Values and labels never wrap; they scale with the window, the flanking gold
+   lines give way first, and narrow screens switch to a 2 × 2 grid. */
 .stats {
   display: flex;
   align-items: center;
@@ -329,25 +365,28 @@ ul { list-style: none; margin: 0; padding: 0; }
 .stats::before, .stats::after {
   content: "";
   flex: 1 1 0;
+  min-width: 0;
   max-width: 160px;
   height: 1.5px;
   background: var(--gold-line);
 }
 .stats li {
   flex: 1 1 0;
-  padding: 0 1rem;
+  min-width: 0;
+  padding: 0 clamp(.4rem, 1.2vw, 1rem);
   line-height: 1.05;
 }
 .stats li + li { border-left: 1.5px solid var(--gold-700); }
+.stats li:nth-child(3) { flex-grow: 1.35; }   /* the longest value: "1930s – 1950s" */
+.stats strong, .stats span { display: block; white-space: nowrap; }
 .stats strong {
-  display: block;
-  font-size: 2.3rem;
+  font-size: clamp(1.35rem, 2.4vw, 2.3rem);
   font-weight: 500;
   color: var(--red-600);
 }
 .stats span {
-  display: block;
-  font-size: .85rem;
+  margin-top: .15em;
+  font-size: clamp(.62rem, .9vw, .85rem);
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -386,24 +425,119 @@ ul { list-style: none; margin: 0; padding: 0; }
 .grid { display: grid; gap: 14px; }
 .grid--shows { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .grid--genres { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Wide show cards (genre pages): at most 4 across */
+.grid--shows-wide { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.card--show.card--wide img, .card--show.card--wide .card__text { aspect-ratio: 2.84 / 1; }
+@media (max-width: 1100px) { .grid--shows-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 @media (max-width: 1100px) {
   .grid--shows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid--genres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Every card floats slightly above the page: one soft shadow drawn in CSS,
+   following the card's transparent edges (drop-shadow, not box-shadow). */
 .card a {
   display: block;
   border-radius: 8px;
+  filter: drop-shadow(0 1px 1px rgba(60, 25, 0, .35)) drop-shadow(0 4px 6px rgba(60, 25, 0, .30));
   transition: transform .15s ease, filter .15s ease;
 }
+.card picture { display: block; }
 .card img { width: 100%; object-fit: cover; }
 .card--show img { aspect-ratio: 5 / 4; }
 .card--genre img { aspect-ratio: 4 / 1; }
 .card a:hover, .card a:focus-visible {
   transform: translateY(-3px);
-  filter: drop-shadow(0 6px 10px rgba(80, 30, 0, .45)) drop-shadow(0 0 6px rgba(244, 207, 126, .6));
+  filter: drop-shadow(0 2px 2px rgba(60, 25, 0, .35)) drop-shadow(0 9px 12px rgba(60, 25, 0, .38)) drop-shadow(0 0 6px rgba(244, 207, 126, .55));
 }
 @media (prefers-reduced-motion: reduce) {
   .card a, .site-nav a::after, .hero__cta { transition: none; }
   .card a:hover { transform: none; }
 }
+
+/* ---------- Breadcrumb ---------- */
+/* Right-aligned, tucked just under the header bar (clear of the logo tab on the left). */
+.breadcrumb { margin: -8px 0 6px; font-size: .95rem; }
+.breadcrumb ol { display: flex; flex-wrap: wrap; justify-content: flex-end; list-style: none; margin: 0; padding: 0; }
+.breadcrumb li + li::before { content: "›"; margin: 0 .55em; color: var(--gold-700); }
+.breadcrumb a { color: var(--red-600); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.breadcrumb [aria-current="page"] { color: var(--ink-soft); }
+
+/* ---------- Page headings (text) ---------- */
+.page-title {
+  margin: 4px 0 6px;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--red-600);
+  line-height: 1.1;
+}
+
+/* ---------- Genre page ---------- */
+.genre-banner { margin: 0; }
+.genre-banner img {
+  width: 100%;
+  filter: drop-shadow(0 1px 1px rgba(60, 25, 0, .35)) drop-shadow(0 5px 8px rgba(60, 25, 0, .30));
+}
+.genre-intro {
+  max-width: 62em;
+  margin: 14px 0 4px;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.genre-summary {
+  margin: 0 0 6px;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--red-600);
+}
+.list-head { margin-bottom: 14px; }
+.empty { font-size: 1.1rem; font-style: italic; color: var(--ink-soft); }
+
+/* Sort control in a shelf heading */
+.sort { display: flex; align-items: center; gap: .6rem; white-space: nowrap; }
+.sort[hidden] { display: none; }
+.sort__label { font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.sort [role="group"] { display: flex; border: 1.5px solid var(--gold-700); border-radius: 6px; overflow: hidden; }
+.sort button {
+  padding: .25rem .8rem;
+  border: 0;
+  background: transparent;
+  font: 600 .85rem/1.4 var(--font);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--red-600);
+  cursor: pointer;
+}
+.sort button + button { border-left: 1.5px solid var(--gold-700); }
+.sort button[aria-pressed="true"] { background: var(--red-700); color: var(--gold-200); }
+.sort button:hover:not([aria-pressed="true"]) { background: rgba(226, 162, 55, .18); }
+
+/* All-genres page: three across */
+.grid--genre-index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 1100px) { .grid--genre-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Text card: a show or genre without card art yet */
+.card__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+  padding: 1rem;
+  text-align: center;
+  border: 2px solid var(--gold-700);
+  border-radius: 10px;
+  background: linear-gradient(#f8ebcd, #ecd3a0);
+  box-shadow: inset 0 0 0 4px #f8ebcd, inset 0 0 0 5.5px var(--gold-500);
+}
+.card--show .card__text { aspect-ratio: 5 / 4; }
+.card--genre .card__text { aspect-ratio: 4 / 1; }
+.card__title { font-size: clamp(1.1rem, 1.6vw, 1.6rem); font-weight: 600; line-height: 1.15; color: var(--red-700); }
+.card__years { font-size: .9rem; font-weight: 600; letter-spacing: .1em; color: var(--ink); }

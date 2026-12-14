@@ -1,0 +1,10 @@
+{# Breadcrumb trail. Last item is the current page (no link). #}
+{% if breadcrumb %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    {% for item in breadcrumb %}
+    <li>{% if item.href and not loop.last %}<a href="{{ item.href }}">{{ item.label }}</a>{% else %}<span aria-current="page">{{ item.label }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}
