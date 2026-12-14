@@ -79,7 +79,7 @@
         {% endif %}
         <span class="cast__text">
           <span class="cast__name">{{ person(p) }}</span>
-          {% if p.characters and p.characters.length %}<span class="cast__as">as {{ p.characters | join(', ') }}</span>
+          {% if p.as %}<span class="cast__as">as {{ p.as }}</span>
           {% elif p.role.code != 'actor' %}<span class="cast__as">{{ p.role.name }}</span>{% endif %}
           {% if p.line %}<span class="cast__line">{{ p.line }}</span>{% endif %}
         </span>
@@ -90,7 +90,7 @@
     <details class="more-cast">
       <summary>{{ cast.more.length }} more cast members</summary>
       <ul class="name-list">
-        {% for p in cast.more %}<li>{{ person(p) }}{% if p.characters and p.characters.length %} <span class="name-list__as">as {{ p.characters | join(', ') }}</span>{% endif %}</li>{% endfor %}
+        {% for p in cast.more %}<li>{{ person(p) }}{% if p.as %} <span class="name-list__as">as {{ p.as }}</span>{% endif %}</li>{% endfor %}
       </ul>
     </details>
     {% endif %}
@@ -148,7 +148,7 @@
         {% for e in episodes %}
         <tr>
           <td class="episodes__no">{{ e.episode_number if e.episode_number else '' }}</td>
-          <td>{% if e.href %}<a href="{{ e.href }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}{% if e.arc_title %} <span class="episodes__arc">{{ e.arc_title }}{% if e.arc_part %}, part {{ e.arc_part }}{% endif %}</span>{% endif %}</td>
+          <td>{% if not e.title %}<span class="episodes__untitled">Untitled</span>{% elif e.href %}<a href="{{ e.href }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}{% if e.arc_title %} <span class="episodes__arc">{{ e.arc_title }}{% if e.arc_part %}, part {{ e.arc_part }}{% endif %}</span>{% endif %}</td>
           <td class="episodes__date">{{ e.date }}</td>
           <td class="episodes__status">{% if e.status %}<span class="status status--{{ e.recording_status | replace(' ', '-') }}">{{ e.status }}</span>{% endif %}</td>
         </tr>
