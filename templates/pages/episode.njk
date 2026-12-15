@@ -1,11 +1,24 @@
 {% extends "layouts/base.njk" %}
 
+{% block preload %}
+{% if episode.art %}
+  <link rel="preload" as="image" imagesrcset="{{ episode.art.srcset }}" imagesizes="{{ episode.art.sizes }}" fetchpriority="high">
+{% endif %}
+{% endblock %}
+
 {% macro person(p) %}{% if p.slug %}<a href="/people/{{ p.slug }}/">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% endmacro %}
 
 {% block main %}
 {% include "partials/breadcrumb.njk" %}
 
 <article class="episode">
+  {% if episode.art %}
+  {# Episode artwork has no lettering: the title stays text, in the heading below. #}
+  <figure class="episode-art">
+    <img src="{{ episode.art.src }}" srcset="{{ episode.art.srcset }}" sizes="{{ episode.art.sizes }}"
+         width="{{ episode.art.width }}" height="{{ episode.art.height }}" alt="{{ episode.art.alt }}" fetchpriority="high">
+  </figure>
+  {% endif %}
   <header class="episode-head">
     <a class="episode-show" href="/shows/{{ show.slug }}/">
       {% if show.img %}

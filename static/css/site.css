@@ -707,6 +707,12 @@ ul { list-style: none; margin: 0; padding: 0; }
 .people-index__n { font-size: .78rem; color: var(--red-600); }
 
 /* ---------- Episode page ---------- */
+.episode-art { margin: 0 0 16px; }
+.episode-art img {
+  width: 100%;
+  border-radius: 10px;
+  filter: drop-shadow(0 1px 1px rgba(60, 25, 0, .35)) drop-shadow(0 5px 8px rgba(60, 25, 0, .30));
+}
 .episode-head {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
