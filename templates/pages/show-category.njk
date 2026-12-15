@@ -1,0 +1,61 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/tiles.njk" import tiles as tileRow %}
+{% set c = category %}
+
+{% block preload %}
+{% if c.banner %}<link rel="preload" as="image" imagesrcset="{{ c.banner.srcset }}" imagesizes="{{ c.banner.sizes }}" fetchpriority="high">{% endif %}
+{% endblock %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+<article class="show-category">
+  {% if c.banner %}
+  {# The banner's lettering names the category; the heading says which show. #}
+  <h1 class="category-banner">
+    <img src="{{ c.banner.src }}" srcset="{{ c.banner.srcset }}" sizes="{{ c.banner.sizes }}"
+         width="{{ c.banner.width }}" height="{{ c.banner.height }}" alt="{{ c.heading }}" fetchpriority="high">
+  </h1>
+  {% else %}
+  <h1 class="page-title">{{ c.heading }}</h1>
+  {% endif %}
+
+  <div class="category-about">
+    {% if c.intro %}<p class="category-intro">{{ c.intro }}</p>{% endif %}
+    <p class="category-count"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a> · {{ c.count }}</p>
+  </div>
+
+  <section class="shelf" aria-labelledby="episodes-title">
+    <div class="shelf__head">
+      <h2 id="episodes-title">Episodes</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      <span class="shelf__count">{{ episodes.length }}</span>
+    </div>
+    <table class="episodes">
+      <thead>
+        <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Title</th><th scope="col" class="episodes__cats">Categories</th><th scope="col" class="episodes__date">Aired</th></tr>
+      </thead>
+      <tbody>
+        {% for e in episodes %}
+        <tr>
+          <td class="episodes__no">{{ e.number if e.number else '' }}</td>
+          <td><a href="{{ e.href }}">{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}</a></td>
+          <td class="episodes__cats">{% for k in e.categories %}<a class="chip" href="{{ k.href }}">{{ k.name }}</a>{% endfor %}</td>
+          <td class="episodes__date">{{ e.date }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  {% if tiles.length %}
+  <section class="browse" aria-labelledby="more-title">
+    <div class="shelf__head">
+      <h2 id="more-title">Browse the Archive</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    {{ tileRow(tiles) }}
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

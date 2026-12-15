@@ -1,0 +1,20 @@
+{# Browse tiles (featured show pages): picture, name, episode count, arrow. #}
+{% macro tiles(list, headingLevel = 3) %}
+<ul class="tiles">
+  {% for t in list %}
+  <li>
+    <a class="tile" href="{{ t.href }}">
+      {% if t.thumb %}
+      <img class="tile__img" src="{{ t.thumb.src }}" srcset="{{ t.thumb.srcset }}" sizes="{{ t.thumb.sizes }}"
+           width="{{ t.thumb.width }}" height="{{ t.thumb.height }}" alt="" loading="lazy" decoding="async">
+      {% else %}<span class="tile__img tile__img--none" aria-hidden="true"></span>{% endif %}
+      <span class="tile__text">
+        <span class="tile__name">{{ t.name }}</span>
+        <span class="tile__count">{{ t.countLabel }}</span>
+      </span>
+      <span class="tile__arrow" aria-hidden="true">→</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
