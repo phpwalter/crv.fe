@@ -1,0 +1,39 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/cards.njk" import showCard %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+<header class="list-head">
+  <h1 class="page-title">Radio Shows</h1>
+  <p class="genre-intro">{{ intro }}</p>
+  {% if summary %}<p class="genre-summary">{{ summary }}</p>{% endif %}
+  {% if genres.length %}
+  <nav class="genre-links" aria-label="Shows by genre">
+    <span class="genre-links__label">By genre</span>
+    <ul>{% for g in genres %}<li><a href="/genre/{{ g.slug }}/">{{ g.name }}</a></li>{% endfor %}</ul>
+  </nav>
+  {% endif %}
+</header>
+
+<section class="shelf" aria-labelledby="all-shows-title">
+  <div class="shelf__head">
+    <h2 id="all-shows-title">All Shows</h2>
+    <span class="shelf__rule" aria-hidden="true"></span>
+    <div class="sort" data-sort-for="all-shows" hidden>
+      <span class="sort__label" id="sort-label">Sort</span>
+      <div role="group" aria-labelledby="sort-label">
+        <button type="button" data-sort="title" aria-pressed="true">A–Z</button>
+        <button type="button" data-sort="year" aria-pressed="false">Years</button>
+      </div>
+    </div>
+  </div>
+  <ul class="grid grid--shows-wide" id="all-shows">
+    {% for show in shows %}{{ showCard(show, 'eager' if loop.index <= 8 else 'lazy', true) }}{% endfor %}
+  </ul>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ assets.js }}/listings.js" defer></script>
+{% endblock %}
