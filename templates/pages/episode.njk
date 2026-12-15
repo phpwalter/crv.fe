@@ -1,0 +1,133 @@
+{% extends "layouts/base.njk" %}
+
+{% macro person(p) %}{% if p.slug %}<a href="/people/{{ p.slug }}/">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% endmacro %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+<article class="episode">
+  <header class="episode-head">
+    <a class="episode-show" href="/shows/{{ show.slug }}/">
+      {% if show.img %}
+      <img src="{{ show.img.src }}" srcset="{{ show.img.srcset }}" sizes="180px"
+           width="{{ show.img.width }}" height="{{ show.img.height }}" alt="{{ show.alt }}">
+      {% else %}
+      <span class="card__text"><span class="card__title">{{ show.title }}</span></span>
+      {% endif %}
+    </a>
+    <div class="episode-about">
+      <p class="episode-kicker"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a>{% if episode.number != null %} · Episode {{ episode.number }}{% endif %}</p>
+      <h1 class="page-title episode-title{% if episode.untitled %} episode-title--untitled{% endif %}">{{ episode.label }}</h1>
+      {% if episode.arc %}
+      <p class="episode-arc">Part {{ episode.arc.part }}{% if episode.arc.of %} of {{ episode.arc.of }}{% endif %} of <cite>{{ episode.arc.title }}</cite></p>
+      {% endif %}
+
+      {% if episode.facts.length %}
+      <dl class="facts facts--episode">
+        {% for f in episode.facts %}<div class="facts__row"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+      </dl>
+      {% endif %}
+
+      {% for para in episode.synopsis %}<p class="show-description{% if loop.first %} show-description--lead{% endif %}">{{ para }}</p>{% endfor %}
+
+      {% if episode.alternateTitles.length %}
+      <p class="show-aka"><span class="label">Also titled</span> {{ episode.alternateTitles | join(' · ') }}</p>
+      {% endif %}
+      {% if episode.genres.length %}
+      <p class="show-aka"><span class="label">Genre</span>
+        {% for g in episode.genres %}{% if g.slug %}<a class="tag" href="/genre/{{ g.slug }}/">{{ g.name }}</a>{% else %}<span class="tag">{{ g.name }}</span>{% endif %}{% endfor %}
+      </p>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if episode.cast.length or episode.crew.length %}
+  <div class="episode-people">
+    {% if episode.cast.length %}
+    <section class="shelf" aria-labelledby="cast-title">
+      <div class="shelf__head"><h2 id="cast-title">Cast</h2><span class="shelf__rule" aria-hidden="true"></span></div>
+      <table class="credits-table">
+        <tbody>
+          {% for c in episode.cast %}
+          <tr>
+            <th scope="row">{{ person(c) }}{% if c.credited_as %} <span class="episodes__arc">(as {{ c.credited_as }})</span>{% endif %}</th>
+            <td>{% if c.characters.length %}{{ c.characters | join(', ') }}{% elif c.role != 'Actor' %}{{ c.role }}{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endif %}
+    {% if episode.crew.length %}
+    <section class="shelf" aria-labelledby="crew-title">
+      <div class="shelf__head"><h2 id="crew-title">Crew</h2><span class="shelf__rule" aria-hidden="true"></span></div>
+      <table class="credits-table">
+        <tbody>
+          {% for c in episode.crew %}
+          <tr><th scope="row">{{ c.role }}</th><td>{{ person(c) }}{% if c.credited_as %} <span class="episodes__arc">(as {{ c.credited_as }})</span>{% endif %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if episode.adaptations.length %}
+  <section class="shelf" aria-labelledby="source-title">
+    <div class="shelf__head"><h2 id="source-title">Based On</h2><span class="shelf__rule" aria-hidden="true"></span></div>
+    <ul class="runs">
+      {% for a in episode.adaptations %}
+      <li><cite>{{ a.title }}</cite>{% if a.authors %} by {{ a.authors }}{% endif %}{% if a.type or a.year %} <span class="name-list__as">({{ [a.type, a.year] | select | join(', ') }})</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if episode.remakeOf or episode.remakes.length %}
+  <section class="shelf" aria-labelledby="remake-title">
+    <div class="shelf__head"><h2 id="remake-title">Other Productions</h2><span class="shelf__rule" aria-hidden="true"></span></div>
+    <ul class="runs">
+      {% if episode.remakeOf %}<li>A new production of <a href="{{ episode.remakeOf.href }}">{{ episode.remakeOf.label }}</a>{% if episode.remakeOf.number != null %} (No. {{ episode.remakeOf.number }}{% if episode.remakeOf.date %}, {{ episode.remakeOf.date }}{% endif %}){% endif %}</li>{% endif %}
+      {% for r in episode.remakes %}<li>Produced again as <a href="{{ r.href }}">{{ r.label }}</a>{% if r.number != null %} (No. {{ r.number }}{% if r.date %}, {{ r.date }}{% endif %}){% endif %}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if episode.airings.length %}
+  <section class="shelf" aria-labelledby="airings-title">
+    <div class="shelf__head"><h2 id="airings-title">Broadcasts</h2><span class="shelf__rule" aria-hidden="true"></span></div>
+    <table class="episodes">
+      <thead><tr><th scope="col">Date</th><th scope="col">Network</th><th scope="col">Broadcast</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        {% for a in episode.airings %}
+        <tr>
+          <td class="episodes__date">{{ a.date }}{% if a.time %} <span class="episodes__arc">{{ a.time }}</span>{% endif %}</td>
+          <td>{{ a.network }}{% if a.station %} ({{ a.station }}){% endif %}</td>
+          <td>{{ a.type | capitalize }}{% if a.feed %}, {{ a.feed }}{% endif %}</td>
+          <td>{% if a.asAired %}as <cite>{{ a.asAired }}</cite>{% endif %}{% if a.asAired and a.notes %} · {% endif %}{{ a.notes }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+
+  <nav class="episode-nav" aria-label="Other episodes">
+    {% if episode.prev %}<a class="episode-nav__prev" href="{{ episode.prev.href }}" rel="prev"><span class="label">Previous</span> {% if episode.prev.number != null %}{{ episode.prev.number }}. {% endif %}{{ episode.prev.label }}</a>{% else %}<span></span>{% endif %}
+    <a class="episode-nav__all" href="/shows/{{ show.slug }}/#episodes-title">All episodes</a>
+    {% if episode.next %}<a class="episode-nav__next" href="{{ episode.next.href }}" rel="next"><span class="label">Next</span> {% if episode.next.number != null %}{{ episode.next.number }}. {% endif %}{{ episode.next.label }}</a>{% else %}<span></span>{% endif %}
+  </nav>
+
+  {% if episode.sources.length %}
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <ul>
+      {% for s in episode.sources %}
+      <li>{% if s.url %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.source or s.url }}</a>{% else %}{{ s.source }}{% endif %}{% if s.notes %} <span class="sources__note">{{ s.notes }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

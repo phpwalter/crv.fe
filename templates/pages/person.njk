@@ -66,7 +66,7 @@
           {% for e in g.rows %}
           <tr>
             <td class="episodes__no">{{ e.number if e.number else '' }}</td>
-            <td>{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}{% if e.parts > 1 %} <span class="episodes__arc">{{ e.parts }} parts</span>{% endif %}</td>
+            <td><a href="{{ e.href }}">{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}</a>{% if e.parts > 1 %} <span class="episodes__arc">{{ e.parts }} parts</span>{% endif %}</td>
             <td class="episodes__date">{{ e.date }}</td>
             <td>{% if not g.oneRole %}{{ e.role }}{% if e.characters.length %}: {% endif %}{% endif %}{{ e.characters | join(', ') }}{% if e.creditedAs %} <span class="episodes__arc">(as {{ e.creditedAs }})</span>{% endif %}</td>
           </tr>
