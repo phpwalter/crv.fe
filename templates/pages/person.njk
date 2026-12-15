@@ -35,7 +35,8 @@
       <p class="show-aka"><span class="label">Also credited as</span> {{ person.aliases | join(' · ') }}</p>
       {% endif %}
 
-      {% for para in person.bio %}<p class="show-description">{{ para }}</p>{% endfor %}
+      {# bio is escaped by the generator; only <em>/<strong> remain #}
+      {% for para in person.bio %}<p class="show-description">{{ para | safe }}</p>{% endfor %}
 
       {% if person.links.length %}
       <ul class="person-links">
