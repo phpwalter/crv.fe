@@ -62,10 +62,10 @@
           <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Episode</th><th scope="col" class="episodes__date">Aired</th><th scope="col">{% if g.oneRole and g.episodes[0].performer %}Character{% else %}Credit{% endif %}</th></tr>
         </thead>
         <tbody>
-          {% for e in g.episodes %}
+          {% for e in g.rows %}
           <tr>
             <td class="episodes__no">{{ e.number if e.number else '' }}</td>
-            <td>{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}</td>
+            <td>{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}{% if e.parts > 1 %} <span class="episodes__arc">{{ e.parts }} parts</span>{% endif %}</td>
             <td class="episodes__date">{{ e.date }}</td>
             <td>{% if not g.oneRole %}{{ e.role }}{% if e.characters.length %}: {% endif %}{% endif %}{{ e.characters | join(', ') }}{% if e.creditedAs %} <span class="episodes__arc">(as {{ e.creditedAs }})</span>{% endif %}</td>
           </tr>
