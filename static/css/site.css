@@ -984,7 +984,10 @@ body.theme-jungle {
 .afeat__title { margin: 0; font-size: clamp(1.35rem, 2.1vw, 2rem); font-style: italic; font-weight: 700; line-height: 1.1; }
 .afeat__title a { color: var(--noir-text); text-decoration: none; }
 .afeat__title a:hover { color: var(--noir-gold-hi); }
-.afeat__teaser { margin: 8px 0 0; font-size: 1.08rem; font-style: italic; line-height: 1.35; color: var(--noir-text); }
+.afeat__teaser {
+  margin: 8px 0 0; font-size: 1.08rem; font-style: italic; line-height: 1.35; color: var(--noir-text);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden;
+}
 .afeat__more { margin: 10px 0 0; font-size: .9rem; letter-spacing: .04em; color: var(--noir-dim); }
 .afeat__more a { color: var(--noir-gold-hi); }
 .atile {
