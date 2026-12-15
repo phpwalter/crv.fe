@@ -148,7 +148,7 @@
         {% for e in episodes %}
         <tr>
           <td class="episodes__no">{{ e.episode_number if e.episode_number else '' }}</td>
-          <td>{% if not e.title %}<span class="episodes__untitled">Untitled</span>{% elif e.href %}<a href="{{ e.href }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}{% if e.arc_title %} <span class="episodes__arc">{{ e.arc_title }}{% if e.arc_part %}, part {{ e.arc_part }}{% endif %}</span>{% endif %}</td>
+          <td>{% if e.href %}<a href="{{ e.href }}">{% endif %}{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}{% if e.href %}</a>{% endif %}{% if e.arc_title %} <span class="episodes__arc">{{ e.arc_title }}{% if e.arc_part %}, part {{ e.arc_part }}{% endif %}</span>{% endif %}</td>
           <td class="episodes__date">{{ e.date }}</td>
           <td class="episodes__status">{% if e.status %}<span class="status status--{{ e.recording_status | replace(' ', '-') }}">{{ e.status }}</span>{% endif %}</td>
         </tr>
