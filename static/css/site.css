@@ -898,17 +898,18 @@ body.theme-noir {
 /* ---- Browse the Archive (tiles) ---- */
 .browse { margin-top: 26px; }
 .browse__intro { margin: -2px 0 12px; font-size: 1.12rem; color: var(--noir-text); }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 12px; }
+/* Six across on wide screens (two rows of six), four across from 1300px down. */
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .tile {
-  display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: center; gap: 12px;
-  min-height: 84px; padding-right: 12px; overflow: hidden;
+  display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  min-height: 80px; padding-right: 10px; overflow: hidden;
   border: 1px solid var(--noir-line); background: var(--noir-panel); color: var(--noir-text); text-decoration: none;
 }
 .tile:hover, .tile:focus-visible { border-color: var(--noir-gold); background: #161513; }
-.tile__img { width: 88px; height: 100%; min-height: 84px; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+.tile__img { width: 72px; height: 100%; min-height: 80px; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
 .tile__img--none { display: block; background: #1b1b1b; }
 .tile__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.tile__name { font-size: .95rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
+.tile__name { font-size: .86rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; line-height: 1.15; overflow-wrap: anywhere; }
 .tile__count { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--noir-dim); }
 .tile__arrow { color: var(--noir-gold); font-size: 1.1rem; }
 .tile:hover .tile__arrow { transform: translateX(3px); }
@@ -928,6 +929,10 @@ body.theme-noir {
 .theme-noir .episodes a.chip { color: var(--noir-dim); }
 .theme-noir .episodes a.chip:hover { color: var(--noir-gold-hi); border-color: var(--noir-gold); }
 
+@media (max-width: 1300px) {
+  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tile__name { font-size: .92rem; letter-spacing: .06em; }
+}
 @media (max-width: 1100px) {
   .fhero { min-height: 360px; }
   .fhero__center { padding: 20px 16px; }

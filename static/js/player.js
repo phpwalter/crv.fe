@@ -45,6 +45,8 @@
       if (!source) {
         source = fetch(el.dataset.api + '/episodes/' + encodeURIComponent(el.dataset.episode) + '/audio', {
           headers: { 'X-API-Key': el.dataset.key, Accept: 'application/json' },
+        }).catch(function () {
+          throw new Error('The audio service can’t be reached right now. Please try again later.');
         }).then(function (res) {
           if (res.status === 429) throw new Error('Too many listeners right now. Please try again in a minute.');
           if (!res.ok) throw new Error('This episode can’t be played right now.');
