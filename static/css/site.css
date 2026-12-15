@@ -656,3 +656,52 @@ ul { list-style: none; margin: 0; padding: 0; }
 .genre-links ul { display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
 .genre-links a { color: var(--red-700); text-decoration: none; font-weight: 600; }
 .genre-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Person page ---------- */
+.person-head {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 8px;
+}
+.person-head--no-photo { grid-template-columns: minmax(0, 1fr); }
+.person-photo { margin: 0; }
+.person-photo img {
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid var(--gold-700);
+  filter: drop-shadow(0 1px 1px rgba(60, 25, 0, .35)) drop-shadow(0 5px 8px rgba(60, 25, 0, .30));
+}
+.person-photo figcaption { margin-top: 4px; font-size: .85rem; color: var(--ink-soft); text-align: center; }
+.person-name { margin-bottom: 2px; }
+.person-life { margin: 0 0 12px; font-size: 1.1rem; font-style: italic; color: var(--ink-soft); }
+.facts--person { max-width: 760px; }
+.person-links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: 10px; }
+.person-links a { color: var(--red-700); font-weight: 600; }
+.person-links__host { font-size: .85rem; color: var(--ink-soft); }
+
+.credit-show { margin: 0 0 22px; }
+.credit-show__title { margin: 0; font-size: 1.35rem; font-weight: 600; }
+.credit-show__title a { color: var(--red-700); text-decoration: none; }
+.credit-show__title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.credit-show__line { margin: 0 0 6px; font-size: .88rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.episodes--credits td:last-child { font-style: italic; color: var(--ink-soft); }
+
+@media (max-width: 1100px) {
+  .person-head { grid-template-columns: minmax(0, 26vw) minmax(0, 1fr); gap: 20px; }
+}
+
+/* ---------- People A–Z ---------- */
+.letters ul { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.letters a {
+  display: inline-block; min-width: 2.1em; padding: 2px 6px; text-align: center; text-decoration: none;
+  font-weight: 600; color: var(--red-700); border: 1.5px solid var(--gold-700); border-radius: 6px;
+}
+.letters a:hover { background: var(--red-700); color: var(--gold-200); }
+.letter-group { scroll-margin-top: 12px; }
+.people-index { columns: 4 220px; column-gap: 28px; }
+.people-index li { break-inside: avoid; padding: 2px 0; }
+.people-index a { color: var(--ink); text-decoration: none; }
+.people-index a:hover { color: var(--red-700); text-decoration: underline; text-underline-offset: 3px; }
+.people-index__n { font-size: .78rem; color: var(--red-600); }

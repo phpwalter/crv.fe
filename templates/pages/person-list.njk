@@ -1,0 +1,27 @@
+{% extends "layouts/base.njk" %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+<header class="list-head">
+  <h1 class="page-title">Radio People</h1>
+  <p class="genre-intro">{{ intro }}</p>
+  {% if summary %}<p class="genre-summary">{{ summary }}</p>{% endif %}
+  <nav class="letters" aria-label="Jump to a letter">
+    <ul>{% for g in groups %}<li><a href="#letter-{{ g.letter | replace('#', 'other') }}">{{ g.letter }}</a></li>{% endfor %}</ul>
+  </nav>
+</header>
+
+{% for g in groups %}
+<section class="shelf letter-group" id="letter-{{ g.letter | replace('#', 'other') }}" aria-labelledby="letter-title-{{ loop.index }}">
+  <div class="shelf__head">
+    <h2 id="letter-title-{{ loop.index }}">{{ g.letter }}</h2>
+    <span class="shelf__rule" aria-hidden="true"></span>
+    <span class="shelf__count">{{ g.people.length }}</span>
+  </div>
+  <ul class="people-index">
+    {% for p in g.people %}<li><a href="/people/{{ p.slug }}/">{{ p.sortName }}</a>{% if p.credits %} <span class="people-index__n">{{ p.credits }}</span>{% endif %}</li>{% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "layouts/base.njk" %}
+
+{% block preload %}
+{% if person.portrait %}
+  <link rel="preload" as="image" imagesrcset="{{ person.portrait.srcset }}" imagesizes="{{ person.portrait.sizes }}" fetchpriority="high">
+{% endif %}
+{% endblock %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+<article class="person">
+  <header class="person-head{% if not person.portrait %} person-head--no-photo{% endif %}">
+    {% if person.portrait %}
+    <figure class="person-photo">
+      <img src="{{ person.portrait.src }}" srcset="{{ person.portrait.srcset }}" sizes="{{ person.portrait.sizes }}"
+           width="{{ person.portrait.width }}" height="{{ person.portrait.height }}" alt="{{ person.name }}" fetchpriority="high">
+      {% if person.portraitYear %}<figcaption>{{ person.portraitYear }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+
+    <div class="person-about">
+      <h1 class="page-title person-name">{{ person.name }}</h1>
+      {% if person.life %}<p class="person-life">{{ person.life }}</p>{% endif %}
+
+      {% if person.facts.length %}
+      <dl class="facts facts--person">
+        {% for f in person.facts %}
+        <div class="facts__row"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+        {% endfor %}
+      </dl>
+      {% endif %}
+
+      {% if person.aliases.length %}
+      <p class="show-aka"><span class="label">Also credited as</span> {{ person.aliases | join(' · ') }}</p>
+      {% endif %}
+
+      {% for para in person.bio %}<p class="show-description">{{ para }}</p>{% endfor %}
+
+      {% if person.links.length %}
+      <ul class="person-links">
+        {% for l in person.links %}<li><a href="{{ l.url }}" rel="nofollow noopener" target="_blank">{{ l.label }}</a> <span class="person-links__host">{{ l.host }}</span></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if groups.length %}
+  <section class="shelf" aria-labelledby="credits-title">
+    <div class="shelf__head">
+      <h2 id="credits-title">Radio Credits</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+
+    {% for g in groups %}
+    <section class="credit-show" aria-labelledby="show-{{ g.slug }}">
+      <h3 id="show-{{ g.slug }}" class="credit-show__title"><a href="/shows/{{ g.slug }}/">{{ g.title }}</a></h3>
+      <p class="credit-show__line">{{ g.line }}</p>
+      {% if g.episodes.length %}
+      <table class="episodes episodes--credits">
+        <thead>
+          <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Episode</th><th scope="col" class="episodes__date">Aired</th><th scope="col">{% if g.oneRole and g.episodes[0].performer %}Character{% else %}Credit{% endif %}</th></tr>
+        </thead>
+        <tbody>
+          {% for e in g.episodes %}
+          <tr>
+            <td class="episodes__no">{{ e.number if e.number else '' }}</td>
+            <td>{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}</td>
+            <td class="episodes__date">{{ e.date }}</td>
+            <td>{% if not g.oneRole %}{{ e.role }}{% if e.characters.length %}: {% endif %}{% endif %}{{ e.characters | join(', ') }}{% if e.creditedAs %} <span class="episodes__arc">(as {{ e.creditedAs }})</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if person.works.length %}
+  <section class="shelf" aria-labelledby="works-title">
+    <div class="shelf__head">
+      <h2 id="works-title">Original Works</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    <ul class="name-list">
+      {% for w in person.works %}<li><cite>{{ w.title }}</cite>{% if w.type or w.year %} <span class="name-list__as">{{ [w.type, w.year] | select | join(', ') }}</span>{% endif %}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if not groups.length and not person.works.length %}
+  <p class="empty">Credits for {{ person.name }} are being added to the collection.</p>
+  {% endif %}
+
+  {% if person.sources.length %}
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <ul>
+      {% for s in person.sources %}
+      <li>{% if s.url %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.source or s.url }}</a>{% else %}{{ s.source }}{% endif %}{% if s.notes %} <span class="sources__note">{{ s.notes }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}
