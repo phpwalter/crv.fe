@@ -1070,3 +1070,43 @@ body.theme-jungle {
   .afeat__main { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); }
   .asection__head { grid-template-columns: 200px minmax(0, 1fr); }
 }
+
+/* ---- Adventure layout: main characters, grouped episodes, character lists ---- */
+.theme-noir .shelf__more { flex: none; font-size: .85rem; letter-spacing: .08em; color: var(--noir-gold-hi); text-decoration: none; }
+.theme-noir .shelf__more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.main-chars { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin: 0; }
+.main-chars__item { padding: 14px 18px; border: 1.5px solid var(--noir-line); background: var(--noir-panel); }
+.main-chars dt { font-size: 1.35rem; font-style: italic; font-weight: 700; }
+.main-chars dt a { color: var(--noir-text); text-decoration: none; }
+.main-chars dt a:hover { color: var(--noir-gold-hi); }
+.main-chars dd { margin: 6px 0 0; }
+.main-chars dd p { margin: 0 0 6px; line-height: 1.5; }
+.main-chars__meta, .char-list__meta { font-size: .85rem; letter-spacing: .06em; color: var(--noir-dim); }
+.main-chars__meta a, .char-list__meta a, .char-grid__meta a { color: var(--noir-gold-hi); }
+
+/* Episodes: serial title, parts indented beneath; columns while there is room, one column when narrow. */
+.ep-groups { columns: 3 300px; column-gap: 34px; }
+.ep-group { break-inside: avoid; margin: 0 0 18px; }
+.ep-group__title { margin: 0 0 4px; font-size: 1.15rem; font-style: italic; }
+.ep-group__title a { color: var(--noir-text); text-decoration: none; }
+.ep-group__title a:hover { color: var(--noir-gold-hi); }
+.ep-group__count { margin-left: 6px; font-style: normal; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--noir-gold); }
+.ep-group__list { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 1px solid var(--noir-line); }
+.ep-group__list li { padding: 2px 0; }
+.ep-group__list a { color: var(--noir-gold-hi); text-decoration: none; }
+.ep-group__list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ep-group__part { color: var(--noir-dim); }
+.ep-group__list a:hover .ep-group__part { color: inherit; }
+
+.char-list { margin: 0; }
+.char-list__item { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(217, 178, 95, .22); }
+.char-list dt { font-weight: 700; color: var(--noir-text); }
+.char-list dd { margin: 0; }
+.char-list dd p { margin: 0 0 4px; line-height: 1.45; }
+.char-list__tag, .char-grid__meta { font-size: .78rem; letter-spacing: .06em; color: var(--noir-dim); }
+.char-list__tag { font-weight: 400; text-transform: uppercase; }
+.char-grid { list-style: none; margin: 0; padding: 0; columns: 3 260px; column-gap: 30px; }
+.char-grid li { break-inside: avoid; display: flex; flex-direction: column; padding: 6px 0; border-bottom: 1px solid rgba(217, 178, 95, .18); }
+.char-grid__name { font-weight: 700; color: var(--noir-text); }
+.char-grid li:target { background: rgba(217, 178, 95, .12); }
+.main-chars__item:target { border-color: var(--noir-gold); }

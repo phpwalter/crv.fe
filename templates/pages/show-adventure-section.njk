@@ -46,12 +46,68 @@
     </li>
     {% endfor %}
   </ol>
+  {% if s.characters and s.characters.length %}
+  <section class="shelf" aria-labelledby="serial-chars-title">
+    <div class="shelf__head">
+      <h2 id="serial-chars-title">Characters in this Story</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      {% if s.charactersHref %}<a class="shelf__more" href="{{ s.charactersHref }}">All characters →</a>{% endif %}
+    </div>
+    <dl class="char-list">
+      {% for c in s.characters %}
+      <div class="char-list__item">
+        <dt>{{ c.name }}{% if c.mentionedOnly %} <span class="char-list__tag">mentioned</span>{% endif %}</dt>
+        <dd>
+          {% if c.note %}<p>{{ c.note }}</p>{% endif %}
+          {% if c.playedBy.length %}<p class="char-list__meta">Played by {% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        </dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
   {% if s.prev or s.next %}
   <nav class="serial-nav" aria-label="Other serials">
     {% if s.prev %}<a class="serial-nav__prev" href="{{ s.prev.href }}"><span>Previous serial</span>{{ s.prev.title }}</a>{% else %}<span></span>{% endif %}
     {% if s.next %}<a class="serial-nav__next" href="{{ s.next.href }}"><span>Next serial</span>{{ s.next.title }}</a>{% endif %}
   </nav>
   {% endif %}
+
+  {% elif s.kind == 'characters' %}
+  {% if s.main.length %}
+  <section class="shelf" aria-labelledby="main-title">
+    <div class="shelf__head"><h2 id="main-title">Main Characters</h2><span class="shelf__rule" aria-hidden="true"></span></div>
+    <dl class="main-chars">
+      {% for c in s.main %}
+      <div class="main-chars__item" id="{{ c.anchor }}">
+        <dt>{{ c.name }}</dt>
+        <dd>
+          {% if c.text %}<p>{{ c.text }}</p>{% endif %}
+          <p class="main-chars__meta">{% if c.playedBy.length %}Played by {% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}{{ c.line }}</p>
+        </dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+  {% for g in s.groups %}
+  <section class="shelf" aria-labelledby="cg-{{ loop.index }}">
+    <div class="shelf__head">
+      <h2 id="cg-{{ loop.index }}">{% if g.href %}<a href="{{ g.href }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %}</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      <span class="shelf__count">{{ g.characters.length }}</span>
+    </div>
+    <ul class="char-grid">
+      {% for c in g.characters %}
+      <li id="{{ c.anchor }}">
+        <span class="char-grid__name">{{ c.name }}</span>
+        <span class="char-grid__meta">{% if c.playedBy.length %}{% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}{% if c.mentionedOnly %}mentioned{% else %}{{ c.line }}{% endif %}{% if c.serials.length > 1 %} · also in {% for x in c.serials %}{% if not loop.first %}<a href="{{ x.href }}">{{ x.title }}</a>{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
 
   {% elif s.kind == 'people' %}
   {% for g in s.groups %}
