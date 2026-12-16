@@ -1150,4 +1150,4 @@ body.theme-jungle {
 /* Show page Main Characters: a small round portrait inline with the name. */
 .main-chars dt:has(.char-portrait--inline) { display: flex; align-items: center; gap: 12px; }
 .char-portrait--inline { flex: none; }
-.cast__as a, .name-list__as a, .credits-table td a { color: inherit; text-decoration-color: var(--noir-gold, currentColor); text-underline-offset: 2px; }
+.cast__as a, .name-list__as a { color: inherit; text-decoration-color: var(--noir-gold, currentColor); text-underline-offset: 2px; }
