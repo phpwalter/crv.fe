@@ -72,16 +72,6 @@
       <h2 id="about-title">About the Show</h2>
       <span class="shelf__rule" aria-hidden="true"></span>
     </div>
-    {% if show.facts.length %}
-    <dl class="facts">
-      {% for fact in show.facts %}
-      <div class="facts__row">
-        <dt>{{ fact.label }}</dt>
-        <dd>{% if fact.href %}<a href="{{ fact.href }}">{{ fact.value }}</a>{% else %}{{ fact.value }}{% endif %}</dd>
-      </div>
-      {% endfor %}
-    </dl>
-    {% endif %}
     {% for para in show.paragraphs %}
     <p class="show-description{% if loop.first %} show-description--lead{% endif %}">{{ para }}</p>
     {% endfor %}
