@@ -15,8 +15,8 @@
     {% if person.portrait %}
     <figure class="person-photo">
       <img src="{{ person.portrait.src }}" srcset="{{ person.portrait.srcset }}" sizes="{{ person.portrait.sizes }}"
-           width="{{ person.portrait.width }}" height="{{ person.portrait.height }}" alt="{{ person.name }}" fetchpriority="high">
-      {% if person.portraitYear %}<figcaption>{{ person.portraitYear }}</figcaption>{% endif %}
+           width="{{ person.portrait.width }}" height="{{ person.portrait.height }}" alt="{{ '' if person.portrait.placeholder else person.name }}" fetchpriority="high">
+      {% if person.portraitYear and not person.portrait.placeholder %}<figcaption>{{ person.portraitYear }}</figcaption>{% endif %}
     </figure>
     {% endif %}
 

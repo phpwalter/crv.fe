@@ -27,7 +27,7 @@
       <li class="cast__item">
         {% if p.thumb %}
         <img class="cast__photo" src="{{ p.thumb.src }}" srcset="{{ p.thumb.srcset }}" sizes="{{ p.thumb.sizes }}"
-             width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+             width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="{{ '' if p.thumb.placeholder else p.name }}" loading="lazy" decoding="async">
         {% else %}
         <span class="cast__photo cast__photo--none" aria-hidden="true"></span>
         {% endif %}
