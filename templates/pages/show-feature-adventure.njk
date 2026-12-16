@@ -21,7 +21,7 @@
       {% else %}{{ show.title }}{% endif %}
     </h1>
     <div class="ahead__info">
-      {% if show.paragraphs.length %}<p class="ahead__lead">{{ show.paragraphs[0] }}</p>{% endif %}
+      {% if f.summary %}<p class="ahead__lead">{{ f.summary }}</p>{% elif show.paragraphs.length %}<p class="ahead__lead">{{ show.paragraphs[0] }}</p>{% endif %}
       {% if show.facts.length %}
       <ul class="ahead__facts">
         {% for fact in show.facts %}<li><span>{{ fact.label }}</span> {% if fact.href %}<a href="{{ fact.href }}">{{ fact.value }}</a>{% else %}{{ fact.value }}{% endif %}</li>{% endfor %}
@@ -68,14 +68,15 @@
   </div>
 
   {# ---- About, the regular sections, every episode ---- #}
-  {% if show.paragraphs.length > 1 or show.alternateTitles.length %}
+  {# With a header summary the description is shown whole here; without one, its first paragraph is the header lead. #}
+  {% set skipFirst = not f.summary %}
+  {% if show.paragraphs.length > (1 if skipFirst else 0) or show.alternateTitles.length %}
   <section class="shelf" aria-labelledby="about-title">
     <div class="shelf__head">
       <h2 id="about-title">About the Show</h2>
       <span class="shelf__rule" aria-hidden="true"></span>
     </div>
-    {# The first paragraph is in the header. #}
-    {% for para in show.paragraphs %}{% if not loop.first %}
+    {% for para in show.paragraphs %}{% if not (skipFirst and loop.first) %}
     <p class="show-description">{{ para }}</p>
     {% endif %}{% endfor %}
     {% if show.alternateTitles.length %}
