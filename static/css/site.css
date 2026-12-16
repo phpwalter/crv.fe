@@ -1106,18 +1106,12 @@ body.theme-jungle {
 .char-list__tag, .char-grid__meta { font-size: .78rem; letter-spacing: .06em; color: var(--noir-dim); }
 .char-list__tag { font-weight: 400; text-transform: uppercase; }
 .char-grid { list-style: none; margin: 0; padding: 0; columns: 3 260px; column-gap: 30px; }
-.char-grid li { break-inside: avoid; display: flex; flex-direction: column; padding: 6px 0; border-bottom: 1px solid rgba(217, 178, 95, .18); }
+.char-grid > li { break-inside: avoid; display: flex; flex-direction: column; padding: 6px 0; border-bottom: 1px solid rgba(217, 178, 95, .18); }
 .char-grid__name { font-weight: 700; color: var(--noir-text); }
-.char-grid li:target { background: rgba(217, 178, 95, .12); }
+.char-grid > li:target { background: rgba(217, 178, 95, .12); }
 .main-chars__item:target { border-color: var(--noir-gold); }
 
 /* ---- Character appearances, character pages, episode characters ---- */
-.appear { list-style: none; margin: 6px 0 0; padding: 0; font-size: .9rem; line-height: 1.5; }
-.appear li { margin: 0; }
-.appear a { color: var(--noir-gold-hi); text-decoration: none; }
-.appear a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.appear__serial { font-style: italic; }
-.theme-noir .appear .appear__serial { color: var(--noir-text); }
 .char-players { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; font-size: 1.1rem; }
 .char-players a { color: var(--noir-gold-hi); }
 .char-players span { margin-left: 4px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--noir-dim); }
@@ -1133,19 +1127,18 @@ body.theme-jungle {
 .ep-chars__by { opacity: .85; }
 .asection__head--text { grid-template-columns: minmax(0, 1fr); padding: 18px 22px; }
 .asection__head--text .asection__intro { max-width: 60em; }
-.appear { font-size: .98rem; }
 
 /* ---- Character portraits ---- */
 .asection__img--portrait { aspect-ratio: 1; object-fit: cover; }
 .asection__credit { margin: 14px 0 0; font-size: .8rem; letter-spacing: .08em; color: var(--noir-dim); }
 .char-portrait { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--noir-gold); background: #1b1b1b; }
 .char-portrait--lg { width: 112px; height: 112px; }
-.main-chars__item--portrait { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.main-chars__item--portrait { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; align-items: start; align-content: start; }
 .main-chars__item--portrait .char-portrait { grid-row: span 2; }
 .main-chars__item--portrait dd { grid-column: 2; }
-.char-grid li.char-grid__item--portrait { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; align-items: center; }
-.char-grid li.char-grid__item--portrait .char-portrait { grid-row: span 3; }
-.char-grid li.char-grid__item--portrait > :not(.char-portrait) { grid-column: 2; }
+.char-grid > li.char-grid__item--portrait { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+.char-grid > li.char-grid__item--portrait .char-portrait { grid-row: span 3; }
+.char-grid > li.char-grid__item--portrait > :not(.char-portrait) { grid-column: 2; }
 
 /* Show page Main Characters: a small round portrait inline with the name. */
 .main-chars dt:has(.char-portrait--inline) { display: flex; align-items: center; gap: 12px; }
@@ -1174,3 +1167,8 @@ body.theme-jungle {
 .page-cast .page-title a { color: inherit; text-decoration: none; }
 .page-cast .page-title a:hover { text-decoration: underline; }
 .page-cast .asection__back { margin-top: 18px; }
+
+/* Characters page: each character's episodes in the shared serial layout. */
+.main-chars .ep-groups, .char-grid .ep-groups { margin-top: 8px; }
+.char-grid .ep-groups { columns: 1; font-size: .92rem; }
+.char-grid .ep-group { margin-bottom: 6px; }
