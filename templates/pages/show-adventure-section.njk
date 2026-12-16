@@ -1,0 +1,183 @@
+{% extends "layouts/base.njk" %}
+{% set s = section %}
+
+{# "The City of the Dead: Parts 1 · 2 · 7" (or "all 10 parts"), each part a link to its episode. #}
+{% macro appearances(c) %}
+<ul class="appear">
+  {% for x in c.serials %}
+  <li><a class="appear__serial" href="{{ x.href }}">{{ x.title }}</a>:
+    {% if x.whole %}<a href="{{ x.href }}">all {{ x.total }} parts</a>
+    {% else %}{% for e in x.parts %}<a href="{{ e.href }}" title="{{ e.title }}">Part {{ e.part }}</a>{% if not loop.last %} · {% endif %}{% endfor %}{% endif %}
+  </li>
+  {% endfor %}
+  {% for e in c.loose %}<li><a href="{{ e.href }}">{{ e.title }}</a></li>{% endfor %}
+</ul>
+{% endmacro %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+<article class="asection">
+  <header class="asection__head{% if not s.image %} asection__head--text{% endif %}">
+    {% if s.image %}
+    <img class="asection__img" src="{{ s.image.src }}" srcset="{{ s.image.srcset }}" sizes="{{ s.image.sizes }}"
+         width="{{ s.image.width }}" height="{{ s.image.height }}" alt="">
+    {% endif %}
+    <div class="asection__titles">
+      <p class="asection__show"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a></p>
+      <h1 class="asection__title">{{ s.heading }}</h1>
+      {% if s.intro %}<p class="asection__intro">{{ s.intro }}</p>{% endif %}
+    </div>
+  </header>
+
+  <nav class="asection__nav" aria-label="{{ show.title }}">
+    <a href="/shows/{{ show.slug }}/">Overview</a>
+    {% for n in sections %}<a href="{{ n.href }}"{% if n.current %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor %}
+  </nav>
+
+  {% if s.kind == 'stories' %}
+  <ol class="serials">
+    {% for x in s.serials %}
+    <li class="serial-card">
+      <h2 class="serial-card__title"><a href="{{ x.href }}">{{ x.title }}</a></h2>
+      <p class="serial-card__count">{{ x.count }}</p>
+      {% if x.teaser %}<p class="serial-card__teaser">{{ x.teaser }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+
+  {% elif s.kind == 'serial' %}
+  <ol class="parts">
+    {% for p in s.parts %}
+    <li class="part">
+      <p class="part__no">Part {{ p.part }}</p>
+      <div class="part__body">
+        <h2 class="part__title"><a href="{{ p.href }}">{{ p.chapter or p.title }}</a></h2>
+        {% if p.synopsis %}<p class="part__synopsis">{{ p.synopsis }}</p>{% endif %}
+        <p class="part__meta">Episode {{ p.number }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if s.characters and s.characters.length %}
+  <section class="shelf" aria-labelledby="serial-chars-title">
+    <div class="shelf__head">
+      <h2 id="serial-chars-title">Characters in this Story</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      {% if s.charactersHref %}<a class="shelf__more" href="{{ s.charactersHref }}">All characters →</a>{% endif %}
+    </div>
+    <dl class="char-list">
+      {% for c in s.characters %}
+      <div class="char-list__item">
+        <dt>{{ c.name }}{% if c.mentionedOnly %} <span class="char-list__tag">mentioned</span>{% endif %}</dt>
+        <dd>
+          {% if c.note %}<p>{{ c.note }}</p>{% endif %}
+          {% if c.playedBy.length %}<p class="char-list__meta">Played by {% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        </dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  {% if s.prev or s.next %}
+  <nav class="serial-nav" aria-label="Other serials">
+    {% if s.prev %}<a class="serial-nav__prev" href="{{ s.prev.href }}"><span>Previous serial</span>{{ s.prev.title }}</a>{% else %}<span></span>{% endif %}
+    {% if s.next %}<a class="serial-nav__next" href="{{ s.next.href }}"><span>Next serial</span>{{ s.next.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
+
+  {% elif s.kind == 'characters' %}
+  {% if s.main.length %}
+  <section class="shelf" aria-labelledby="main-title">
+    <div class="shelf__head"><h2 id="main-title">Main Characters</h2><span class="shelf__rule" aria-hidden="true"></span></div>
+    <dl class="main-chars">
+      {% for c in s.main %}
+      <div class="main-chars__item" id="{{ c.anchor }}">
+        <dt>{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</dt>
+        <dd>
+          {% if c.text %}<p>{{ c.text }}</p>{% endif %}
+          <p class="main-chars__meta">{% if c.playedBy.length %}Played by {% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}{{ c.line }}</p>
+          {{ appearances(c) }}
+        </dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+  {% for g in s.groups %}
+  <section class="shelf" aria-labelledby="cg-{{ loop.index }}">
+    <div class="shelf__head">
+      <h2 id="cg-{{ loop.index }}">{% if g.href %}<a href="{{ g.href }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %}</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      <span class="shelf__count">{{ g.characters.length }}</span>
+    </div>
+    <ul class="char-grid">
+      {% for c in g.characters %}
+      <li id="{{ c.anchor }}">
+        <span class="char-grid__name">{{ c.name }}</span>
+        <span class="char-grid__meta">{% if c.playedBy.length %}{% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}{% if c.mentionedOnly %}mentioned only{% else %}{{ c.line }}{% endif %}</span>
+        {{ appearances(c) }}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+
+  {% elif s.kind == 'character' %}
+  {% set c = s.character %}
+  <section class="shelf" aria-labelledby="ch-played">
+    <div class="shelf__head"><h2 id="ch-played">Played By</h2><span class="shelf__rule" aria-hidden="true"></span></div>
+    <ul class="char-players">
+      {% for p in c.playedBy %}<li>{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %} <span>{{ p.count }} {{ 'episode' if p.count == 1 else 'episodes' }}</span></li>{% endfor %}
+    </ul>
+  </section>
+  <section class="shelf" aria-labelledby="ch-stories">
+    <div class="shelf__head"><h2 id="ch-stories">Stories</h2><span class="shelf__rule" aria-hidden="true"></span><span class="shelf__count">{{ c.serials.length }}</span></div>
+    {{ appearances(c) }}
+  </section>
+  <section class="shelf" aria-labelledby="ch-eps">
+    <div class="shelf__head"><h2 id="ch-eps">Every Episode</h2><span class="shelf__rule" aria-hidden="true"></span><span class="shelf__count">{{ c.episodes.length }}</span></div>
+    <table class="episodes">
+      <thead><tr><th scope="col" class="episodes__no">No.</th><th scope="col">Episode</th><th scope="col">In this episode</th><th scope="col">Played by</th></tr></thead>
+      <tbody>
+        {% for e in c.episodes %}
+        <tr>
+          <td class="episodes__no">{{ e.number }}</td>
+          <td><a href="{{ e.href }}">{{ e.title }}</a>{% if e.chapter %}<br><span class="episodes__arc">{{ e.chapter }}</span>{% endif %}</td>
+          <td>{% if e.mentioned %}<span class="ep-chars__tag">mentioned</span> {% endif %}{{ e.note }}</td>
+          <td>{% for p in e.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% if s.charactersHref %}<p class="asection__back"><a href="{{ s.charactersHref }}">← All characters</a></p>{% endif %}
+
+  {% elif s.kind == 'people' %}
+  {% for g in s.groups %}
+  <section class="shelf"{% if g.role %} aria-labelledby="role-{{ loop.index }}"{% endif %}>
+    {% if g.role %}
+    <div class="shelf__head"><h2 id="role-{{ loop.index }}">{{ g.role }}</h2><span class="shelf__rule" aria-hidden="true"></span></div>
+    {% endif %}
+    <ul class="people-cards">
+      {% for p in g.people %}
+      <li class="person-card">
+        {% if p.thumb %}
+        <img class="person-card__photo" src="{{ p.thumb.src }}" srcset="{{ p.thumb.srcset }}" sizes="{{ p.thumb.sizes }}" width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="" loading="lazy" decoding="async">
+        {% else %}<span class="person-card__photo person-card__photo--none" aria-hidden="true"></span>{% endif %}
+        <div>
+          <h3 class="person-card__name"><a href="/people/{{ p.slug }}/">{{ p.name }}</a></h3>
+          {% if p.line %}<p class="person-card__line">{{ p.line }}</p>{% endif %}
+          {% if p.as %}<p class="person-card__as">as {{ p.as }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% else %}
+  <p class="asection__empty">No one is credited yet.</p>
+  {% endfor %}
+  {% endif %}
+</article>
+{% endblock %}

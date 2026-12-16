@@ -1,0 +1,16 @@
+{# Episode player (featured show pages); needs static/js/player.js. #}
+{% macro player(p, title) %}
+<div class="player" data-episode="{{ p.episodeId }}" data-api="{{ p.apiUrl }}" data-key="{{ p.key }}" data-title="{{ title }}">
+  <button class="player__toggle" type="button" aria-label="Play “{{ title }}”">
+    <svg class="player__icon player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+    <svg class="player__icon player__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+  </button>
+  <span class="player__time" data-current>0:00</span>
+  <input class="player__seek" type="range" min="0" max="0" step="1" value="0" aria-label="Position" disabled>
+  <span class="player__time" data-duration>–:––</span>
+  <span class="player__rule" aria-hidden="true"></span>
+  <svg class="player__vol-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <input class="player__volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+  <p class="player__msg" role="status" hidden></p>
+</div>
+{% endmacro %}
