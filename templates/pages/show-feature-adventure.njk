@@ -2,6 +2,7 @@
 {% from "partials/show-sections.njk" import sections, sourceList %}
 {% from "partials/player.njk" import player %}
 {% from "partials/characters.njk" import playedByLine %}
+{% from "partials/episode-groups.njk" import episodeGroups %}
 {% set f = feature %}
 
 {% block preload %}
@@ -117,16 +118,8 @@
       <span class="shelf__count">{{ episodes.length }}</span>
     </div>
     {# Serial title first, its parts indented beneath; as many columns as fit. #}
-    <div class="ep-groups">
-      {% for g in f.episodeGroups %}
-      <section class="ep-group">
-        <h3 class="ep-group__title">{% if g.href %}<a href="{{ g.href }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %} <span class="ep-group__count">{{ g.count }}</span></h3>
-        <ol class="ep-group__list">
-          {% for e in g.episodes %}
-          <li><a href="{{ e.href }}"><span class="ep-group__part">{{ e.label }}</span>{% if e.chapter %} {{ e.chapter }}{% endif %}</a></li>
-          {% endfor %}
-        </ol>
-      </section>
+    {{ episodeGroups(f.episodeGroups) }}
+  </section>
       {% endfor %}
     </div>
   </section>

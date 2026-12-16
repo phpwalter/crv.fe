@@ -1,4 +1,5 @@
 {% extends "layouts/base.njk" %}
+{% from "partials/episode-groups.njk" import episodeGroups %}
 
 {% block preload %}
 {% if show.img %}
@@ -58,7 +59,9 @@
       <span class="shelf__rule" aria-hidden="true"></span>
       {% if episodes.length %}<span class="shelf__count">{{ episodes.length }}</span>{% endif %}
     </div>
-    {% if episodes.length %}
+    {% if serialGroups %}
+    {{ episodeGroups(serialGroups) }}
+    {% elif episodes.length %}
     <table class="episodes">
       <thead>
         <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Title</th><th scope="col" class="episodes__date">Aired</th><th scope="col" class="episodes__status">Recording</th></tr>

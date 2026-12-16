@@ -1,4 +1,5 @@
 {% extends "layouts/base.njk" %}
+{% from "partials/episode-groups.njk" import episodeGroups %}
 
 {% block preload %}
 {% if person.portrait %}
@@ -57,7 +58,9 @@
     <section class="credit-show" aria-labelledby="show-{{ g.slug }}">
       <h3 id="show-{{ g.slug }}" class="credit-show__title"><a href="/shows/{{ g.slug }}/">{{ g.title }}</a></h3>
       <p class="credit-show__line">{{ g.line }}</p>
-      {% if g.episodes.length %}
+      {% if g.serialGroups %}
+      {{ episodeGroups(g.serialGroups) }}
+      {% elif g.episodes.length %}
       <table class="episodes episodes--credits">
         <thead>
           <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Episode</th><th scope="col" class="episodes__date">Aired</th><th scope="col">{% if g.oneRole and g.episodes[0].performer %}Character{% else %}Credit{% endif %}</th></tr>

@@ -1088,14 +1088,14 @@ body.theme-jungle {
 .ep-groups { columns: 3 300px; column-gap: 34px; }
 .ep-group { break-inside: avoid; margin: 0 0 18px; }
 .ep-group__title { margin: 0 0 4px; font-size: 1.15rem; font-style: italic; }
-.ep-group__title a { color: var(--noir-text); text-decoration: none; }
-.ep-group__title a:hover { color: var(--noir-gold-hi); }
-.ep-group__count { margin-left: 6px; font-style: normal; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--noir-gold); }
-.ep-group__list { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 1px solid var(--noir-line); }
+.ep-group__title a { color: var(--noir-text, var(--ink)); text-decoration: none; }
+.ep-group__title a:hover { color: var(--noir-gold-hi, var(--red-700)); }
+.ep-group__count { margin-left: 6px; font-style: normal; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--noir-gold, var(--gold-700)); }
+.ep-group__list { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 1px solid var(--noir-line, rgba(184, 116, 29, .45)); }
 .ep-group__list li { padding: 2px 0; }
-.ep-group__list a { color: var(--noir-gold-hi); text-decoration: none; }
+.ep-group__list a { color: var(--noir-gold-hi, var(--red-700)); text-decoration: none; }
 .ep-group__list a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.ep-group__part { color: var(--noir-dim); }
+.ep-group__part { color: var(--noir-dim, var(--ink-soft)); }
 .ep-group__list a:hover .ep-group__part { color: inherit; }
 
 .char-list { margin: 0; }
@@ -1151,3 +1151,15 @@ body.theme-jungle {
 .main-chars dt:has(.char-portrait--inline) { display: flex; align-items: center; gap: 12px; }
 .char-portrait--inline { flex: none; }
 .cast__as a, .name-list__as a { color: inherit; text-decoration-color: var(--noir-gold, currentColor); text-underline-offset: 2px; }
+
+/* Episode groups, shared: stand-alone episodes, folded serials (long lists), light pages. */
+.ep-group--single { margin: 0 0 6px; font-size: 1.05rem; font-style: italic; }
+.ep-group--single a, .ep-group__more a { color: var(--noir-text, var(--ink)); text-decoration: none; }
+.ep-group--single a:hover, .ep-group__more a:hover { color: var(--noir-gold-hi, var(--red-700)); }
+.ep-group--fold > summary { cursor: pointer; list-style: none; }
+.ep-group--fold > summary::-webkit-details-marker { display: none; }
+.ep-group--fold > summary::before { content: "▸"; display: inline-block; width: 1em; font-style: normal; color: var(--noir-gold, var(--gold-700)); transition: transform .15s; }
+.ep-group--fold[open] > summary::before { transform: rotate(90deg); }
+.ep-group--fold > summary:hover { color: var(--noir-gold-hi, var(--red-700)); }
+.ep-group--fold .ep-group__list, .ep-group__more { margin-left: 1em; }
+.ep-group__more { margin-top: 2px; margin-bottom: 4px; font-size: .9rem; }
