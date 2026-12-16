@@ -1163,3 +1163,5 @@ body.theme-jungle {
 .ep-group--fold > summary:hover { color: var(--noir-gold-hi, var(--red-700)); }
 .ep-group--fold .ep-group__list, .ep-group__more { margin-left: 1em; }
 .ep-group__more { margin-top: 2px; margin-bottom: 4px; font-size: .9rem; }
+.ep-group--fold { margin-bottom: 6px; }
+.ep-group--fold[open] { margin-bottom: 14px; }
