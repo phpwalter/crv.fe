@@ -1131,3 +1131,6 @@ body.theme-jungle {
 .ep-chars__item--role dt { font-weight: 400; font-style: italic; }
 .ep-chars__tag { font-weight: 400; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
 .ep-chars__by { opacity: .85; }
+.asection__head--text { grid-template-columns: minmax(0, 1fr); padding: 18px 22px; }
+.asection__head--text .asection__intro { max-width: 60em; }
+.appear { font-size: .98rem; }

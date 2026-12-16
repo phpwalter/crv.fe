@@ -18,7 +18,7 @@
 {% include "partials/breadcrumb.njk" %}
 
 <article class="asection">
-  <header class="asection__head">
+  <header class="asection__head{% if not s.image %} asection__head--text{% endif %}">
     {% if s.image %}
     <img class="asection__img" src="{{ s.image.src }}" srcset="{{ s.image.srcset }}" sizes="{{ s.image.sizes }}"
          width="{{ s.image.width }}" height="{{ s.image.height }}" alt="">
