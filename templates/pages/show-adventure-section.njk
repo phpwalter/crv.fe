@@ -3,18 +3,6 @@
 {% from "partials/characters.njk" import playedByLine, player %}
 {% from "partials/episode-groups.njk" import episodeGroups %}
 
-{# "The City of the Dead: Parts 1 · 2 · 7" (or "all 10 parts"), each part a link to its episode. #}
-{% macro appearances(c) %}
-<ul class="appear">
-  {% for x in c.serials %}
-  <li><a class="appear__serial" href="{{ x.href }}">{{ x.title }}</a>:
-    {% if x.whole %}<a href="{{ x.href }}">all {{ x.total }} parts</a>
-    {% else %}{% for e in x.parts %}<a href="{{ e.href }}" title="{{ e.title }}">Part {{ e.part }}</a>{% if not loop.last %} · {% endif %}{% endfor %}{% endif %}
-  </li>
-  {% endfor %}
-  {% for e in c.loose %}<li><a href="{{ e.href }}">{{ e.title }}</a></li>{% endfor %}
-</ul>
-{% endmacro %}
 
 {% block main %}
 {% include "partials/breadcrumb.njk" %}
@@ -101,7 +89,7 @@
         <dd>
           {% if c.text %}<p>{{ c.text }}</p>{% endif %}
           <p class="main-chars__meta">{{ playedByLine(c) }}</p>
-          {{ appearances(c) }}
+          {{ episodeGroups(c.episodeGroups) }}
         </dd>
       </div>
       {% endfor %}
@@ -121,7 +109,7 @@
         {% if c.portrait %}<img class="char-portrait" src="{{ c.portrait.small.src }}" srcset="{{ c.portrait.small.srcset }}" sizes="56px" width="56" height="56" alt="" loading="lazy" decoding="async">{% endif %}
         <span class="char-grid__name">{{ c.name }}</span>
         <span class="char-grid__meta">{{ playedByLine(c, '') }}</span>
-        {{ appearances(c) }}
+        {{ episodeGroups(c.episodeGroups) }}
       </li>
       {% endfor %}
     </ul>
