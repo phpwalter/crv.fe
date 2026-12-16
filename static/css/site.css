@@ -1064,5 +1064,6 @@ body.theme-jungle {
   .ahead__lead { font-size: .98rem; }
   .arow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .afeat { grid-column: 1 / -1; }
+  .afeat__main { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); }
   .asection__head { grid-template-columns: 200px minmax(0, 1fr); }
 }
