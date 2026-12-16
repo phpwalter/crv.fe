@@ -1,5 +1,6 @@
 {% extends "layouts/base.njk" %}
 {% set s = section %}
+{% from "partials/characters.njk" import playedByLine, player %}
 
 {# "The City of the Dead: Parts 1 · 2 · 7" (or "all 10 parts"), each part a link to its episode. #}
 {% macro appearances(c) %}
@@ -98,7 +99,7 @@
         <dt>{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</dt>
         <dd>
           {% if c.text %}<p>{{ c.text }}</p>{% endif %}
-          <p class="main-chars__meta">{% if c.playedBy.length %}Played by {% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}{{ c.line }}</p>
+          <p class="main-chars__meta">{{ playedByLine(c) }}</p>
           {{ appearances(c) }}
         </dd>
       </div>
@@ -118,7 +119,7 @@
       <li id="{{ c.anchor }}"{% if c.portrait %} class="char-grid__item--portrait"{% endif %}>
         {% if c.portrait %}<img class="char-portrait" src="{{ c.portrait.small.src }}" srcset="{{ c.portrait.small.srcset }}" sizes="56px" width="56" height="56" alt="" loading="lazy" decoding="async">{% endif %}
         <span class="char-grid__name">{{ c.name }}</span>
-        <span class="char-grid__meta">{% if c.playedBy.length %}{% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}{% if c.mentionedOnly %}mentioned only{% else %}{{ c.line }}{% endif %}</span>
+        <span class="char-grid__meta">{{ playedByLine(c, '') }}</span>
         {{ appearances(c) }}
       </li>
       {% endfor %}
@@ -132,6 +133,8 @@
     <div class="shelf__head"><h2 id="ch-played">Played By</h2><span class="shelf__rule" aria-hidden="true"></span></div>
     <ul class="char-players">
       {% for p in c.playedBy %}<li>{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %} <span>{{ p.count }} {{ 'episode' if p.count == 1 else 'episodes' }}</span></li>{% endfor %}
+      {% if c.uncredited %}<li>Uncredited <span>{{ c.uncredited }} {{ 'episode' if c.uncredited == 1 else 'episodes' }}</span></li>{% endif %}
+      {% if c.mentioned %}<li>Mentioned only <span>{{ c.mentioned }} {{ 'episode' if c.mentioned == 1 else 'episodes' }}</span></li>{% endif %}
     </ul>
   </section>
   <section class="shelf" aria-labelledby="ch-stories">

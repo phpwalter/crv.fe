@@ -1,4 +1,5 @@
 {% extends "layouts/base.njk" %}
+{% from "partials/characters.njk" import castCharacters %}
 
 {% block preload %}
 {% if episode.art %}
@@ -64,7 +65,7 @@
           {% for c in episode.cast %}
           <tr>
             <th scope="row">{{ person(c) }}{% if c.credited_as %} <span class="episodes__arc">(as {{ c.credited_as }})</span>{% endif %}</th>
-            <td>{% if c.characters.length %}{{ c.characters | join(', ') }}{% elif c.role != 'Actor' %}{{ c.role }}{% endif %}</td>
+            <td>{% if c.characters.length %}{{ castCharacters(c.characters) }}{% elif c.role != 'Actor' %}{{ c.role }}{% endif %}</td>
           </tr>
           {% endfor %}
         </tbody>
