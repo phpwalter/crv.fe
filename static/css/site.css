@@ -965,16 +965,19 @@ body.theme-jungle {
 
 /* ---- Header: a title piece, not a full-width painting ---- */
 .ahead {
-  display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 26px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 26px; align-items: stretch;
   padding: 12px; border: 3px solid var(--noir-gold); background: #133020;
 }
 .ahead__title { margin: 0; line-height: 0; }
 .ahead__title img { width: 100%; height: auto; }   /* the card has its own frame */
-.ahead__info { min-width: 0; }
+/* Same 12px inset as the card: the lead starts level with the card's top edge, the facts
+   (with their rule) sit level with its bottom edge. */
+.ahead__info { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
 .ahead__lead {
-  margin: 0; font-size: 1.08rem; line-height: 1.5; color: var(--noir-text);
+  margin: -.3em 0 0;   /* cancel the line's leading so the first line's capitals meet the card's top */
+  font-size: 1.08rem; line-height: 1.5; color: var(--noir-text);
 }
-.ahead__facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; padding: 10px 0 0; border-top: 1px solid var(--noir-line); }
+.ahead__facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 -.25em; padding: 10px 0 0; border-top: 1px solid var(--noir-line); }
 .ahead__facts li { font-size: 1rem; color: var(--noir-text); }
 .ahead__facts span { margin-right: 4px; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--noir-gold); }
 .ahead__facts a { color: var(--noir-gold-hi); }
