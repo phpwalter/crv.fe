@@ -86,6 +86,23 @@
   </div>
   {% endif %}
 
+  {% if episode.characters.length %}
+  <section class="shelf" aria-labelledby="characters-title">
+    <div class="shelf__head"><h2 id="characters-title">Characters in this Episode</h2><span class="shelf__rule" aria-hidden="true"></span></div>
+    <dl class="ep-chars">
+      {% for c in episode.characters %}
+      <div class="ep-chars__item{% if not c.named %} ep-chars__item--role{% endif %}">
+        <dt>{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}{% if c.mentioned %} <span class="ep-chars__tag">mentioned</span>{% endif %}</dt>
+        <dd>
+          {%- if c.note %}{{ c.note }}{% endif -%}
+          {%- if c.playedBy.length %}{% if c.note %} · {% endif %}<span class="ep-chars__by">played by {% for p in c.playedBy %}{% if p.slug %}<a href="/people/{{ p.slug }}/">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif -%}
+        </dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
   {% if episode.adaptations.length %}
   <section class="shelf" aria-labelledby="source-title">
     <div class="shelf__head"><h2 id="source-title">Based On</h2><span class="shelf__rule" aria-hidden="true"></span></div>

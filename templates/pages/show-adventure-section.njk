@@ -1,6 +1,19 @@
 {% extends "layouts/base.njk" %}
 {% set s = section %}
 
+{# "The City of the Dead: Parts 1 · 2 · 7" (or "all 10 parts"), each part a link to its episode. #}
+{% macro appearances(c) %}
+<ul class="appear">
+  {% for x in c.serials %}
+  <li><a class="appear__serial" href="{{ x.href }}">{{ x.title }}</a>:
+    {% if x.whole %}<a href="{{ x.href }}">all {{ x.total }} parts</a>
+    {% else %}{% for e in x.parts %}<a href="{{ e.href }}" title="{{ e.title }}">Part {{ e.part }}</a>{% if not loop.last %} · {% endif %}{% endfor %}{% endif %}
+  </li>
+  {% endfor %}
+  {% for e in c.loose %}<li><a href="{{ e.href }}">{{ e.title }}</a></li>{% endfor %}
+</ul>
+{% endmacro %}
+
 {% block main %}
 {% include "partials/breadcrumb.njk" %}
 
@@ -81,10 +94,11 @@
     <dl class="main-chars">
       {% for c in s.main %}
       <div class="main-chars__item" id="{{ c.anchor }}">
-        <dt>{{ c.name }}</dt>
+        <dt>{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</dt>
         <dd>
           {% if c.text %}<p>{{ c.text }}</p>{% endif %}
           <p class="main-chars__meta">{% if c.playedBy.length %}Played by {% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}{{ c.line }}</p>
+          {{ appearances(c) }}
         </dd>
       </div>
       {% endfor %}
@@ -102,12 +116,43 @@
       {% for c in g.characters %}
       <li id="{{ c.anchor }}">
         <span class="char-grid__name">{{ c.name }}</span>
-        <span class="char-grid__meta">{% if c.playedBy.length %}{% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}{% if c.mentionedOnly %}mentioned{% else %}{{ c.line }}{% endif %}{% if c.serials.length > 1 %} · also in {% for x in c.serials %}{% if not loop.first %}<a href="{{ x.href }}">{{ x.title }}</a>{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}{% endif %}</span>
+        <span class="char-grid__meta">{% if c.playedBy.length %}{% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}{% if c.mentionedOnly %}mentioned only{% else %}{{ c.line }}{% endif %}</span>
+        {{ appearances(c) }}
       </li>
       {% endfor %}
     </ul>
   </section>
   {% endfor %}
+
+  {% elif s.kind == 'character' %}
+  {% set c = s.character %}
+  <section class="shelf" aria-labelledby="ch-played">
+    <div class="shelf__head"><h2 id="ch-played">Played By</h2><span class="shelf__rule" aria-hidden="true"></span></div>
+    <ul class="char-players">
+      {% for p in c.playedBy %}<li>{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %} <span>{{ p.count }} {{ 'episode' if p.count == 1 else 'episodes' }}</span></li>{% endfor %}
+    </ul>
+  </section>
+  <section class="shelf" aria-labelledby="ch-stories">
+    <div class="shelf__head"><h2 id="ch-stories">Stories</h2><span class="shelf__rule" aria-hidden="true"></span><span class="shelf__count">{{ c.serials.length }}</span></div>
+    {{ appearances(c) }}
+  </section>
+  <section class="shelf" aria-labelledby="ch-eps">
+    <div class="shelf__head"><h2 id="ch-eps">Every Episode</h2><span class="shelf__rule" aria-hidden="true"></span><span class="shelf__count">{{ c.episodes.length }}</span></div>
+    <table class="episodes">
+      <thead><tr><th scope="col" class="episodes__no">No.</th><th scope="col">Episode</th><th scope="col">In this episode</th><th scope="col">Played by</th></tr></thead>
+      <tbody>
+        {% for e in c.episodes %}
+        <tr>
+          <td class="episodes__no">{{ e.number }}</td>
+          <td><a href="{{ e.href }}">{{ e.title }}</a>{% if e.chapter %}<br><span class="episodes__arc">{{ e.chapter }}</span>{% endif %}</td>
+          <td>{% if e.mentioned %}<span class="ep-chars__tag">mentioned</span> {% endif %}{{ e.note }}</td>
+          <td>{% for p in e.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% if s.charactersHref %}<p class="asection__back"><a href="{{ s.charactersHref }}">← All characters</a></p>{% endif %}
 
   {% elif s.kind == 'people' %}
   {% for g in s.groups %}

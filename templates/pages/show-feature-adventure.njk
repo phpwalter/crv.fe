@@ -94,7 +94,7 @@
     <dl class="main-chars">
       {% for c in mc.main %}
       <div class="main-chars__item">
-        <dt>{% if mc.href %}<a href="{{ mc.href }}#{{ c.anchor }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</dt>
+        <dt>{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</dt>
         <dd>
           {% if c.text %}<p>{{ c.text }}</p>{% endif %}
           <p class="main-chars__meta">{% if c.playedBy.length %}Played by {% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}{{ c.line }}</p>
