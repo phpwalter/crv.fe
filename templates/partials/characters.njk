@@ -3,13 +3,14 @@
 
 {#
   Who played a character. One actor and nobody uncredited: "Played by Jack Edwards · 34 episodes".
-  Several actors, or some episodes with no one credited: each actor's own count instead of the total,
-  "Played by David Ellis (23), Russell Thorson (16), Elliott Lewis (10), uncredited (2)".
+  Several actors, or episodes with no one credited, or episodes where the character is only mentioned:
+  each actor's own count instead of the total, so the numbers add up,
+  "Played by David Ellis (23), Russell Thorson (16), Elliott Lewis (10), mentioned (2)".
 #}
 {% macro playedByLine(c, prefix = 'Played by ') %}
-{%- set split = c.playedBy.length > 1 or (c.uncredited and c.playedBy.length) -%}
+{%- set split = c.playedBy.length > 1 or ((c.uncredited or c.mentioned) and c.playedBy.length) -%}
 {%- if split -%}
-{{ prefix }}{% for p in c.playedBy %}{{ player(p) }} ({{ p.count }}){% if not loop.last or c.uncredited %}, {% endif %}{% endfor %}{% if c.uncredited %}uncredited ({{ c.uncredited }}){% endif %}
+{{ prefix }}{% for p in c.playedBy %}{{ player(p) }} ({{ p.count }}){% if not loop.last %}, {% endif %}{% endfor %}{% if c.uncredited %}, uncredited ({{ c.uncredited }}){% endif %}{% if c.mentioned %}, mentioned ({{ c.mentioned }}){% endif %}
 {%- elif c.playedBy.length -%}
 {{ prefix }}{{ player(c.playedBy[0]) }} · {% if c.mentionedOnly %}mentioned only{% else %}{{ c.line }}{% endif %}
 {%- elif c.mentionedOnly -%}mentioned only{%- else -%}{{ c.line }}{%- endif -%}

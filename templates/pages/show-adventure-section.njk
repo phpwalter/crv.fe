@@ -134,6 +134,7 @@
     <ul class="char-players">
       {% for p in c.playedBy %}<li>{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %} <span>{{ p.count }} {{ 'episode' if p.count == 1 else 'episodes' }}</span></li>{% endfor %}
       {% if c.uncredited %}<li>Uncredited <span>{{ c.uncredited }} {{ 'episode' if c.uncredited == 1 else 'episodes' }}</span></li>{% endif %}
+      {% if c.mentioned %}<li>Mentioned only <span>{{ c.mentioned }} {{ 'episode' if c.mentioned == 1 else 'episodes' }}</span></li>{% endif %}
     </ul>
   </section>
   <section class="shelf" aria-labelledby="ch-stories">
