@@ -1,3 +1,4 @@
+{% from "partials/characters.njk" import castCharacters %}
 {# Show page sections shared by the regular and the featured show page. #}
 
 {% macro person(p, linkPeople) %}{% if linkPeople %}<a href="/people/{{ p.slug }}/">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% endmacro %}
@@ -32,7 +33,7 @@
         {% endif %}
         <span class="cast__text">
           <span class="cast__name">{{ person(p, linked.people) }}</span>
-          {% if p.as %}<span class="cast__as">as {{ p.as }}</span>
+          {% if p.as.length %}<span class="cast__as">as {{ castCharacters(p.as, p.asMore) }}</span>
           {% elif p.role.code != 'actor' %}<span class="cast__as">{{ p.role.name }}</span>{% endif %}
           {% if p.line %}<span class="cast__line">{{ p.line }}</span>{% endif %}
         </span>
@@ -43,7 +44,7 @@
     <details class="more-cast">
       <summary>{{ cast.more.length }} more cast members</summary>
       <ul class="name-list">
-        {% for p in cast.more %}<li>{{ person(p, linked.people) }}{% if p.as %} <span class="name-list__as">as {{ p.as }}</span>{% endif %}</li>{% endfor %}
+        {% for p in cast.more %}<li>{{ person(p, linked.people) }}{% if p.as.length %} <span class="name-list__as">as {{ castCharacters(p.as, p.asMore) }}</span>{% endif %}</li>{% endfor %}
       </ul>
     </details>
     {% endif %}

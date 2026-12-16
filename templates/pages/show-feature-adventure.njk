@@ -1,6 +1,7 @@
 {% extends "layouts/base.njk" %}
 {% from "partials/show-sections.njk" import sections, sourceList %}
 {% from "partials/player.njk" import player %}
+{% from "partials/characters.njk" import playedByLine %}
 {% set f = feature %}
 
 {% block preload %}
@@ -94,10 +95,10 @@
     <dl class="main-chars">
       {% for c in mc.main %}
       <div class="main-chars__item">
-        <dt>{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</dt>
+        <dt>{% if c.portrait %}<img class="char-portrait char-portrait--inline" src="{{ c.portrait.small.src }}" srcset="{{ c.portrait.small.srcset }}" sizes="56px" width="56" height="56" alt="" loading="lazy" decoding="async">{% endif %}{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</dt>
         <dd>
           {% if c.text %}<p>{{ c.text }}</p>{% endif %}
-          <p class="main-chars__meta">{% if c.playedBy.length %}Played by {% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}{{ c.line }}</p>
+          <p class="main-chars__meta">{{ playedByLine(c) }}</p>
         </dd>
       </div>
       {% endfor %}
