@@ -1134,3 +1134,15 @@ body.theme-jungle {
 .asection__head--text { grid-template-columns: minmax(0, 1fr); padding: 18px 22px; }
 .asection__head--text .asection__intro { max-width: 60em; }
 .appear { font-size: .98rem; }
+
+/* ---- Character portraits ---- */
+.asection__img--portrait { aspect-ratio: 1; object-fit: cover; }
+.asection__credit { margin: 14px 0 0; font-size: .8rem; letter-spacing: .08em; color: var(--noir-dim); }
+.char-portrait { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--noir-gold); background: #1b1b1b; }
+.char-portrait--lg { width: 112px; height: 112px; }
+.main-chars__item--portrait { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.main-chars__item--portrait .char-portrait { grid-row: span 2; }
+.main-chars__item--portrait dd { grid-column: 2; }
+.char-grid li.char-grid__item--portrait { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+.char-grid li.char-grid__item--portrait .char-portrait { grid-row: span 3; }
+.char-grid li.char-grid__item--portrait > :not(.char-portrait) { grid-column: 2; }

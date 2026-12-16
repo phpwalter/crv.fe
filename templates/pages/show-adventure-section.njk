@@ -20,8 +20,8 @@
 <article class="asection">
   <header class="asection__head{% if not s.image %} asection__head--text{% endif %}">
     {% if s.image %}
-    <img class="asection__img" src="{{ s.image.src }}" srcset="{{ s.image.srcset }}" sizes="{{ s.image.sizes }}"
-         width="{{ s.image.width }}" height="{{ s.image.height }}" alt="">
+    <img class="asection__img{% if s.kind == 'character' %} asection__img--portrait{% endif %}" src="{{ s.image.src }}" srcset="{{ s.image.srcset }}" sizes="{{ s.image.sizes }}"
+         width="{{ s.image.width }}" height="{{ s.image.height }}" alt="{{ s.image.alt or '' }}">
     {% endif %}
     <div class="asection__titles">
       <p class="asection__show"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a></p>
@@ -93,7 +93,8 @@
     <div class="shelf__head"><h2 id="main-title">Main Characters</h2><span class="shelf__rule" aria-hidden="true"></span></div>
     <dl class="main-chars">
       {% for c in s.main %}
-      <div class="main-chars__item" id="{{ c.anchor }}">
+      <div class="main-chars__item{% if c.portrait %} main-chars__item--portrait{% endif %}" id="{{ c.anchor }}">
+        {% if c.portrait %}<img class="char-portrait char-portrait--lg" src="{{ c.portrait.small.src }}" srcset="{{ c.portrait.small.srcset }}" sizes="112px" width="112" height="112" alt="" loading="lazy" decoding="async">{% endif %}
         <dt>{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</dt>
         <dd>
           {% if c.text %}<p>{{ c.text }}</p>{% endif %}
@@ -114,7 +115,8 @@
     </div>
     <ul class="char-grid">
       {% for c in g.characters %}
-      <li id="{{ c.anchor }}">
+      <li id="{{ c.anchor }}"{% if c.portrait %} class="char-grid__item--portrait"{% endif %}>
+        {% if c.portrait %}<img class="char-portrait" src="{{ c.portrait.small.src }}" srcset="{{ c.portrait.small.srcset }}" sizes="56px" width="56" height="56" alt="" loading="lazy" decoding="async">{% endif %}
         <span class="char-grid__name">{{ c.name }}</span>
         <span class="char-grid__meta">{% if c.playedBy.length %}{% for p in c.playedBy %}{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %} · {% endif %}{% if c.mentionedOnly %}mentioned only{% else %}{{ c.line }}{% endif %}</span>
         {{ appearances(c) }}
@@ -152,6 +154,7 @@
       </tbody>
     </table>
   </section>
+  {% if s.credit %}<p class="asection__credit">Portrait: {{ s.credit }}</p>{% endif %}
   {% if s.charactersHref %}<p class="asection__back"><a href="{{ s.charactersHref }}">← All characters</a></p>{% endif %}
 
   {% elif s.kind == 'people' %}
