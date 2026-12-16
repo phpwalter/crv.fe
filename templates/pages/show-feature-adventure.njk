@@ -67,18 +67,21 @@
   </div>
 
   {# ---- About, the regular sections, every episode ---- #}
+  {% if show.paragraphs.length > 1 or show.alternateTitles.length %}
   <section class="shelf" aria-labelledby="about-title">
     <div class="shelf__head">
       <h2 id="about-title">About the Show</h2>
       <span class="shelf__rule" aria-hidden="true"></span>
     </div>
-    {% for para in show.paragraphs %}
-    <p class="show-description{% if loop.first %} show-description--lead{% endif %}">{{ para }}</p>
-    {% endfor %}
+    {# The first paragraph is in the header. #}
+    {% for para in show.paragraphs %}{% if not loop.first %}
+    <p class="show-description">{{ para }}</p>
+    {% endif %}{% endfor %}
     {% if show.alternateTitles.length %}
     <p class="show-aka"><span class="label">Also known as</span> {{ show.alternateTitles | join(' · ') }}</p>
     {% endif %}
   </section>
+  {% endif %}
 
   {{ sections(show, cast, linked) }}
 
