@@ -963,10 +963,22 @@ body.theme-jungle {
   background: radial-gradient(ellipse at 50% 0, #1c3d26 0, #10261a 60%) fixed, var(--noir-bg);
 }
 
-/* ---- Hero ---- */
-.ahero { border: 3px solid var(--noir-gold); outline: 1px solid rgba(0, 0, 0, .5); background: #0c1d12; }
-.ahero__title { margin: 0; line-height: 0; }
-.ahero__title img { width: 100%; height: auto; }
+/* ---- Header: a title piece, not a full-width painting ---- */
+.ahead {
+  display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 26px; align-items: center;
+  padding: 12px; border: 3px solid var(--noir-gold); background: #133020;
+}
+.ahead__title { margin: 0; line-height: 0; }
+.ahead__title img { width: 100%; height: auto; border: 1.5px solid var(--noir-gold); }
+.ahead__info { min-width: 0; }
+.ahead__lead {
+  margin: 0; font-size: 1.12rem; line-height: 1.5; color: var(--noir-text);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden;
+}
+.ahead__facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; padding: 10px 0 0; border-top: 1px solid var(--noir-line); }
+.ahead__facts li { font-size: 1rem; color: var(--noir-text); }
+.ahead__facts span { margin-right: 4px; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--noir-gold); }
+.ahead__facts a { color: var(--noir-gold-hi); }
 
 /* ---- Featured panel and the three tiles, as in the painted mockup ---- */
 .arow {
@@ -1049,6 +1061,8 @@ body.theme-jungle {
 .person-card__as { margin: 4px 0 0; font-style: italic; color: var(--noir-dim); }
 
 @media (max-width: 1100px) {
+  .ahead { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); gap: 18px; }
+  .ahead__lead { font-size: 1rem; -webkit-line-clamp: 4; line-clamp: 4; }
   .arow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .afeat { grid-column: 1 / -1; }
   .asection__head { grid-template-columns: 200px minmax(0, 1fr); }

@@ -11,14 +11,22 @@
 {% include "partials/breadcrumb.njk" %}
 
 <article class="show show--feature show--adventure">
-  {# ---- Painted hero: its lettering is the title ---- #}
-  <header class="ahero">
-    <h1 class="ahero__title">
+  {# ---- Header: the painted title identifies the page; the show's lead and facts beside it ---- #}
+  <header class="ahead">
+    <h1 class="ahead__title">
       {% if f.hero %}
       <img src="{{ f.hero.src }}" srcset="{{ f.hero.srcset }}" sizes="{{ f.hero.sizes }}"
            width="{{ f.hero.width }}" height="{{ f.hero.height }}" alt="{{ f.hero.alt or show.title }}" fetchpriority="high">
       {% else %}{{ show.title }}{% endif %}
     </h1>
+    <div class="ahead__info">
+      {% if show.paragraphs.length %}<p class="ahead__lead">{{ show.paragraphs[0] }}</p>{% endif %}
+      {% if show.facts.length %}
+      <ul class="ahead__facts">
+        {% for fact in show.facts %}<li><span>{{ fact.label }}</span> {% if fact.href %}<a href="{{ fact.href }}">{{ fact.value }}</a>{% else %}{{ fact.value }}{% endif %}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
   </header>
 
   {# ---- Featured serial (changes daily) | Stories | Cast | Writers ---- #}
