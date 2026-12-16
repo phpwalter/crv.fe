@@ -1106,9 +1106,9 @@ body.theme-jungle {
 .char-list__tag, .char-grid__meta { font-size: .78rem; letter-spacing: .06em; color: var(--noir-dim); }
 .char-list__tag { font-weight: 400; text-transform: uppercase; }
 .char-grid { list-style: none; margin: 0; padding: 0; columns: 3 260px; column-gap: 30px; }
-.char-grid li { break-inside: avoid; display: flex; flex-direction: column; padding: 6px 0; border-bottom: 1px solid rgba(217, 178, 95, .18); }
+.char-grid > li { break-inside: avoid; display: flex; flex-direction: column; padding: 6px 0; border-bottom: 1px solid rgba(217, 178, 95, .18); }
 .char-grid__name { font-weight: 700; color: var(--noir-text); }
-.char-grid li:target { background: rgba(217, 178, 95, .12); }
+.char-grid > li:target { background: rgba(217, 178, 95, .12); }
 .main-chars__item:target { border-color: var(--noir-gold); }
 
 /* ---- Character appearances, character pages, episode characters ---- */
@@ -1136,9 +1136,9 @@ body.theme-jungle {
 .main-chars__item--portrait { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; align-items: start; align-content: start; }
 .main-chars__item--portrait .char-portrait { grid-row: span 2; }
 .main-chars__item--portrait dd { grid-column: 2; }
-.char-grid li.char-grid__item--portrait { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; align-items: center; }
-.char-grid li.char-grid__item--portrait .char-portrait { grid-row: span 3; }
-.char-grid li.char-grid__item--portrait > :not(.char-portrait) { grid-column: 2; }
+.char-grid > li.char-grid__item--portrait { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+.char-grid > li.char-grid__item--portrait .char-portrait { grid-row: span 3; }
+.char-grid > li.char-grid__item--portrait > :not(.char-portrait) { grid-column: 2; }
 
 /* Show page Main Characters: a small round portrait inline with the name. */
 .main-chars dt:has(.char-portrait--inline) { display: flex; align-items: center; gap: 12px; }
