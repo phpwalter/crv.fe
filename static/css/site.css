@@ -1149,6 +1149,9 @@ body.theme-jungle {
 .ep-group--single { margin: 0 0 6px; font-size: 1.05rem; font-style: italic; }
 .ep-group--single a, .ep-group__more a { color: var(--noir-text, var(--ink)); text-decoration: none; }
 .ep-group--single a:hover, .ep-group__more a:hover { color: var(--noir-gold-hi, var(--red-700)); }
+/* A single episode on a person page: its number before, its air date after */
+.ep-group__no { display: inline-block; min-width: 2.2em; font-style: normal; font-size: .8rem; color: var(--noir-dim, var(--ink-soft)); font-variant-numeric: tabular-nums; }
+.ep-group__date { margin-left: 6px; font-style: normal; font-size: .8rem; color: var(--noir-dim, var(--ink-soft)); white-space: nowrap; }
 .ep-group--fold > summary { cursor: pointer; list-style: none; }
 .ep-group--fold > summary::-webkit-details-marker { display: none; }
 .ep-group--fold > summary::before { content: "▸"; display: inline-block; width: 1em; font-style: normal; color: var(--noir-gold, var(--gold-700)); transition: transform .15s; }
