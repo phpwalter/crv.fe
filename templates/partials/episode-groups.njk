@@ -16,7 +16,7 @@
 <div class="ep-groups">
   {% for g in groups %}
   {% if g.kind == 'single' %}
-  <p class="ep-group ep-group--single"><a href="{{ g.href }}">{{ g.title }}</a></p>
+  <p class="ep-group ep-group--single">{% if g.date %}<span class="ep-group__no">{{ g.number if g.number else "" }}</span> {% endif %}<a href="{{ g.href }}">{{ g.title }}</a>{% if g.date %} <span class="ep-group__date">{{ g.date }}</span>{% endif %}</p>
   {% elif g.collapsed %}
   <details class="ep-group ep-group--fold">
     <summary class="ep-group__title">{{ g.title }} <span class="ep-group__count">{{ g.count }}</span></summary>
