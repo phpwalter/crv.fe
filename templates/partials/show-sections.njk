@@ -1,0 +1,98 @@
+{% from "partials/characters.njk" import castCharacters %}
+{# Show page sections shared by the regular and the featured show page. #}
+
+{% macro person(p, linkPeople) %}{% if linkPeople %}<a href="/people/{{ p.slug }}/">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% endmacro %}
+
+{% macro castItem(p, linked) %}
+<li class="cast__item">
+  {% if p.thumb %}
+  <img class="cast__photo" src="{{ p.thumb.src }}" srcset="{{ p.thumb.srcset }}" sizes="{{ p.thumb.sizes }}"
+       width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="{{ '' if p.thumb.placeholder else p.name }}" loading="lazy" decoding="async">
+  {% else %}
+  <span class="cast__photo cast__photo--none" aria-hidden="true"></span>
+  {% endif %}
+  <span class="cast__text">
+    <span class="cast__name">{{ person(p, linked.people) }}</span>
+    {% if p.as.length %}<span class="cast__as">as {{ castCharacters(p.as, p.asMore) }}</span>
+    {% elif p.role.code != 'actor' %}<span class="cast__as">{{ p.role.name }}</span>{% endif %}
+    {% if p.line %}<span class="cast__line">{{ p.line }}</span>{% endif %}
+  </span>
+</li>
+{% endmacro %}
+
+{% macro sections(show, cast, linked) %}
+  {% if show.runs.length %}
+  <section class="shelf" aria-labelledby="runs-title">
+    <div class="shelf__head">
+      <h2 id="runs-title">On the Air</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    <ul class="runs">
+      {% for run in show.runs %}<li>{{ run }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if cast.featured.length %}
+  <section class="shelf" aria-labelledby="cast-title">
+    <div class="shelf__head">
+      <h2 id="cast-title">Cast</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    <ul class="cast">
+      {% for p in cast.featured %}{{ castItem(p, linked) }}{% endfor %}
+    </ul>
+    {% if cast.full %}<p class="full-cast"><a href="{{ cast.full.href }}">Full cast ({{ cast.full.count }}) →</a></p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if cast.crew.length %}
+  <section class="shelf" aria-labelledby="crew-title">
+    <div class="shelf__head">
+      <h2 id="crew-title">Writers &amp; Crew</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    <div class="crew">
+      {% for group in cast.crew %}
+      <div class="crew__group">
+        <h3>{{ group.role }}{% if group.people.length > 1 %}s{% endif %}</h3>
+        <ul class="name-list">
+          {% for p in group.people %}<li>{{ person(p, linked.people) }}{% if p.episodes %} <span class="name-list__as">{{ p.episodes }} ep.</span>{% endif %}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if show.characters.length %}
+  <section class="shelf" aria-labelledby="characters-title">
+    <div class="shelf__head">
+      <h2 id="characters-title">Characters</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    <dl class="characters">
+      {% for ch in show.characters %}
+      <div class="characters__item">
+        <dt>{{ ch.name }}</dt>
+        {% if ch.description %}<dd>{{ ch.description }}</dd>{% endif %}
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+{% endmacro %}
+
+{% macro sourceList(show) %}
+  {% if show.sources.length %}
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <ul>
+      {% for s in show.sources %}
+      <li>{% if s.url %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.source or s.url }}</a>{% else %}{{ s.source }}{% endif %}{% if s.notes %} <span class="sources__note">{{ s.notes }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+{% endmacro %}

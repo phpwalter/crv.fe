@@ -1,0 +1,27 @@
+{% extends "layouts/base.njk" %}
+{# /shows/<slug>/cast/: the whole cast of a show, most episodes first, each linked to their page. #}
+{% from "partials/show-sections.njk" import castItem %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+<article class="show show-cast">
+  <header class="list-head">
+    <h1 class="page-title"><a href="{{ show.href }}">{{ show.title }}</a>: Cast</h1>
+    <p class="genre-intro">{{ cast.length }} performers, most episodes first. Each name leads to their page: every show and episode they were in.</p>
+  </header>
+
+  <section class="shelf" aria-labelledby="cast-title">
+    <div class="shelf__head">
+      <h2 id="cast-title">Full Cast</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      <span class="shelf__count">{{ cast.length }}</span>
+    </div>
+    <ul class="cast">
+      {% for p in cast %}{{ castItem(p, linked) }}{% endfor %}
+    </ul>
+  </section>
+
+  <p class="asection__back"><a href="{{ show.href }}">← {{ show.title }}</a></p>
+</article>
+{% endblock %}

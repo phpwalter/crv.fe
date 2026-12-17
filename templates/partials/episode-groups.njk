@@ -1,0 +1,34 @@
+{#
+  Episode list for shows with serials (the Adventures by Morse layout): each serial's title with
+  its parts indented beneath, in columns; an episode outside any serial stands on its own line.
+  Long lists (I Love a Mystery) start with every serial folded; click a title to open its parts.
+  Groups come from crv.gen src/lib/episode-groups.js.
+#}
+{% macro partList(g) %}
+<ol class="ep-group__list">
+  {% for e in g.episodes %}<li><a href="{{ e.href }}"><span class="ep-group__part">{{ e.label }}</span>{% if e.chapter %} {{ e.chapter }}{% endif %}</a></li>{% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro serialTitle(g) %}{% if g.href %}<a href="{{ g.href }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %} <span class="ep-group__count">{{ g.count }}</span>{% endmacro %}
+
+{% macro episodeGroups(groups) %}
+<div class="ep-groups">
+  {% for g in groups %}
+  {% if g.kind == 'single' %}
+  <p class="ep-group ep-group--single"><a href="{{ g.href }}">{{ g.title }}</a></p>
+  {% elif g.collapsed %}
+  <details class="ep-group ep-group--fold">
+    <summary class="ep-group__title">{{ g.title }} <span class="ep-group__count">{{ g.count }}</span></summary>
+    {% if g.href %}<p class="ep-group__more"><a href="{{ g.href }}">About this serial →</a></p>{% endif %}
+    {{ partList(g) }}
+  </details>
+  {% else %}
+  <section class="ep-group">
+    <h3 class="ep-group__title">{{ serialTitle(g) }}</h3>
+    {{ partList(g) }}
+  </section>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endmacro %}

@@ -1,0 +1,131 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/show-sections.njk" import sections, sourceList %}
+{% from "partials/player.njk" import player %}
+{% from "partials/characters.njk" import playedByLine %}
+{% from "partials/episode-groups.njk" import episodeGroups %}
+{% set f = feature %}
+
+{% block preload %}
+{% if f.hero %}<link rel="preload" as="image" imagesrcset="{{ f.hero.srcset }}" imagesizes="{{ f.hero.sizes }}" fetchpriority="high">{% endif %}
+{% endblock %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+<article class="show show--feature show--adventure">
+  {# ---- Header: the painted title identifies the page; the show's lead and facts beside it ---- #}
+  <header class="ahead">
+    <h1 class="ahead__title">
+      {% if f.hero %}
+      <img src="{{ f.hero.src }}" srcset="{{ f.hero.srcset }}" sizes="{{ f.hero.sizes }}"
+           width="{{ f.hero.width }}" height="{{ f.hero.height }}" alt="{{ f.hero.alt or show.title }}" fetchpriority="high">
+      {% else %}{{ show.title }}{% endif %}
+    </h1>
+    <div class="ahead__info">
+      {% if f.summary %}<p class="ahead__lead">{{ f.summary }}</p>{% elif show.paragraphs.length %}<p class="ahead__lead">{{ show.paragraphs[0] }}</p>{% endif %}
+      {% if show.facts.length %}
+      <ul class="ahead__facts">
+        {% for fact in show.facts %}<li><span>{{ fact.label }}</span> {% if fact.href %}<a href="{{ fact.href }}">{{ fact.value }}</a>{% else %}{{ fact.value }}{% endif %}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </header>
+
+  {# ---- Featured serial (changes daily) | Stories | Cast | Writers ---- #}
+  <div class="arow">
+    {% set ft = f.featured %}
+    {% if ft %}
+    <section class="afeat" aria-labelledby="afeat-title">
+      <div class="afeat__main">
+        {% if ft.image %}
+        <a class="afeat__img" href="{{ ft.href }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ ft.image.src }}" srcset="{{ ft.image.srcset }}" sizes="{{ ft.image.sizes }}"
+               width="{{ ft.image.width }}" height="{{ ft.image.height }}" alt="" loading="lazy" decoding="async">
+        </a>
+        {% endif %}
+        <div class="afeat__text">
+          <p class="afeat__label">{{ ft.label }}</p>
+          <h2 id="afeat-title" class="afeat__title"><a href="{{ ft.href }}">{{ ft.title }}</a></h2>
+          {% if ft.teaser %}<p class="afeat__teaser">{{ ft.teaser }}</p>{% endif %}
+          <p class="afeat__more">
+            {% if ft.part1 %}<a href="{{ ft.part1.href }}">Part 1: {{ ft.part1.title }}</a> · {% endif %}{{ ft.count }}
+          </p>
+        </div>
+      </div>
+      {% if ft.player %}{{ player(ft.player, ft.title) }}{% endif %}
+    </section>
+    {% endif %}
+
+    {% for t in f.tiles %}
+    <a class="atile" href="{{ t.href }}">
+      {% if t.image %}
+      <img class="atile__img" src="{{ t.image.src }}" srcset="{{ t.image.srcset }}" sizes="{{ t.image.sizes }}"
+           width="{{ t.image.width }}" height="{{ t.image.height }}" alt="" loading="lazy" decoding="async">
+      {% endif %}
+      <span class="atile__label">{{ t.label }}</span>
+      <span class="atile__count">{{ t.count }}</span>
+    </a>
+    {% endfor %}
+  </div>
+
+  {# ---- About, the regular sections, every episode ---- #}
+  {# With a header summary the description is shown whole here; without one, its first paragraph is the header lead. #}
+  {% set skipFirst = not f.summary %}
+  {% if show.paragraphs.length > (1 if skipFirst else 0) or show.alternateTitles.length %}
+  <section class="shelf" aria-labelledby="about-title">
+    <div class="shelf__head">
+      <h2 id="about-title">About the Show</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    {% for para in show.paragraphs %}{% if not (skipFirst and loop.first) %}
+    <p class="show-description">{{ para }}</p>
+    {% endif %}{% endfor %}
+    {% if show.alternateTitles.length %}
+    <p class="show-aka"><span class="label">Also known as</span> {{ show.alternateTitles | join(' · ') }}</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% set mc = f.characters %}
+  {% if mc and mc.main.length %}
+  <section class="shelf" aria-labelledby="main-chars-title">
+    <div class="shelf__head">
+      <h2 id="main-chars-title">Main Characters</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      {% if mc.href %}<a class="shelf__more" href="{{ mc.href }}">All {{ mc.total }} characters →</a>{% endif %}
+    </div>
+    <dl class="main-chars">
+      {% for c in mc.main %}
+      <div class="main-chars__item">
+        <dt>{% if c.portrait %}<img class="char-portrait char-portrait--inline" src="{{ c.portrait.small.src }}" srcset="{{ c.portrait.small.srcset }}" sizes="56px" width="56" height="56" alt="" loading="lazy" decoding="async">{% endif %}{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</dt>
+        <dd>
+          {% if c.text %}<p>{{ c.text }}</p>{% endif %}
+          <p class="main-chars__meta">{{ playedByLine(c) }}</p>
+        </dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  {{ sections(show, cast, linked) }}
+
+  {% if f.episodeGroups.length %}
+  <section class="shelf" aria-labelledby="episodes-title">
+    <div class="shelf__head">
+      <h2 id="episodes-title">Episodes</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      <span class="shelf__count">{{ episodes.length }}</span>
+    </div>
+    {# Serial title first, its parts indented beneath; as many columns as fit. #}
+    {{ episodeGroups(f.episodeGroups) }}
+  </section>
+  {% endif %}
+
+  {{ sourceList(show) }}
+</article>
+{% endblock %}
+
+{% block scripts %}
+{% if f.featured and f.featured.player %}<script src="{{ assets.js }}/player.js" defer></script>{% endif %}
+{% endblock %}

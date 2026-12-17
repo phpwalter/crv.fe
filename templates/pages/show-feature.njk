@@ -1,0 +1,119 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/show-sections.njk" import sections, sourceList %}
+{% from "partials/tiles.njk" import tiles as tileRow %}
+{% from "partials/player.njk" import player %}
+{% set f = feature %}
+
+{% block preload %}
+{% if f.hero.title %}<link rel="preload" as="image" imagesrcset="{{ f.hero.title.srcset }}" imagesizes="{{ f.hero.title.sizes }}" fetchpriority="high">{% endif %}
+{% endblock %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+<article class="show show--feature">
+  {# ---- Hero: microphone, title art and intro, the host's welcome ---- #}
+  <header class="fhero">
+    {% if f.hero.mic %}
+    <div class="fhero__mic">
+      <img src="{{ f.hero.mic.src }}" srcset="{{ f.hero.mic.srcset }}" sizes="{{ f.hero.mic.sizes }}"
+           width="{{ f.hero.mic.width }}" height="{{ f.hero.mic.height }}" alt="{{ f.hero.mic.alt }}" fetchpriority="high">
+    </div>
+    {% endif %}
+
+    <div class="fhero__center">
+      <h1 class="fhero__title">
+        {% if f.hero.title %}
+        <img src="{{ f.hero.title.src }}" srcset="{{ f.hero.title.srcset }}" sizes="{{ f.hero.title.sizes }}"
+             width="{{ f.hero.title.width }}" height="{{ f.hero.title.height }}" alt="{{ f.hero.title.alt or show.title }}">
+        {% else %}{{ show.title }}{% endif %}
+      </h1>
+      {% if f.hero.intro %}<p class="fhero__intro">{{ f.hero.intro }}</p>{% endif %}
+    </div>
+
+    <div class="fhero__welcome">
+      {% if f.welcome.art %}
+      <img class="fhero__come-in" src="{{ f.welcome.art.src }}" srcset="{{ f.welcome.art.srcset }}" sizes="{{ f.welcome.art.sizes }}"
+           width="{{ f.welcome.art.width }}" height="{{ f.welcome.art.height }}" alt="{{ f.welcome.art.alt }}">
+      {% endif %}
+      <div class="fhero__host">
+        {% if f.welcome.text %}
+        <blockquote class="fhero__quote">
+          <p>{{ f.welcome.text }}</p>
+          {% if f.welcome.host %}<footer>— {% if f.welcome.host.href %}<a href="{{ f.welcome.host.href }}">{{ f.welcome.host.name }}</a>{% else %}{{ f.welcome.host.name }}{% endif %}</footer>{% endif %}
+        </blockquote>
+        {% endif %}
+        {% if f.welcome.host and f.welcome.host.src %}
+        <img class="fhero__portrait" src="{{ f.welcome.host.src }}" srcset="{{ f.welcome.host.srcset }}" sizes="{{ f.welcome.host.sizes }}"
+             width="{{ f.welcome.host.width }}" height="{{ f.welcome.host.height }}" alt="{{ f.welcome.host.alt }}">
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {# ---- N Years Ago Today ---- #}
+  {% set a = f.anniversary %}
+  {% if a %}
+  <section class="anniv" aria-labelledby="anniv-title">
+    <div class="anniv__art">
+      {% if a.art %}
+      <img src="{{ a.art.src }}" srcset="{{ a.art.srcset }}" sizes="(max-width: 1100px) 38vw, 560px"
+           width="{{ a.art.width }}" height="{{ a.art.height }}" alt="{{ a.art.alt }}" loading="lazy" decoding="async">
+      {% endif %}
+    </div>
+    <div class="anniv__body">
+      <h2 id="anniv-title" class="anniv__heading"><span>{{ a.heading }}</span></h2>
+      <p class="anniv__date"><span>{{ a.aired }}</span></p>
+      <h3 class="anniv__title"><a href="{{ a.href }}">{{ a.title }}</a></h3>
+      {% if a.synopsis %}<p class="anniv__synopsis">{{ a.synopsis }}</p>{% endif %}
+      {% if a.player %}
+      {{ player(a.player, a.title) }}
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+  {# ---- Browse the Archive ---- #}
+  {% if f.browse.tiles.length %}
+  <section class="browse" aria-labelledby="browse-title">
+    <div class="shelf__head">
+      <h2 id="browse-title">{{ f.browse.title }}</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    {% if f.browse.intro %}<p class="browse__intro">{{ f.browse.intro }}</p>{% endif %}
+    {{ tileRow(f.browse.tiles) }}
+  </section>
+  {% endif %}
+
+  {# ---- About the show, then the regular sections ---- #}
+  <section class="shelf" aria-labelledby="about-title">
+    <div class="shelf__head">
+      <h2 id="about-title">About the Show</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    {% if show.facts.length %}
+    <dl class="facts">
+      {% for fact in show.facts %}
+      <div class="facts__row">
+        <dt>{{ fact.label }}</dt>
+        <dd>{% if fact.href %}<a href="{{ fact.href }}">{{ fact.value }}</a>{% else %}{{ fact.value }}{% endif %}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+    {% for para in show.paragraphs %}
+    <p class="show-description{% if loop.first %} show-description--lead{% endif %}">{{ para }}</p>
+    {% endfor %}
+    {% if show.alternateTitles.length %}
+    <p class="show-aka"><span class="label">Also known as</span> {{ show.alternateTitles | join(' · ') }}</p>
+    {% endif %}
+  </section>
+
+  {{ sections(show, cast, linked) }}
+  {{ sourceList(show) }}
+</article>
+{% endblock %}
+
+{% block scripts %}
+{% if f.anniversary and f.anniversary.player %}<script src="{{ assets.js }}/player.js" defer></script>{% endif %}
+{% endblock %}

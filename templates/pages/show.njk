@@ -1,4 +1,5 @@
 {% extends "layouts/base.njk" %}
+{% from "partials/episode-groups.njk" import episodeGroups %}
 
 {% block preload %}
 {% if show.img %}
@@ -6,7 +7,7 @@
 {% endif %}
 {% endblock %}
 
-{% macro person(p) %}{% if linked.people %}<a href="/people/{{ p.slug }}/">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% endmacro %}
+{% from "partials/show-sections.njk" import sections, sourceList %}
 
 {% block main %}
 {% include "partials/breadcrumb.njk" %}
@@ -50,88 +51,7 @@
     </div>
   </header>
 
-  {% if show.runs.length %}
-  <section class="shelf" aria-labelledby="runs-title">
-    <div class="shelf__head">
-      <h2 id="runs-title">On the Air</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-    </div>
-    <ul class="runs">
-      {% for run in show.runs %}<li>{{ run }}</li>{% endfor %}
-    </ul>
-  </section>
-  {% endif %}
-
-  {% if cast.featured.length %}
-  <section class="shelf" aria-labelledby="cast-title">
-    <div class="shelf__head">
-      <h2 id="cast-title">Cast</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-    </div>
-    <ul class="cast">
-      {% for p in cast.featured %}
-      <li class="cast__item">
-        {% if p.thumb %}
-        <img class="cast__photo" src="{{ p.thumb.src }}" srcset="{{ p.thumb.srcset }}" sizes="{{ p.thumb.sizes }}"
-             width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="{{ p.name }}" loading="lazy" decoding="async">
-        {% else %}
-        <span class="cast__photo cast__photo--none" aria-hidden="true"></span>
-        {% endif %}
-        <span class="cast__text">
-          <span class="cast__name">{{ person(p) }}</span>
-          {% if p.as %}<span class="cast__as">as {{ p.as }}</span>
-          {% elif p.role.code != 'actor' %}<span class="cast__as">{{ p.role.name }}</span>{% endif %}
-          {% if p.line %}<span class="cast__line">{{ p.line }}</span>{% endif %}
-        </span>
-      </li>
-      {% endfor %}
-    </ul>
-    {% if cast.more.length %}
-    <details class="more-cast">
-      <summary>{{ cast.more.length }} more cast members</summary>
-      <ul class="name-list">
-        {% for p in cast.more %}<li>{{ person(p) }}{% if p.as %} <span class="name-list__as">as {{ p.as }}</span>{% endif %}</li>{% endfor %}
-      </ul>
-    </details>
-    {% endif %}
-  </section>
-  {% endif %}
-
-  {% if cast.crew.length %}
-  <section class="shelf" aria-labelledby="crew-title">
-    <div class="shelf__head">
-      <h2 id="crew-title">Writers &amp; Crew</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-    </div>
-    <div class="crew">
-      {% for group in cast.crew %}
-      <div class="crew__group">
-        <h3>{{ group.role }}{% if group.people.length > 1 %}s{% endif %}</h3>
-        <ul class="name-list">
-          {% for p in group.people %}<li>{{ person(p) }}{% if p.episodes %} <span class="name-list__as">{{ p.episodes }} ep.</span>{% endif %}</li>{% endfor %}
-        </ul>
-      </div>
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
-
-  {% if show.characters.length %}
-  <section class="shelf" aria-labelledby="characters-title">
-    <div class="shelf__head">
-      <h2 id="characters-title">Characters</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-    </div>
-    <dl class="characters">
-      {% for ch in show.characters %}
-      <div class="characters__item">
-        <dt>{{ ch.name }}</dt>
-        {% if ch.description %}<dd>{{ ch.description }}</dd>{% endif %}
-      </div>
-      {% endfor %}
-    </dl>
-  </section>
-  {% endif %}
+  {{ sections(show, cast, linked) }}
 
   <section class="shelf" aria-labelledby="episodes-title">
     <div class="shelf__head">
@@ -139,7 +59,9 @@
       <span class="shelf__rule" aria-hidden="true"></span>
       {% if episodes.length %}<span class="shelf__count">{{ episodes.length }}</span>{% endif %}
     </div>
-    {% if episodes.length %}
+    {% if serialGroups %}
+    {{ episodeGroups(serialGroups) }}
+    {% elif episodes.length %}
     <table class="episodes">
       <thead>
         <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Title</th><th scope="col" class="episodes__date">Aired</th><th scope="col" class="episodes__status">Recording</th></tr>
@@ -148,7 +70,7 @@
         {% for e in episodes %}
         <tr>
           <td class="episodes__no">{{ e.episode_number if e.episode_number else '' }}</td>
-          <td>{% if not e.title %}<span class="episodes__untitled">Untitled</span>{% elif e.href %}<a href="{{ e.href }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}{% if e.arc_title %} <span class="episodes__arc">{{ e.arc_title }}{% if e.arc_part %}, part {{ e.arc_part }}{% endif %}</span>{% endif %}</td>
+          <td>{% if e.href %}<a href="{{ e.href }}">{% endif %}{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}{% if e.href %}</a>{% endif %}{% if e.arc_title and not e.partInTitle %} <span class="episodes__arc">{{ e.arc_title }}{% if e.arc_part %}, part {{ e.arc_part }}{% endif %}</span>{% endif %}</td>
           <td class="episodes__date">{{ e.date }}</td>
           <td class="episodes__status">{% if e.status %}<span class="status status--{{ e.recording_status | replace(' ', '-') }}">{{ e.status }}</span>{% endif %}</td>
         </tr>
@@ -160,15 +82,6 @@
     {% endif %}
   </section>
 
-  {% if show.sources.length %}
-  <section class="sources" aria-labelledby="sources-title">
-    <h2 id="sources-title">Sources</h2>
-    <ul>
-      {% for s in show.sources %}
-      <li>{% if s.url %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.source or s.url }}</a>{% else %}{{ s.source }}{% endif %}{% if s.notes %} <span class="sources__note">{{ s.notes }}</span>{% endif %}</li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
+  {{ sourceList(show) }}
 </article>
 {% endblock %}
