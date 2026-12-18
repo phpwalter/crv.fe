@@ -23,6 +23,21 @@
 </li>
 {% endmacro %}
 
+{% macro peopleShelf(key, title, featured, full, fullLabel, linked) %}
+  <section class="shelf" aria-labelledby="{{ key }}-title">
+    <div class="shelf__head">
+      <h2 id="{{ key }}-title">{{ title }}</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    {% if featured.length %}
+    <ul class="cast">
+      {% for p in featured %}{{ castItem(p, linked) }}{% endfor %}
+    </ul>
+    {% else %}<p class="shelf__empty">None recorded yet.</p>{% endif %}
+    {% if full %}<p class="full-cast"><a href="{{ full.href }}">{{ fullLabel }} ({{ full.count }}) →</a></p>{% endif %}
+  </section>
+{% endmacro %}
+
 {% macro sections(show, cast, linked) %}
   {% if show.runs.length %}
   <section class="shelf" aria-labelledby="runs-title">
@@ -36,37 +51,10 @@
   </section>
   {% endif %}
 
-  {% if cast.featured.length %}
-  <section class="shelf" aria-labelledby="cast-title">
-    <div class="shelf__head">
-      <h2 id="cast-title">Cast</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-    </div>
-    <ul class="cast">
-      {% for p in cast.featured %}{{ castItem(p, linked) }}{% endfor %}
-    </ul>
-    {% if cast.full %}<p class="full-cast"><a href="{{ cast.full.href }}">Full cast ({{ cast.full.count }}) →</a></p>{% endif %}
-  </section>
-  {% endif %}
-
-  {% if cast.crew.length %}
-  <section class="shelf" aria-labelledby="crew-title">
-    <div class="shelf__head">
-      <h2 id="crew-title">Writers &amp; Crew</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-    </div>
-    <div class="crew">
-      {% for group in cast.crew %}
-      <div class="crew__group">
-        <h3>{{ group.heading or group.role }}</h3>
-        <ul class="name-list">
-          {% for p in group.people %}<li>{{ person(p, linked.people) }}{% if p.episodes %} <span class="name-list__as">{{ p.episodes }} ep.</span>{% endif %}</li>{% endfor %}
-        </ul>
-      </div>
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
+  {# Cast, Writers and Crew: up to six each, the same layout, always shown, each with a link to its full list. #}
+  {{ peopleShelf('cast', 'Cast', cast.featured, cast.full, 'Full cast', linked) }}
+  {{ peopleShelf('writers', 'Writers', cast.writers.featured, cast.writers.full, 'All writers', linked) }}
+  {{ peopleShelf('crew', 'Crew', cast.crew.featured, cast.crew.full, 'Full crew', linked) }}
 
   {% if show.characters.length %}
   <section class="shelf" aria-labelledby="characters-title">
