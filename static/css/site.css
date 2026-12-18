@@ -966,13 +966,36 @@ body.theme-jungle {
   --noir-text: #f4ecd6;
   --noir-dim: #bfb594;
   --noir-line: rgba(217, 178, 95, .55);
+  --adv-frame: #133020;
+  --adv-card: #183a24;
+  --adv-hover: #1d4429;
+  --adv-silhouette: #4f5a3e;
+  --adv-photo-bg: #20402a;
   background: radial-gradient(ellipse at 50% 0, #1c3d26 0, #10261a 60%) fixed, var(--noir-bg);
+}
+
+/* "parlor" theme, adventure layout (The Adventures of Topper): teal velvet, cream card stock and
+   gold trim, after Walter's painted mockup. Same components as jungle, its own colours. */
+body.theme-parlor {
+  --noir-bg: #0c2726;
+  --noir-panel: #123533;
+  --noir-gold: #d4b26a;
+  --noir-gold-hi: #f1d99a;
+  --noir-text: #f3ead5;
+  --noir-dim: #c2b79c;
+  --noir-line: rgba(212, 178, 106, .55);
+  --adv-frame: #10302f;
+  --adv-card: #163e3c;
+  --adv-hover: #1c4a48;
+  --adv-silhouette: #4d6663;
+  --adv-photo-bg: #1d4442;
+  background: radial-gradient(ellipse at 50% 0, #1b4644 0, #0c2726 60%) fixed, var(--noir-bg);
 }
 
 /* ---- Header: a title piece, not a full-width painting ---- */
 .ahead {
   display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 26px; align-items: stretch;
-  padding: 12px; border: 3px solid var(--noir-gold); background: #133020;
+  padding: 12px; border: 3px solid var(--noir-gold); background: var(--adv-frame);
 }
 .ahead__title { margin: 0; line-height: 0; }
 .ahead__title img { width: 100%; height: auto; }   /* the card has its own frame */
@@ -991,9 +1014,9 @@ body.theme-jungle {
 /* ---- Featured panel and the three tiles, as in the painted mockup ---- */
 .arow {
   display: grid; grid-template-columns: minmax(0, 43fr) repeat(3, minmax(0, 19fr)); gap: 14px;
-  margin-top: 12px; padding: 12px; border: 3px solid var(--noir-gold); background: #133020;
+  margin-top: 12px; padding: 12px; border: 3px solid var(--noir-gold); background: var(--adv-frame);
 }
-.afeat { display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1.5px solid var(--noir-gold); background: #183a24; min-width: 0; }
+.afeat { display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1.5px solid var(--noir-gold); background: var(--adv-card); min-width: 0; }
 .afeat__main { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 16px; align-items: start; }
 .afeat__img { display: block; border: 2px solid var(--noir-gold); line-height: 0; }
 .afeat__img img { width: 100%; height: auto; }
@@ -1012,7 +1035,7 @@ body.theme-jungle {
 .afeat__more a { color: var(--noir-gold-hi); }
 .atile {
   display: flex; flex-direction: column; min-width: 0; border: 1.5px solid var(--noir-gold);
-  background: #183a24; color: var(--noir-text); text-decoration: none;
+  background: var(--adv-card); color: var(--noir-text); text-decoration: none;
 }
 .atile__img { width: 100%; height: auto; aspect-ratio: 284 / 226; object-fit: cover; }
 .atile__label {
@@ -1020,7 +1043,7 @@ body.theme-jungle {
   font-weight: 700; font-size: clamp(1.15rem, 1.9vw, 1.75rem); letter-spacing: .05em; text-transform: uppercase;
 }
 .atile__count { margin: 4px 0 8px; text-align: center; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--noir-dim); }
-.atile:hover, .atile:focus-visible { border-color: var(--noir-gold-hi); background: #1d4429; }
+.atile:hover, .atile:focus-visible { border-color: var(--noir-gold-hi); background: var(--adv-hover); }
 .atile:hover .atile__label { color: var(--noir-gold-hi); }
 .show--adventure .player { background: rgba(0, 0, 0, .25); }
 .episodes__arc { color: var(--noir-dim); }
@@ -1028,7 +1051,7 @@ body.theme-jungle {
 /* ---- Section pages: Stories, a serial, Cast, Writers ---- */
 .asection__head {
   display: grid; grid-template-columns: 284px minmax(0, 1fr); gap: 22px; align-items: center;
-  padding: 12px; border: 3px solid var(--noir-gold); background: #173420;
+  padding: 12px; border: 3px solid var(--noir-gold); background: var(--noir-panel);
 }
 .asection__img { width: 100%; height: auto; border: 1.5px solid var(--noir-gold); }
 .asection__show { margin: 0; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; }
@@ -1061,7 +1084,7 @@ body.theme-jungle {
 .people-cards { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .person-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px; border: 1.5px solid var(--noir-line); background: var(--noir-panel); }
 .person-card__photo { width: 96px; height: auto; border-radius: 50%; border: 2px solid var(--noir-gold); }
-.person-card__photo--none { display: block; height: 96px; background: radial-gradient(circle at 50% 38%, #4f5a3e 0 18%, transparent 19%), radial-gradient(ellipse at 50% 92%, #4f5a3e 0 38%, transparent 39%), #20402a; }
+.person-card__photo--none { display: block; height: 96px; background: radial-gradient(circle at 50% 38%, var(--adv-silhouette) 0 18%, transparent 19%), radial-gradient(ellipse at 50% 92%, var(--adv-silhouette) 0 38%, transparent 39%), var(--adv-photo-bg); }
 .person-card__name { margin: 0; font-size: 1.25rem; }
 .person-card__name a { color: var(--noir-text); text-decoration: none; }
 .person-card__name a:hover { color: var(--noir-gold-hi); }
