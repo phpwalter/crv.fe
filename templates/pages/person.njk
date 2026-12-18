@@ -63,7 +63,7 @@
       {% elif g.episodes.length %}
       <table class="episodes episodes--credits">
         <thead>
-          <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Episode</th><th scope="col" class="episodes__date">Aired</th><th scope="col">{% if g.oneRole and g.episodes[0].performer %}Character{% else %}Credit{% endif %}</th></tr>
+          <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Episode</th><th scope="col" class="episodes__date">Aired</th><th scope="col">Credit</th></tr>
         </thead>
         <tbody>
           {% for e in g.rows %}
@@ -71,7 +71,8 @@
             <td class="episodes__no">{{ e.number if e.number else '' }}</td>
             <td><a href="{{ e.href }}">{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}</a>{% if e.parts > 1 %} <span class="episodes__arc">{{ e.parts }} parts</span>{% endif %}</td>
             <td class="episodes__date">{{ e.date }}</td>
-            <td>{% if not g.oneRole %}{{ e.role }}{% if e.characters.length %}: {% endif %}{% endif %}{{ e.characters | join(', ') }}{% if e.creditedAs %} <span class="episodes__arc">(as {{ e.creditedAs }})</span>{% endif %}</td>
+            {# Every credit on the episode, one per line: "Director", "Producer", "Actor, as Rocky Jordan". #}
+            <td class="credit-stack">{% for c in e.credits %}<span class="credit-stack__item">{{ c.role }}{% if c.characters.length %}, as {{ c.characters | join(', ') }}{% endif %}{% if c.creditedAs %} <span class="episodes__arc">(credited as {{ c.creditedAs }})</span>{% endif %}</span>{% endfor %}</td>
           </tr>
           {% endfor %}
         </tbody>

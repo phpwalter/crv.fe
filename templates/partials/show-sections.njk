@@ -55,7 +55,7 @@
     <div class="crew">
       {% for group in cast.crew %}
       <div class="crew__group">
-        <h3>{{ group.role }}{% if group.people.length > 1 %}s{% endif %}</h3>
+        <h3>{{ group.heading or group.role }}</h3>
         <ul class="name-list">
           {% for p in group.people %}<li>{{ person(p, linked.people) }}{% if p.episodes %} <span class="name-list__as">{{ p.episodes }} ep.</span>{% endif %}</li>{% endfor %}
         </ul>
