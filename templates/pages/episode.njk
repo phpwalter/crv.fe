@@ -38,7 +38,7 @@
 
       {% if episode.facts.length %}
       <dl class="facts facts--episode">
-        {% for f in episode.facts %}<div class="facts__row"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+        {% for f in episode.facts %}<div class="facts__row"><dt>{{ f.label }}</dt><dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}</dd></div>{% endfor %}
       </dl>
       {% endif %}
 
@@ -116,10 +116,11 @@
 
   <section class="shelf" aria-labelledby="remake-title">
     <div class="shelf__head"><h2 id="remake-title">Other Productions</h2><span class="shelf__rule" aria-hidden="true"></span></div>
-    {% if episode.remakeOf or episode.remakes.length %}
+    {% if episode.remakeOf or episode.remakes.length or episode.otherProductions.length %}
     <ul class="runs">
       {% if episode.remakeOf %}<li>A new production of <a href="{{ episode.remakeOf.href }}">{{ episode.remakeOf.label }}</a>{% if episode.remakeOf.number != null %} (No. {{ episode.remakeOf.number }}{% if episode.remakeOf.date %}, {{ episode.remakeOf.date }}{% endif %}){% endif %}</li>{% endif %}
       {% for r in episode.remakes %}<li>Produced again as <a href="{{ r.href }}">{{ r.label }}</a>{% if r.number != null %} (No. {{ r.number }}{% if r.date %}, {{ r.date }}{% endif %}){% endif %}</li>{% endfor %}
+      {% for o in episode.otherProductions %}<li>{% if o.relation == 'original' %}First produced on{% else %}Produced again on{% endif %} <a href="{{ o.showHref }}">{{ o.show }}</a>: <a href="{{ o.href }}">{{ o.title or ('Episode ' + o.number) }}</a>{% if o.number != null %} (No. {{ o.number }}{% if o.date %}, {{ o.date }}{% endif %}){% endif %}</li>{% endfor %}
     </ul>
     {% else %}<p class="shelf__empty">None recorded yet.</p>{% endif %}
   </section>
