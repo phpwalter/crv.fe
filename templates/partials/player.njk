@@ -1,6 +1,6 @@
 {# Episode player (featured show pages); needs static/js/player.js. #}
-{% macro player(p, title) %}
-<div class="player" data-episode="{{ p.episodeId }}" data-api="{{ p.apiUrl }}" data-key="{{ p.key }}" data-title="{{ title }}">
+{% macro player(p, title, variant = "") %}
+<div class="player{% if variant %} player--{{ variant }}{% endif %}" data-episode="{{ p.episodeId }}" data-api="{{ p.apiUrl }}" data-key="{{ p.key }}" data-title="{{ title }}">
   <button class="player__toggle" type="button" aria-label="Play “{{ title }}”">
     <svg class="player__icon player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
     <svg class="player__icon player__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
