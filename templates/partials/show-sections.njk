@@ -5,12 +5,15 @@
 
 {% macro castItem(p, linked) %}
 <li class="cast__item">
+  {# The photo links to the person's page too; the name link is the one screen readers hear. #}
+  {% if linked.people %}<a class="cast__photo-link" href="/people/{{ p.slug }}/" tabindex="-1" aria-hidden="true">{% endif %}
   {% if p.thumb %}
   <img class="cast__photo" src="{{ p.thumb.src }}" srcset="{{ p.thumb.srcset }}" sizes="{{ p.thumb.sizes }}"
        width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="{{ '' if p.thumb.placeholder else p.name }}" loading="lazy" decoding="async">
   {% else %}
   <span class="cast__photo cast__photo--none" aria-hidden="true"></span>
   {% endif %}
+  {% if linked.people %}</a>{% endif %}
   <span class="cast__text">
     <span class="cast__name">{{ person(p, linked.people) }}</span>
     {% if p.as.length %}<span class="cast__as">as {{ castCharacters(p.as, p.asMore) }}</span>
