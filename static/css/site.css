@@ -1107,8 +1107,11 @@ body.theme-parlor {
 .arow--panels { grid-template-columns: minmax(0, 2477fr) minmax(0, 2133fr); align-items: start; }
 .fpanel, .ftray { position: relative; container-type: inline-size; min-width: 0; }
 .fpanel__art, .ftray__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* The episode picture sits on the window, trimmed to its exact shape and turned to the frame's angle. */
-.fpanel__window { position: absolute; inset: 0; display: block; overflow: hidden; }
+/* The episode picture sits behind the panel art and shows through its transparent window, turned to
+   the frame's angle. The link is limited to the window (clip-path); the art lets clicks through. */
+.fpanel__window { position: absolute; inset: 0; z-index: 0; display: block; overflow: hidden; }
+.fpanel__art { z-index: 1; pointer-events: none; }
+.fpanel__text { z-index: 2; }
 .fpanel__photo { position: absolute; height: auto; object-fit: cover; max-width: none; }
 .fpanel__text {
   position: absolute; left: 47.5%; right: 2.5%; top: 23%; bottom: 8%;

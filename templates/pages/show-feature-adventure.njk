@@ -35,7 +35,7 @@
   {% set ft = f.featured %}
   <div class="arow{% if f.tray or (f.featured and f.featured.panel) %} arow--panels{% endif %}">
     {% if ft and ft.panel %}
-    {# Walter's painted panel; the episode picture is trimmed to the frame's window and turned to its angle. #}
+    {# Walter's painted panel; the episode picture sits behind it, turned to the frame's angle, and shows through its transparent window. #}
     {% set pn = ft.panel %}
     <section class="fpanel" aria-labelledby="afeat-title" style="aspect-ratio: {{ pn.aspect }}">
       <img class="fpanel__art" src="{{ pn.art.src }}" srcset="{{ pn.art.srcset }}" sizes="{{ pn.art.sizes }}"
