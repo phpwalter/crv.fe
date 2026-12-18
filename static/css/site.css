@@ -601,6 +601,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   border: 2px solid var(--gold-700); box-shadow: 0 2px 5px rgba(60, 25, 0, .25); background: #ecd3a0;
 }
 .cast__photo--none { display: block; background: radial-gradient(circle at 50% 38%, #c9a46a 0 18%, transparent 19%), radial-gradient(ellipse at 50% 92%, #c9a46a 0 38%, transparent 39%), #ecd3a0; }
+.cast__photo-link { display: block; flex: none; line-height: 0; border-radius: 50%; }
+.cast__photo-link:hover .cast__photo { filter: brightness(1.08); }
 .cast__text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
 .cast__name { font-size: 1.12rem; font-weight: 600; color: var(--ink); }
 .cast__name a { color: var(--red-700); text-decoration: none; }
