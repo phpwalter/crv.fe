@@ -1120,28 +1120,29 @@ body.theme-parlor {
 .fpanel__date { margin: 0; display: flex; align-items: center; gap: 1.2cqw; font: italic 500 3.1cqw/1 var(--font); color: #a63a2e; }
 .fpanel__date::before, .fpanel__date::after { content: ""; width: 4.5cqw; height: max(1px, .2cqw); background: currentColor; }
 /* The player, as painted: a ringed play button, a long teal track, the speaker. */
-.player--panel {
+.fpanel .player--panel {
   display: flex; flex-wrap: nowrap; align-items: center; gap: 2cqw; width: 100%; margin-top: 1cqw;
-  padding: 0 1cqw 0 2cqw; background: none; border: 0; color: #12514d;
+  padding: 0 1cqw 0 2cqw; background: none; border: 0; border-radius: 0; color: #12514d;
 }
-.player--panel .player__toggle {
+.fpanel .player--panel .player__toggle {
   flex: none; display: grid; place-items: center; width: 7.9cqw; height: 7.9cqw; padding: 0; border-radius: 50%;
   border: .3cqw solid #12514d; background: transparent; color: #12514d;
 }
-.player--panel .player__toggle:hover:not(:disabled) { background: rgba(18, 81, 77, .1); }
-.player--panel .player__icon { width: 4.2cqw; height: 4.2cqw; margin-left: .5cqw; }
-.player--panel .player__icon--pause { margin-left: 0; }
-.player--panel .player__time, .player--panel .player__rule, .player--panel .player__volume { display: none; }
-.player--panel .player__seek { flex: 1 1 auto; min-width: 0; }
-.player--panel input[type="range"] { height: .9cqw; border-radius: .45cqw; background: linear-gradient(90deg, #12514d 0 50%, #9fb2ae 50%); accent-color: #12514d; }
-.player--panel input[type="range"]::-webkit-slider-thumb { width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: #1d6b65; border: .25cqw solid #0d3f3c; }
-.player--panel input[type="range"]::-moz-range-thumb { width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: #1d6b65; border: .25cqw solid #0d3f3c; }
-.player--panel .player__vol-icon { flex: none; width: 4.4cqw; height: 4.4cqw; fill: #12514d; color: #12514d; }
-.player--panel .player__msg { position: absolute; bottom: -2.4cqw; left: 0; right: 0; font-size: 1.6cqw; color: #a63a2e; }
+.fpanel .player--panel .player__toggle:hover:not(:disabled) { background: rgba(18, 81, 77, .1); }
+.fpanel .player--panel .player__icon { width: 4.2cqw; height: 4.2cqw; margin-left: .5cqw; }
+.fpanel .player--panel .player__icon--pause { margin-left: 0; }
+.fpanel .player--panel .player__time, .player--panel .player__rule, .player--panel .player__volume { display: none; }
+.fpanel .player--panel .player__seek { flex: 1 1 auto; min-width: 0; }
+.fpanel .player--panel input[type="range"] { height: .9cqw; border-radius: .45cqw; background: #9fb2ae; accent-color: #12514d; opacity: 1; }
+.fpanel .player--panel.is-off .player__seek { background: linear-gradient(90deg, #12514d 0 40%, #9fb2ae 40%); }
+.fpanel .player--panel input[type="range"]::-webkit-slider-thumb { width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: #1d6b65; border: .25cqw solid #0d3f3c; }
+.fpanel .player--panel input[type="range"]::-moz-range-thumb { width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: #1d6b65; border: .25cqw solid #0d3f3c; }
+.fpanel .player--panel .player__vol-icon { flex: none; width: 4.4cqw; height: 4.4cqw; fill: #12514d; color: #12514d; }
+.fpanel .player--panel .player__msg { position: absolute; bottom: -2.4cqw; left: 0; right: 0; font-size: 1.6cqw; color: #a63a2e; }
 /* No recording on hand: the same controls, greyed out, with a note. */
-.player--panel.is-off { position: relative; }
-.player--panel.is-off > :not(.player__note) { opacity: .4; filter: grayscale(1); }
-.player--panel.is-off .player__toggle { cursor: not-allowed; }
+.fpanel .player--panel.is-off { position: relative; }
+.fpanel .player--panel.is-off > :not(.player__note) { opacity: .4; filter: grayscale(1); }
+.fpanel .player--panel.is-off .player__toggle { cursor: not-allowed; }
 .player__note { position: absolute; left: 0; right: 0; top: 100%; margin: .8cqw 0 0; font: italic 1.9cqw/1 var(--font); color: #1a2d4d; }
 /* The tray: each card is a link laid over the picture, turned to the card's angle. */
 .ftray__card { position: absolute; display: block; border-radius: 1cqw; outline-offset: 0; transition: box-shadow .15s, background-color .15s; }
