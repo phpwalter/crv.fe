@@ -32,8 +32,39 @@
   </header>
 
   {# ---- Featured serial (changes daily) | Stories | Cast | Writers ---- #}
-  <div class="arow">
-    {% set ft = f.featured %}
+  {% set ft = f.featured %}
+  <div class="arow{% if f.tray or (f.featured and f.featured.panel) %} arow--panels{% endif %}">
+    {% if ft and ft.panel %}
+    {# Walter's painted panel; the episode picture is trimmed to the frame's window and turned to its angle. #}
+    {% set pn = ft.panel %}
+    <section class="fpanel" aria-labelledby="afeat-title" style="aspect-ratio: {{ pn.aspect }}">
+      <img class="fpanel__art" src="{{ pn.art.src }}" srcset="{{ pn.art.srcset }}" sizes="{{ pn.art.sizes }}"
+           width="{{ pn.art.width }}" height="{{ pn.art.height }}" alt="" loading="lazy" decoding="async">
+      {% if ft.image %}
+      <a class="fpanel__window" href="{{ ft.href }}" tabindex="-1" aria-hidden="true" style="clip-path: {{ pn.clip }}">
+        <img class="fpanel__photo" src="{{ ft.image.src }}" srcset="{{ ft.image.srcset }}" sizes="{{ ft.image.sizes }}" alt="" loading="lazy" decoding="async"
+             style="left: {{ pn.left }}; top: {{ pn.top }}; width: {{ pn.width }}; aspect-ratio: {{ pn.ratio }}; transform: translate(-50%, -50%) rotate({{ pn.angle }}deg)">
+      </a>
+      {% endif %}
+      <div class="fpanel__text">
+        <p class="visually-hidden">{{ ft.label }}</p>
+        <h2 id="afeat-title" class="fpanel__title"><a href="{{ ft.href }}">{{ ft.title }}</a></h2>
+        {% if ft.date %}<p class="fpanel__date">{{ ft.date }}</p>{% endif %}
+        {% if ft.player %}
+        {{ player(ft.player, ft.title, 'panel') }}
+        {% else %}
+        <div class="player player--panel is-off" aria-label="No recording yet">
+          <button class="player__toggle" type="button" disabled aria-label="No recording of “{{ ft.title }}” yet">
+            <svg class="player__icon player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          </button>
+          <input class="player__seek" type="range" min="0" max="100" value="40" disabled aria-hidden="true" tabindex="-1">
+          <svg class="player__vol-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <p class="player__note">No recording yet</p>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    {% else %}
     {% if ft %}
     <section class="afeat" aria-labelledby="afeat-title">
       <div class="afeat__main">
@@ -54,6 +85,20 @@
       </div>
       {% if ft.player %}{{ player(ft.player, ft.title) }}{% endif %}
     </section>
+    {% endif %}
+
+    {% endif %}
+
+    {% if f.tray %}
+    {# The tray: one picture, each card a link. #}
+    <nav class="ftray" aria-label="{{ show.title }} sections" style="aspect-ratio: {{ f.tray.aspect }}">
+      <img class="ftray__art" src="{{ f.tray.art.src }}" srcset="{{ f.tray.art.srcset }}" sizes="{{ f.tray.art.sizes }}"
+           width="{{ f.tray.art.width }}" height="{{ f.tray.art.height }}" alt="{{ f.tray.alt }}" loading="lazy" decoding="async">
+      {% for l in f.tray.links %}
+      <a class="ftray__card" href="{{ l.href }}" title="{{ l.label }}: {{ l.count }}"
+         style="left: {{ l.left }}; top: {{ l.top }}; width: {{ l.width }}; height: {{ l.height }}; transform: rotate({{ l.rotate }}deg)"><span class="visually-hidden">{{ l.label }} ({{ l.count }})</span></a>
+      {% endfor %}
+    </nav>
     {% endif %}
 
     {% for t in f.tiles %}
