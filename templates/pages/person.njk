@@ -67,8 +67,12 @@
       {% for l in g.lists %}
       {# One list per credit type; a show with a single credit type keeps one plain list. #}
       <div class="credit-role">
-        {% if g.lists.length > 1 %}<h4 class="credit-role__title">{{ l.role }}</h4>{% endif %}
+        {% if g.lists.length > 1 %}
+        <h4 class="credit-role__title">{{ l.role }}</h4>
+        <p class="credit-show__line">{{ l.detail }}</p>
+        {% else %}
         <p class="credit-show__line">{{ l.line }}</p>
+        {% endif %}
         {% if l.serialGroups %}
         {{ episodeGroups(l.serialGroups) }}
         {% elif l.episodes.length %}
