@@ -25,11 +25,15 @@
       {% if person.life %}<p class="person-life">{{ person.life }}</p>{% endif %}
 
       {% if person.facts.length %}
-      <dl class="facts facts--person">
-        {% for f in person.facts %}
-        <div class="facts__row"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
-        {% endfor %}
-      </dl>
+      {# One line per credit type: Actor · 1 show · 1 episode · 1951 #}
+      <table class="role-summary">
+        <thead><tr><th scope="col">Credit</th><th scope="col">Shows</th><th scope="col">Episodes</th><th scope="col">On the air</th></tr></thead>
+        <tbody>
+          {% for f in person.facts %}
+          <tr><th scope="row">{{ f.role }}</th><td>{{ f.shows }}</td><td>{{ f.episodes }}</td><td>{{ f.years }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
       {% endif %}
 
       {% if person.bornAs and person.bornAs.length %}
@@ -60,27 +64,36 @@
     {% for g in groups %}
     <section class="credit-show" aria-labelledby="show-{{ g.slug }}">
       <h3 id="show-{{ g.slug }}" class="credit-show__title"><a href="/shows/{{ g.slug }}/">{{ g.title }}</a></h3>
-      <p class="credit-show__line">{{ g.line }}</p>
-      {% if g.serialGroups %}
-      {{ episodeGroups(g.serialGroups) }}
-      {% elif g.episodes.length %}
-      <table class="episodes episodes--credits">
-        <thead>
-          <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Episode</th><th scope="col" class="episodes__date">Aired</th><th scope="col">Credit</th></tr>
-        </thead>
-        <tbody>
-          {% for e in g.rows %}
-          <tr>
-            <td class="episodes__no">{{ e.number if e.number else '' }}</td>
-            <td><a href="{{ e.href }}">{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}</a>{% if e.parts > 1 %} <span class="episodes__arc">{{ e.parts }} parts</span>{% endif %}</td>
-            <td class="episodes__date">{{ e.date }}</td>
-            {# Every credit on the episode, one per line: "Director", "Producer", "Actor, as Rocky Jordan". #}
-            <td class="credit-stack">{% for c in e.credits %}<span class="credit-stack__item">{{ c.role }}{% if c.characters.length %}, as {{ c.characters | join(', ') }}{% endif %}{% if c.creditedAs %} <span class="episodes__arc">(credited as {{ c.creditedAs }})</span>{% endif %}</span>{% endfor %}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-      {% endif %}
+      {% for l in g.lists %}
+      {# One list per credit type; a show with a single credit type keeps one plain list. #}
+      <div class="credit-role">
+        {% if g.lists.length > 1 %}
+        <h4 class="credit-role__title">{{ l.role }}</h4>
+        <p class="credit-show__line">{{ l.detail }}</p>
+        {% else %}
+        <p class="credit-show__line">{{ l.line }}</p>
+        {% endif %}
+        {% if l.serialGroups %}
+        {{ episodeGroups(l.serialGroups) }}
+        {% elif l.episodes.length %}
+        <table class="episodes episodes--credits">
+          <thead>
+            <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Episode</th><th scope="col" class="episodes__date">Aired</th><th scope="col">Credit</th></tr>
+          </thead>
+          <tbody>
+            {% for e in l.rows %}
+            <tr>
+              <td class="episodes__no">{{ e.number if e.number else '' }}</td>
+              <td><a href="{{ e.href }}">{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}</a>{% if e.parts > 1 %} <span class="episodes__arc">{{ e.parts }} parts</span>{% endif %}</td>
+              <td class="episodes__date">{{ e.date }}</td>
+              <td class="credit-stack">{% for c in e.credits %}<span class="credit-stack__item">{{ c.role }}{% if c.characters.length %}, as {{ c.characters | join(', ') }}{% endif %}{% if c.creditedAs %} <span class="episodes__arc">(credited as {{ c.creditedAs }})</span>{% endif %}</span>{% endfor %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+      {% endfor %}
     </section>
     {% endfor %}
   </section>

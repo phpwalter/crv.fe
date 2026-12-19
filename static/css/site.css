@@ -681,6 +681,35 @@ ul { list-style: none; margin: 0; padding: 0; }
 .person-name { margin-bottom: 2px; }
 .person-life { margin: 0 0 12px; font-size: 1.1rem; font-style: italic; color: var(--ink-soft); }
 .facts--person { max-width: 760px; }
+
+/* Person summary: one row per credit type */
+.role-summary {
+  width: 100%; max-width: 760px; margin: 0 0 14px; border-collapse: collapse;
+  border-top: 1.5px solid var(--gold-700); border-bottom: 1.5px solid var(--gold-700);
+}
+.role-summary thead th {
+  padding: 8px 12px 4px; text-align: left; white-space: nowrap;
+  font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--red-600);
+}
+.role-summary tbody th, .role-summary td {
+  padding: 4px 12px 6px; text-align: left; font-size: 1.15rem; font-weight: 600; line-height: 1.25; color: var(--ink);
+}
+.role-summary tbody tr + tr > * { border-top: 1px solid rgba(184, 116, 29, .3); }
+.role-summary tbody tr:last-child > * { padding-bottom: 9px; }
+.role-summary td + td, .role-summary th + td, .role-summary thead th + th { border-left: 1px solid rgba(184, 116, 29, .45); }
+@media (max-width: 640px) {
+  .role-summary thead th { font-size: .66rem; letter-spacing: .08em; padding: 6px 8px 3px; }
+  .role-summary tbody th, .role-summary td { font-size: 1rem; padding: 4px 8px 5px; }
+}
+.theme-noir .role-summary { border-color: var(--noir-line); }
+.theme-noir .role-summary thead th { color: var(--noir-gold); }
+.theme-noir .role-summary tbody th, .theme-noir .role-summary td { color: var(--noir-text); }
+
+/* Per-show credits, one list per credit type */
+.credit-role + .credit-role { margin-top: 18px; }
+.credit-role__title {
+  margin: 10px 0 2px; font-size: .9rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red-600);
+}
 .person-links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: 10px; }
 .person-links a { color: var(--red-700); font-weight: 600; }
 .person-links__host { font-size: .85rem; color: var(--ink-soft); }
