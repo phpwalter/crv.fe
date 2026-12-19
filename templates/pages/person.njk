@@ -63,7 +63,12 @@
 
     {% for g in groups %}
     <section class="credit-show" aria-labelledby="show-{{ g.slug }}">
-      <h3 id="show-{{ g.slug }}" class="credit-show__title"><a href="/shows/{{ g.slug }}/">{{ g.title }}</a></h3>
+      {# The show's wide card art, a third of the width, in place of its name; the name where it has no art yet. #}
+      <h3 id="show-{{ g.slug }}" class="credit-show__title{% if g.card %} credit-show__title--card{% endif %}"><a href="/shows/{{ g.slug }}/">
+        {%- if g.card -%}
+        <img class="credit-show__card" src="{{ g.card.src }}" srcset="{{ g.card.srcset }}" sizes="{{ g.card.sizes }}" width="{{ g.card.width }}" height="{{ g.card.height }}" alt="{{ g.title }}" loading="lazy" decoding="async">
+        {%- else -%}{{ g.title }}{%- endif -%}
+      </a></h3>
       {% for l in g.lists %}
       {# One list per credit type; a show with a single credit type keeps one plain list. #}
       <div class="credit-role">
