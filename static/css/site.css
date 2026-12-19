@@ -1154,6 +1154,66 @@ body.theme-parlor {
   .arow--panels { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ---- Painted board (Bold Venture): one image holding the featured episode and the section cards.
+   The episode picture sits behind the art's transparent window; the title, date and player sit in the
+   art's empty text area, sized to that area (cqw of .fboard__text), in the art's cream and coral. ---- */
+.arow--board { grid-template-columns: minmax(0, 1fr); }
+.fboard { position: relative; container-type: inline-size; min-width: 0; }
+.fboard .fpanel__window { z-index: 0; }
+.fboard .fpanel__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; pointer-events: none; }
+.fboard nav { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.fboard .ftray__card { pointer-events: auto; border-radius: .6cqw; }
+.fboard__text {
+  position: absolute; z-index: 2; container-type: inline-size;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw; text-align: center;
+  --bd-cream: #f1e3c2; --bd-coral: #d9573f; --bd-ink: #15363c;
+}
+.fboard__text .fpanel__title { margin: 0; font: 600 11cqw/1.05 var(--font); color: var(--bd-cream); text-shadow: 0 .3cqw .8cqw rgba(0, 0, 0, .45); }
+.fboard__text .fpanel__title::after { content: ""; display: block; width: 70%; height: max(2px, 1.1cqw); margin: 3cqw auto 0; border-radius: 1cqw; background: var(--bd-coral); }
+.fboard__text .fpanel__title a { color: inherit; text-decoration: none; }
+.fboard__text .fpanel__title a:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+.fboard__text .fpanel__date { margin: 0; font: italic 500 6cqw/1 var(--font); color: var(--bd-cream); opacity: .85; }
+.fboard__text .player--panel {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 4cqw; width: 100%; margin-top: 2cqw;
+  padding: 0 2cqw; background: none; border: 0; border-radius: 0; color: var(--bd-cream);
+}
+.fboard__text .player--panel .player__toggle {
+  flex: none; display: grid; place-items: center; width: 18cqw; height: 18cqw; padding: 0; border-radius: 50%;
+  border: 0; background: var(--bd-cream); color: var(--bd-ink);
+}
+.fboard__text .player--panel .player__toggle:hover:not(:disabled) { background: #fff4dc; }
+.fboard__text .player--panel .player__icon { width: 9cqw; height: 9cqw; margin-left: 1.2cqw; fill: var(--bd-ink); }
+.fboard__text .player--panel .player__icon--pause { margin-left: 0; }
+.fboard__text .player--panel .player__time, .fboard__text .player--panel .player__rule, .fboard__text .player--panel .player__volume { display: none; }
+.fboard__text .player--panel .player__seek { flex: 1 1 auto; min-width: 0; }
+.fboard__text .player--panel input[type="range"] { height: .9cqw; border-radius: .5cqw; background: var(--bd-cream); accent-color: var(--bd-cream); opacity: 1; }
+.fboard__text .player--panel input[type="range"]::-webkit-slider-thumb { width: 4.4cqw; height: 4.4cqw; border-radius: 50%; background: var(--bd-cream); border: .5cqw solid var(--bd-ink); }
+.fboard__text .player--panel input[type="range"]::-moz-range-thumb { width: 4.4cqw; height: 4.4cqw; border-radius: 50%; background: var(--bd-cream); border: .5cqw solid var(--bd-ink); }
+.fboard__text .player--panel .player__vol-icon { flex: none; width: 9cqw; height: 9cqw; fill: var(--bd-cream); color: var(--bd-cream); }
+.fboard__text .player--panel .player__msg { position: absolute; left: 0; right: 0; top: 100%; font-size: 3.6cqw; color: var(--bd-cream); }
+.fboard__text .player--panel.is-off { position: relative; }
+.fboard__text .player--panel.is-off > :not(.player__note) { opacity: .4; }
+.fboard__text .player--panel.is-off .player__toggle { cursor: not-allowed; }
+.fboard__text .player__note { position: absolute; left: 0; right: 0; top: 100%; margin: 1.5cqw 0 0; font: italic 4.2cqw/1 var(--font); color: var(--bd-cream); }
+.fboard__text .player--panel.is-off .player__seek { background: linear-gradient(90deg, var(--bd-cream) 0 40%, rgba(241, 227, 194, .35) 40%); }
+
+/* "harbor" theme, adventure layout (Bold Venture): deep harbour teal, rope gold, Havana sunset. */
+body.theme-harbor {
+  --noir-bg: #0b2429;
+  --noir-panel: #113238;
+  --noir-gold: #d8ac62;
+  --noir-gold-hi: #f2d49a;
+  --noir-text: #f4ead6;
+  --noir-dim: #c3b79d;
+  --noir-line: rgba(216, 172, 98, .5);
+  --adv-frame: #0e2e34;
+  --adv-card: #143a41;
+  --adv-hover: #1a4850;
+  --adv-silhouette: #4b6a70;
+  --adv-photo-bg: #1b4650;
+  background: radial-gradient(ellipse at 50% 0, #1a4249 0, #0b2429 60%) fixed, var(--noir-bg);
+}
+
 /* ---- Adventure layout: main characters, grouped episodes, character lists ---- */
 .theme-noir .shelf__more { flex: none; font-size: .85rem; letter-spacing: .08em; color: var(--noir-gold-hi); text-decoration: none; }
 .theme-noir .shelf__more:hover { text-decoration: underline; text-underline-offset: 3px; }
