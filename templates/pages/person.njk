@@ -32,6 +32,9 @@
       </dl>
       {% endif %}
 
+      {% if person.bornAs and person.bornAs.length %}
+      <p class="show-aka"><span class="label">Born</span> {{ person.bornAs | join(' · ') }}</p>
+      {% endif %}
       {% if person.aliases.length %}
       <p class="show-aka"><span class="label">Also credited as</span> {{ person.aliases | join(' · ') }}</p>
       {% endif %}
