@@ -3,6 +3,24 @@
 {% from "partials/player.njk" import player %}
 {% from "partials/characters.njk" import playedByLine %}
 {% from "partials/episode-groups.njk" import episodeGroups %}
+
+{% macro featuredText(ft) %}
+        <p class="visually-hidden">{{ ft.label }}</p>
+        <h2 id="afeat-title" class="fpanel__title"><a href="{{ ft.href }}">{{ ft.title }}</a></h2>
+        {% if ft.date %}<p class="fpanel__date">{{ ft.date }}</p>{% endif %}
+        {% if ft.player %}
+        {{ player(ft.player, ft.title, 'panel') }}
+        {% else %}
+        <div class="player player--panel is-off" aria-label="No recording yet">
+          <button class="player__toggle" type="button" disabled aria-label="No recording of “{{ ft.title }}” yet">
+            <svg class="player__icon player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          </button>
+          <input class="player__seek" type="range" min="0" max="100" value="40" disabled aria-hidden="true" tabindex="-1">
+          <svg class="player__vol-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <p class="player__note">No recording yet</p>
+        </div>
+        {% endif %}
+{% endmacro %}
 {% set f = feature %}
 
 {% block preload %}
@@ -33,8 +51,33 @@
 
   {# ---- Featured serial (changes daily) | Stories | Cast | Writers ---- #}
   {% set ft = f.featured %}
-  <div class="arow{% if f.tray or (f.featured and f.featured.panel) %} arow--panels{% endif %}">
-    {% if ft and ft.panel %}
+  <div class="arow{% if f.board %} arow--board{% elif f.tray or (f.featured and f.featured.panel) %} arow--panels{% endif %}">
+    {% if f.board %}
+    {# Walter's painted board: the featured episode (picture behind its transparent window, title,
+       date, player) and the section cards, all one image. #}
+    {% set bd = f.board %}
+    <section class="fboard" aria-labelledby="afeat-title" style="aspect-ratio: {{ bd.aspect }}">
+      {% if ft and ft.image %}
+      <a class="fpanel__window" href="{{ ft.href }}" tabindex="-1" aria-hidden="true" style="clip-path: {{ bd.clip }}">
+        <img class="fpanel__photo" src="{{ ft.image.src }}" srcset="{{ ft.image.srcset }}" sizes="{{ ft.image.sizes }}" alt="" loading="lazy" decoding="async"
+             style="left: {{ bd.left }}; top: {{ bd.top }}; width: {{ bd.width }}; aspect-ratio: {{ bd.ratio }}; transform: translate(-50%, -50%) rotate({{ bd.angle }}deg)">
+      </a>
+      {% endif %}
+      <img class="fpanel__art" src="{{ bd.art.src }}" srcset="{{ bd.art.srcset }}" sizes="{{ bd.art.sizes }}"
+           width="{{ bd.art.width }}" height="{{ bd.art.height }}" alt="" loading="lazy" decoding="async">
+      {% if ft %}
+      <div class="fboard__text" style="left: {{ bd.text.left }}; top: {{ bd.text.top }}; width: {{ bd.text.width }}; height: {{ bd.text.height }}">
+        {{ featuredText(ft) }}
+      </div>
+      {% endif %}
+      <nav aria-label="{{ show.title }} sections">
+        {% for l in bd.links %}
+        <a class="ftray__card" href="{{ l.href }}" title="{{ l.label }}: {{ l.count }}"
+           style="left: {{ l.left }}; top: {{ l.top }}; width: {{ l.width }}; height: {{ l.height }}; transform: rotate({{ l.rotate }}deg)"><span class="visually-hidden">{{ l.label }} ({{ l.count }})</span></a>
+        {% endfor %}
+      </nav>
+    </section>
+    {% elif ft and ft.panel %}
     {# Walter's painted panel; the episode picture sits behind it, turned to the frame's angle, and shows through its transparent window. #}
     {% set pn = ft.panel %}
     <section class="fpanel" aria-labelledby="afeat-title" style="aspect-ratio: {{ pn.aspect }}">
@@ -47,21 +90,7 @@
       </a>
       {% endif %}
       <div class="fpanel__text">
-        <p class="visually-hidden">{{ ft.label }}</p>
-        <h2 id="afeat-title" class="fpanel__title"><a href="{{ ft.href }}">{{ ft.title }}</a></h2>
-        {% if ft.date %}<p class="fpanel__date">{{ ft.date }}</p>{% endif %}
-        {% if ft.player %}
-        {{ player(ft.player, ft.title, 'panel') }}
-        {% else %}
-        <div class="player player--panel is-off" aria-label="No recording yet">
-          <button class="player__toggle" type="button" disabled aria-label="No recording of “{{ ft.title }}” yet">
-            <svg class="player__icon player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-          </button>
-          <input class="player__seek" type="range" min="0" max="100" value="40" disabled aria-hidden="true" tabindex="-1">
-          <svg class="player__vol-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <p class="player__note">No recording yet</p>
-        </div>
-        {% endif %}
+        {{ featuredText(ft) }}
       </div>
     </section>
     {% else %}
