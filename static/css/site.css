@@ -711,6 +711,9 @@ ul { list-style: none; margin: 0; padding: 0; }
   box-shadow: 0 2px 8px rgba(60, 30, 10, .25); transition: box-shadow .15s ease, transform .15s ease; }
 .credit-show__title--card a:hover, .credit-show__title--card a:focus-visible { box-shadow: 0 4px 14px rgba(60, 30, 10, .4); transform: translateY(-1px); }
 .credit-show__card { display: block; width: 100%; height: auto; }
+/* Title art is a transparent logo: no frame or shadow, just the lettering */
+.credit-show__title--logo a { border-radius: 0; overflow: visible; box-shadow: none; }
+.credit-show__title--logo a:hover, .credit-show__title--logo a:focus-visible { box-shadow: none; transform: translateY(-1px); filter: brightness(1.08); }
 
 /* Per-show credits, one list per credit type */
 .credit-role + .credit-role { margin-top: 18px; }
