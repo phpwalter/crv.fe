@@ -705,6 +705,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 .theme-noir .role-summary thead th { color: var(--noir-gold); }
 .theme-noir .role-summary tbody th, .theme-noir .role-summary td { color: var(--noir-text); }
 
+/* Person page: the show's wide card in place of its name */
+.credit-show__title--card { margin-bottom: 6px; line-height: 0; }
+.credit-show__title--card a { display: inline-block; width: 33.333%; max-width: 410px; border-radius: 6px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(60, 30, 10, .25); transition: box-shadow .15s ease, transform .15s ease; }
+.credit-show__title--card a:hover, .credit-show__title--card a:focus-visible { box-shadow: 0 4px 14px rgba(60, 30, 10, .4); transform: translateY(-1px); }
+.credit-show__card { display: block; width: 100%; height: auto; }
+
 /* Per-show credits, one list per credit type */
 .credit-role + .credit-role { margin-top: 18px; }
 .credit-role__title {
