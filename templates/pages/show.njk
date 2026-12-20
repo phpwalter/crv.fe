@@ -51,6 +51,26 @@
     </div>
   </header>
 
+  {% if mostPlayed.length %}
+  <section class="shelf most-played" id="most-played" aria-labelledby="most-played-title">
+    <div class="shelf__head">
+      <h2 id="most-played-title">Most played</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    <ol class="most-played__list">
+      {% for m in mostPlayed %}
+      <li class="most-played__item">
+        <span class="most-played__rank" aria-hidden="true">{{ m.rank }}</span>
+        <span class="visually-hidden">Number {{ m.rank }}:</span>
+        {% if m.href %}<a class="most-played__title" href="{{ m.href }}">{{ m.title }}</a>{% else %}<span class="most-played__title">{{ m.title }}</span>{% endif %}
+        <span class="most-played__meta">{% if m.number %}No. {{ m.number }}{% endif %}{% if m.number and m.year %} · {% endif %}{{ m.year or '' }}</span>
+        <span class="most-played__plays">{{ m.plays }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
   {{ sections(show, cast, linked) }}
 
   <section class="shelf" aria-labelledby="episodes-title">
@@ -64,7 +84,7 @@
     {% elif episodes.length %}
     <table class="episodes">
       <thead>
-        <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Title</th><th scope="col" class="episodes__date">Aired</th><th scope="col" class="episodes__status">Recording</th></tr>
+        <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Title</th><th scope="col" class="episodes__date">Aired</th><th scope="col" class="episodes__status">Recording</th>{% if playsShown %}<th scope="col" class="episodes__plays">Plays</th>{% endif %}</tr>
       </thead>
       <tbody>
         {% for e in episodes %}
@@ -73,6 +93,7 @@
           <td>{% if e.href %}<a href="{{ e.href }}">{% endif %}{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}{% if e.href %}</a>{% endif %}{% if e.arc_title and not e.partInTitle %} <span class="episodes__arc">{{ e.arc_title }}{% if e.arc_part %}, part {{ e.arc_part }}{% endif %}</span>{% endif %}</td>
           <td class="episodes__date">{{ e.date }}</td>
           <td class="episodes__status">{% if e.status %}<span class="status status--{{ e.recording_status | replace(' ', '-') }}">{{ e.status }}</span>{% endif %}</td>
+          {% if playsShown %}<td class="episodes__plays">{{ e.plays or '—' }}</td>{% endif %}
         </tr>
         {% endfor %}
       </tbody>
