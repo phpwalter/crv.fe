@@ -43,7 +43,7 @@
       {% if f.summary %}<p class="ahead__lead">{{ f.summary }}</p>{% elif show.paragraphs.length %}<p class="ahead__lead">{{ show.paragraphs[0] }}</p>{% endif %}
       {% if show.facts.length %}
       <ul class="ahead__facts">
-        {% for fact in show.facts %}<li><span>{{ fact.label }}</span> {% if fact.href %}<a href="{{ fact.href }}">{{ fact.value }}</a>{% else %}{{ fact.value }}{% endif %}</li>{% endfor %}
+        {% for fact in show.facts %}<li><span>{{ fact.label }}</span> {% if fact.lines %}{% for ln in fact.lines %}{% if not loop.first %} · {% endif %}{{ ln.label }} {{ ln.value }}{% endfor %}{% elif fact.href %}<a href="{{ fact.href }}">{{ fact.value }}</a>{% else %}{{ fact.value }}{% endif %}{% for nt in fact.notes %} ({{ nt.text }}){% endfor %}</li>{% endfor %}
       </ul>
       {% endif %}
     </div>

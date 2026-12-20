@@ -96,7 +96,7 @@
       {% for fact in show.facts %}
       <div class="facts__row">
         <dt>{{ fact.label }}</dt>
-        <dd>{% if fact.href %}<a href="{{ fact.href }}">{{ fact.value }}</a>{% else %}{{ fact.value }}{% endif %}</dd>
+        <dd>{% if fact.lines %}<span class="facts__lines">{% for ln in fact.lines %}<span class="facts__line"><span class="facts__line-label">{{ ln.label }}:</span> {{ ln.value }}</span>{% endfor %}</span>{% elif fact.href %}<a href="{{ fact.href }}">{{ fact.value }}</a>{% else %}{{ fact.value }}{% endif %}{% for nt in fact.notes %}<span class="facts__note">{% if nt.href %}<a href="{{ nt.href }}">{{ nt.text }}</a>{% else %}{{ nt.text }}{% endif %}</span>{% endfor %}</dd>
       </div>
       {% endfor %}
     </dl>

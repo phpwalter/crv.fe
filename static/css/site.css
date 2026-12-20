@@ -795,6 +795,12 @@ a.most-played__title:hover { color: var(--red-700); text-decoration: underline; 
 .episode-title--untitled { font-style: italic; }
 .episode-arc { margin: 0 0 10px; font-size: 1.05rem; color: var(--ink-soft); }
 .facts--episode { max-width: 900px; }
+/* A fact with stacked lines (the show page's Episodes: logged, surviving, in collection). */
+/* columns never narrower than their content when a fact has stacked lines */
+.facts:has(.facts__lines) { grid-auto-columns: minmax(min-content, 1fr); }
+.facts__lines { display: flex; flex-direction: column; gap: 1px; font-size: 1rem; line-height: 1.25; }
+.facts__line { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.facts__line-label { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
 /* A second, smaller line under a fact's value (an episode's rank under its play count). */
 .facts__note { display: block; margin-top: 2px; font-size: .85rem; font-weight: 500; color: var(--ink-soft); }
 .facts__note a { color: var(--red-700); text-decoration: none; }
