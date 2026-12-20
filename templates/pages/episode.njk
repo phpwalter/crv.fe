@@ -1,5 +1,6 @@
 {% extends "layouts/base.njk" %}
 {% from "partials/characters.njk" import castCharacters %}
+{% from "partials/player.njk" import player, playerOff %}
 
 {% block preload %}
 {% if episode.art %}
@@ -35,6 +36,9 @@
       {% if episode.arc %}
       <p class="episode-arc">Part {{ episode.arc.part }}{% if episode.arc.of %} of {{ episode.arc.of }}{% endif %} of <cite>{{ episode.arc.title }}</cite></p>
       {% endif %}
+
+      {# Every episode page has a player: it plays where a working stream exists and says why where not. #}
+      {% if episode.player %}{{ player(episode.player, episode.label, 'episode') }}{% else %}{{ playerOff(episode.label, episode.off, 'episode') }}{% endif %}
 
       {% if episode.facts.length %}
       <dl class="facts facts--episode">
@@ -161,4 +165,8 @@
     {% else %}<p class="shelf__empty">None recorded yet.</p>{% endif %}
   </section>
 </article>
+{% endblock %}
+
+{% block scripts %}
+{% if episode.player %}<script src="{{ assets.js }}/player.js" defer></script>{% endif %}
 {% endblock %}

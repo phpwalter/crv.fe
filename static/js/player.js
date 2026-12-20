@@ -1,4 +1,4 @@
-// Episode player for featured show pages ("Years Ago Today").
+// Episode player: episode pages and the featured show pages ("Years Ago Today").
 //
 // The page carries an audio-only API key (public by design: the API accepts it only from
 // this site's origin). On the first press of Play the player asks the API for the

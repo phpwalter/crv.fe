@@ -14,3 +14,13 @@
   <p class="player__msg" role="status" hidden></p>
 </div>
 {% endmacro %}
+
+{# A switched-off player: same shape, nothing to play; `note` says why. #}
+{% macro playerOff(title, note, variant = "") %}
+<div class="player{% if variant %} player--{{ variant }}{% endif %} is-off" role="group" aria-label="{{ note }}">
+  <button class="player__toggle" type="button" disabled aria-label="{{ note }}: “{{ title }}”">
+    <svg class="player__icon player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+  </button>
+  <p class="player__note">{{ note }}</p>
+</div>
+{% endmacro %}
