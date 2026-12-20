@@ -795,10 +795,10 @@ a.most-played__title:hover { color: var(--red-700); text-decoration: underline; 
 .episode-title--untitled { font-style: italic; }
 .episode-arc { margin: 0 0 10px; font-size: 1.05rem; color: var(--ink-soft); }
 .facts--episode { max-width: 900px; }
-/* Lifetime plays and rank on an episode page (shown from 25 plays). */
-.play-count { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; font-size: 1.05rem; color: var(--ink-soft); }
-.play-count__plays { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-.play-count a { color: var(--red-700); text-underline-offset: 3px; }
+/* A second, smaller line under a fact's value (an episode's rank under its play count). */
+.facts__note { display: block; margin-top: 2px; font-size: .85rem; font-weight: 500; color: var(--ink-soft); }
+.facts__note a { color: var(--red-700); text-decoration: none; }
+.facts__note a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tag {
   display: inline-block; margin: 0 6px 4px 0; padding: 0 9px; border-radius: 999px;
   border: 1.5px solid var(--gold-700); font-size: .9rem; color: var(--red-700); text-decoration: none;
