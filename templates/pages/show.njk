@@ -1,6 +1,7 @@
 {% extends "layouts/base.njk" %}
 {% from "partials/episode-groups.njk" import episodeGroups %}
 {% from "partials/most-played.njk" import mostPlayedStrip %}
+{% from "partials/episode-table.njk" import episodeTable %}
 
 {% block preload %}
 {% if show.img %}
@@ -60,30 +61,17 @@
     <div class="shelf__head">
       <h2 id="episodes-title">Episodes</h2>
       <span class="shelf__rule" aria-hidden="true"></span>
-      {% if episodes.length %}<span class="shelf__count">{{ episodes.length }}</span>{% endif %}
+      {% if allEpisodes %}<a class="shelf__more" href="{{ allEpisodes.href }}">All {{ allEpisodes.count }} episodes <span aria-hidden="true">→</span></a>{% endif %}
     </div>
+    {# The start of the run only; every episode is on the All Episodes page. #}
     {% if serialGroups %}
     {{ episodeGroups(serialGroups) }}
     {% elif episodes.length %}
-    <table class="episodes">
-      <thead>
-        <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Title</th><th scope="col" class="episodes__date">Aired</th><th scope="col" class="episodes__status">Recording</th>{% if playsShown %}<th scope="col" class="episodes__plays">Plays</th>{% endif %}</tr>
-      </thead>
-      <tbody>
-        {% for e in episodes %}
-        <tr>
-          <td class="episodes__no">{{ e.episode_number if e.episode_number else '' }}</td>
-          <td>{% if e.href %}<a href="{{ e.href }}">{% endif %}{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}{% if e.href %}</a>{% endif %}{% if e.arc_title and not e.partInTitle %} <span class="episodes__arc">{{ e.arc_title }}{% if e.arc_part %}, part {{ e.arc_part }}{% endif %}</span>{% endif %}</td>
-          <td class="episodes__date">{{ e.date }}</td>
-          <td class="episodes__status">{% if e.status %}<span class="status status--{{ e.recording_status | replace(' ', '-') }}">{{ e.status }}</span>{% endif %}</td>
-          {% if playsShown %}<td class="episodes__plays">{{ e.plays or '—' }}</td>{% endif %}
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    {{ episodeTable(episodesPreview, playsShown, listenShown) }}
     {% else %}
     <p class="empty">The episode log for {{ show.title }} is being prepared. Check back soon.</p>
     {% endif %}
+    {% if allEpisodes %}<p class="shelf__foot"><a class="shelf__more" href="{{ allEpisodes.href }}">See all {{ allEpisodes.count }} episodes <span aria-hidden="true">→</span></a></p>{% endif %}
   </section>
 
   {{ sourceList(show) }}

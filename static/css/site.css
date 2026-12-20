@@ -653,6 +653,25 @@ a.most-played__title:hover { color: var(--red-700); text-decoration: underline; 
 .episodes__date { width: 12em; white-space: nowrap; }
 .episodes__status { width: 11em; white-space: nowrap; }
 .episodes__plays { width: 6em; text-align: right !important; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.episodes__listen-col { width: 2.6em; text-align: center !important; }
+.episodes__listen { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--red-700); vertical-align: middle; }
+.episodes__listen svg { width: 14px; height: 14px; fill: var(--cream); margin-left: 2px; }
+.episodes__listen:hover { background: var(--red-600); }
+.episodes__listen-key { white-space: nowrap; }
+.episodes__listen-key svg { width: 13px; height: 13px; fill: var(--red-700); vertical-align: -1px; }
+.theme-noir .episodes__listen { background: var(--noir-gold); }
+.theme-noir .episodes__listen svg { fill: #111; }
+.shelf__foot { margin: 12px 0 0; text-align: right; }
+/* All Episodes page: the show's card, the count, then a row of year links. */
+.show-episodes__head { display: flex; gap: 22px; align-items: center; margin-bottom: 14px; }
+.show-episodes__head .episode-show { flex: 0 0 180px; }
+.show-episodes__head .page-title { margin: 2px 0 4px; }
+.year-nav { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 10px; }
+.year-nav a { padding: 3px 10px; border: 1px solid var(--gold-700); border-radius: 14px; color: var(--red-700); text-decoration: none; font-variant-numeric: tabular-nums; }
+.year-nav a:hover { background: rgba(255, 248, 228, .6); }
+.year-nav__count { font-size: .85em; color: var(--ink-soft); }
+.show-episodes .shelf { scroll-margin-top: 16px; }
+.show-episodes__back { margin-top: 18px; }
 .episodes__untitled { font-style: italic; color: var(--ink-soft); }
 .episodes__arc { font-size: .88rem; font-style: italic; color: var(--ink-soft); }
 .status { font-size: .8rem; font-weight: 600; letter-spacing: .06em; padding: 1px 8px; border-radius: 999px; }

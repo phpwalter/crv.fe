@@ -1,5 +1,7 @@
 {% extends "layouts/base.njk" %}
 {% from "partials/tiles.njk" import tiles as tileRow %}
+{% from "partials/episode-table.njk" import listenMark %}
+{% set listenShown = (episodes | selectattr("listen") | length) > 0 %}
 {% set c = category %}
 
 {% block preload %}
@@ -33,7 +35,7 @@
     </div>
     <table class="episodes">
       <thead>
-        <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Title</th><th scope="col" class="episodes__cats">Categories</th><th scope="col" class="episodes__date">Aired</th></tr>
+        <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Title</th><th scope="col" class="episodes__cats">Categories</th><th scope="col" class="episodes__date">Aired</th>{% if listenShown %}<th scope="col" class="episodes__listen-col"><span class="visually-hidden">Listen</span></th>{% endif %}</tr>
       </thead>
       <tbody>
         {% for e in episodes %}
@@ -42,6 +44,7 @@
           <td><a href="{{ e.href }}">{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}</a></td>
           <td class="episodes__cats">{% for k in e.categories %}<a class="chip" href="{{ k.href }}">{{ k.name }}</a>{% endfor %}</td>
           <td class="episodes__date">{{ e.date }}</td>
+          {% if listenShown %}<td class="episodes__listen-col">{{ listenMark(e) }}</td>{% endif %}
         </tr>
         {% endfor %}
       </tbody>
