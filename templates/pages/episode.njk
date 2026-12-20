@@ -36,13 +36,9 @@
       <p class="episode-arc">Part {{ episode.arc.part }}{% if episode.arc.of %} of {{ episode.arc.of }}{% endif %} of <cite>{{ episode.arc.title }}</cite></p>
       {% endif %}
 
-      {% if episode.plays %}
-      <p class="play-count"><span class="play-count__plays">{{ episode.plays.label }}</span>{% if episode.plays.rankLabel %}<span class="play-count__sep" aria-hidden="true">·</span><a href="{{ episode.plays.rankHref }}">{{ episode.plays.rankLabel }}</a>{% endif %}</p>
-      {% endif %}
-
       {% if episode.facts.length %}
       <dl class="facts facts--episode">
-        {% for f in episode.facts %}<div class="facts__row"><dt>{{ f.label }}</dt><dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}</dd></div>{% endfor %}
+        {% for f in episode.facts %}<div class="facts__row"><dt>{{ f.label }}</dt><dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}{% if f.note %}<span class="facts__note">{% if f.noteHref %}<a href="{{ f.noteHref }}">{{ f.note }}</a>{% else %}{{ f.note }}{% endif %}</span>{% endif %}</dd></div>{% endfor %}
       </dl>
       {% endif %}
 
