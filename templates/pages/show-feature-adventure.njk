@@ -1,4 +1,5 @@
 {% extends "layouts/base.njk" %}
+{% from "partials/most-played.njk" import mostPlayedStrip %}
 {% from "partials/show-sections.njk" import sections, sourceList %}
 {% from "partials/player.njk" import player %}
 {% from "partials/characters.njk" import playedByLine %}
@@ -146,6 +147,8 @@
   {# With a header summary the description is shown whole here; without one, its first paragraph is the header lead. #}
   {% set skipFirst = not f.summary %}
   {% if show.paragraphs.length > (1 if skipFirst else 0) or show.alternateTitles.length %}
+  {{ mostPlayedStrip(mostPlayed or []) }}
+
   <section class="shelf" aria-labelledby="about-title">
     <div class="shelf__head">
       <h2 id="about-title">About the Show</h2>

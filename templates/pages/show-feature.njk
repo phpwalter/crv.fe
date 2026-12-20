@@ -1,4 +1,5 @@
 {% extends "layouts/base.njk" %}
+{% from "partials/most-played.njk" import mostPlayedStrip %}
 {% from "partials/show-sections.njk" import sections, sourceList %}
 {% from "partials/tiles.njk" import tiles as tileRow %}
 {% from "partials/player.njk" import player %}
@@ -86,6 +87,8 @@
   {% endif %}
 
   {# ---- About the show, then the regular sections ---- #}
+  {{ mostPlayedStrip(mostPlayed or []) }}
+
   <section class="shelf" aria-labelledby="about-title">
     <div class="shelf__head">
       <h2 id="about-title">About the Show</h2>
