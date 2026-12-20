@@ -967,6 +967,22 @@ body.theme-noir {
 .player input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--noir-text); border: 2px solid var(--noir-gold); }
 .player__msg { flex-basis: 100%; margin: 0; font-size: .95rem; color: var(--noir-gold-hi); }
 
+/* Episode pages: the same player in the page's parchment colours. */
+.player--episode {
+  max-width: 900px; margin: 4px 0 18px; border-color: var(--gold-700); background: rgba(255, 248, 230, .6);
+}
+.player--episode .player__toggle { background: var(--red-700); color: var(--cream); }
+.player--episode .player__toggle:hover:not(:disabled) { background: var(--red-600); }
+.player--episode .player__time, .player--episode .player__msg { color: var(--ink); }
+.player--episode .player__rule { background: var(--gold-700); }
+.player--episode .player__vol-icon { fill: var(--ink); color: var(--ink); }
+.player--episode input[type="range"] { background: linear-gradient(90deg, var(--red-700) var(--fill, 0%), var(--parchment-dark) var(--fill, 0%)); }
+.player--episode input[type="range"]::-webkit-slider-thumb { background: var(--cream); border-color: var(--red-700); }
+.player--episode input[type="range"]::-moz-range-thumb { background: var(--cream); border-color: var(--red-700); }
+.player--episode.is-off { border-style: dashed; background: transparent; }
+.player--episode.is-off .player__toggle { background: var(--parchment-dark); color: var(--ink-soft); cursor: not-allowed; opacity: .7; }
+.player--episode .player__note { position: static; margin: 0; font-style: italic; font-size: 1.1rem; color: var(--ink-soft); }
+
 /* ---- Browse the Archive (tiles) ---- */
 .browse { margin-top: 26px; }
 .browse__intro { margin: -2px 0 12px; font-size: 1.12rem; color: var(--noir-text); }
