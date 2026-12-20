@@ -38,7 +38,7 @@
 
       {% if episode.facts.length %}
       <dl class="facts facts--episode">
-        {% for f in episode.facts %}<div class="facts__row"><dt>{{ f.label }}</dt><dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}{% if f.note %}<span class="facts__note">{% if f.noteHref %}<a href="{{ f.noteHref }}">{{ f.note }}</a>{% else %}{{ f.note }}{% endif %}</span>{% endif %}</dd></div>{% endfor %}
+        {% for f in episode.facts %}<div class="facts__row"><dt>{{ f.label }}</dt><dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}{% for nt in f.notes %}<span class="facts__note">{% if nt.href %}<a href="{{ nt.href }}">{{ nt.text }}</a>{% else %}{{ nt.text }}{% endif %}</span>{% endfor %}</dd></div>{% endfor %}
       </dl>
       {% endif %}
 
