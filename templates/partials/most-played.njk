@@ -1,0 +1,25 @@
+{# The show page's "Most played" strip: the five most-played episodes (25+ plays), on every show page.
+   With none ranked yet it still appears, with a short note. #}
+{% macro mostPlayedStrip(list) %}
+  <section class="shelf most-played" id="most-played" aria-labelledby="most-played-title">
+    <div class="shelf__head">
+      <h2 id="most-played-title">Most played</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+    </div>
+    {% if list.length %}
+    <ol class="most-played__list">
+      {% for m in list %}
+      <li class="most-played__item">
+        <span class="most-played__rank" aria-hidden="true">{{ m.rank }}</span>
+        <span class="visually-hidden">Number {{ m.rank }}:</span>
+        {% if m.href %}<a class="most-played__title" href="{{ m.href }}">{{ m.title }}</a>{% else %}<span class="most-played__title">{{ m.title }}</span>{% endif %}
+        <span class="most-played__meta">{% if m.number %}No. {{ m.number }}{% endif %}{% if m.number and m.year %} · {% endif %}{{ m.year or '' }}</span>
+        <span class="most-played__plays">{{ m.plays }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="shelf__empty">Not enough plays yet to rank this show's episodes.</p>
+    {% endif %}
+  </section>
+{% endmacro %}
