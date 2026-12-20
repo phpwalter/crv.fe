@@ -192,10 +192,11 @@
     <div class="shelf__head">
       <h2 id="episodes-title">Episodes</h2>
       <span class="shelf__rule" aria-hidden="true"></span>
-      <span class="shelf__count">{{ episodes.length }}</span>
+      {% if allEpisodes %}<a class="shelf__more" href="{{ allEpisodes.href }}">All {{ allEpisodes.count }} episodes <span aria-hidden="true">→</span></a>{% endif %}
     </div>
-    {# Serial title first, its parts indented beneath; as many columns as fit. #}
-    {{ episodeGroups(f.episodeGroups) }}
+    {# The first few serials; every episode is on the All Episodes page. #}
+    {{ episodeGroups(f.episodeGroups.slice(0, 6)) }}
+    {% if allEpisodes %}<p class="shelf__foot"><a class="shelf__more" href="{{ allEpisodes.href }}">See all {{ allEpisodes.count }} episodes <span aria-hidden="true">→</span></a></p>{% endif %}
   </section>
   {% endif %}
 

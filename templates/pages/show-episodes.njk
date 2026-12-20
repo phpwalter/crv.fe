@@ -1,0 +1,55 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/episode-groups.njk" import episodeGroups %}
+{% from "partials/episode-table.njk" import episodeTable %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+{# /shows/<slug>/episodes/: every episode of one show. The show page lists only the first few. #}
+<article class="show-episodes">
+  <header class="show-episodes__head">
+    <a class="episode-show" href="/shows/{{ show.slug }}/">
+      {% if show.img %}
+      <img src="{{ show.img.src }}" srcset="{{ show.img.srcset }}" sizes="180px" width="{{ show.img.width }}" height="{{ show.img.height }}" alt="{{ show.alt }}">
+      {% else %}
+      <span class="card__text"><span class="card__title">{{ show.title }}</span></span>
+      {% endif %}
+    </a>
+    <div>
+      <p class="episode-kicker"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a></p>
+      <h1 class="page-title">All Episodes</h1>
+      <p class="category-count">{{ count }}{% if listenShown %} · <span class="episodes__listen-key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg> plays here</span>{% endif %}</p>
+    </div>
+  </header>
+
+  {% if yearNav %}
+  <nav class="year-nav" aria-label="Jump to a year">
+    {% for y in yearNav %}<a href="{{ y.href }}">{{ y.label }} <span class="year-nav__count">{{ y.count }}</span></a>{% endfor %}
+  </nav>
+  {% endif %}
+
+  {% if serialGroups %}
+  <section class="shelf" aria-labelledby="episodes-title">
+    <div class="shelf__head">
+      <h2 id="episodes-title">Episodes</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      <span class="shelf__count">{{ episodes.length }}</span>
+    </div>
+    {{ episodeGroups(serialGroups) }}
+  </section>
+  {% else %}
+  {% for y in years %}
+  <section class="shelf" id="{{ y.id }}" aria-labelledby="{{ y.id }}-title">
+    <div class="shelf__head">
+      <h2 id="{{ y.id }}-title">{{ y.year }}</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      <span class="shelf__count">{{ y.rows.length }}</span>
+    </div>
+    {{ episodeTable(y.rows, playsShown, listenShown) }}
+  </section>
+  {% endfor %}
+  {% endif %}
+
+  <p class="show-episodes__back"><a class="shelf__more" href="/shows/{{ show.slug }}/">← Back to {{ show.title }}</a></p>
+</article>
+{% endblock %}
