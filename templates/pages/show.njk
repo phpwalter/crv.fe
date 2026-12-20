@@ -35,7 +35,7 @@
         {% for f in show.facts %}
         <div class="facts__row">
           <dt>{{ f.label }}</dt>
-          <dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}</dd>
+          <dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}{% for nt in f.notes %}<span class="facts__note">{% if nt.href %}<a href="{{ nt.href }}">{{ nt.text }}</a>{% else %}{{ nt.text }}{% endif %}</span>{% endfor %}</dd>
         </div>
         {% endfor %}
       </dl>
