@@ -21,7 +21,7 @@
 
 <ul class="stats" aria-label="The collection">
   {% for s in home.stats %}
-  <li><strong>{{ s.value }}</strong> <span>{{ s.label }}</span></li>
+  <li{% if s.wide %} class="stats__wide"{% endif %}><strong>{{ s.value }}</strong> <span>{{ s.label }}</span></li>
   {% endfor %}
 </ul>
 
