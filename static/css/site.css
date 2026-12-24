@@ -1396,6 +1396,21 @@ body:not(.theme-noir) .main-chars__meta { color: var(--ink-soft); }
 body:not(.theme-noir) .main-chars__meta a { color: var(--red-700); }
 body:not(.theme-noir) .main-chars__item:target { border-color: var(--gold-700); }
 body:not(.theme-noir) .char-portrait { border-color: var(--gold-700); background: var(--parchment); }
+
+/* A regular show's character page (/shows/<slug>/characters/<character>/). */
+.char-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; margin: 10px 0 26px; }
+.char-head:has(.char-head__img) { grid-template-columns: 260px minmax(0, 1fr); }
+.char-head__img { width: 260px; height: 260px; object-fit: cover; border-radius: 50%; border: 3px solid var(--gold-700); background: var(--parchment); }
+.char-head__show { margin: 0 0 4px; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; }
+.char-head__show a { color: var(--red-700); text-decoration: none; }
+.char-head__intro { margin: 8px 0 0; max-width: 60em; font-size: 1.2rem; line-height: 1.5; color: var(--ink); }
+body:not(.theme-noir) .char-players a { color: var(--red-700); }
+body:not(.theme-noir) .char-players span { color: var(--ink-soft); }
+.char-episodes { columns: 2 320px; column-gap: 32px; margin: 0; padding: 0; list-style: none; }
+.char-episodes li { break-inside: avoid; padding: 3px 0; border-bottom: 1px dotted var(--parchment-dark); }
+.char-episodes a { color: var(--red-700); }
+.char-episodes__no { display: inline-block; min-width: 3em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.char-episodes__note { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
 .cast__as a, .name-list__as a { color: inherit; text-decoration-color: var(--noir-gold, currentColor); text-underline-offset: 2px; }
 
 /* Episode groups, shared: stand-alone episodes, folded serials (long lists), light pages. */
