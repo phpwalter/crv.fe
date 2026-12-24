@@ -56,23 +56,7 @@
   {{ peopleShelf('writers', 'Writers', cast.writers.featured, cast.writers.full, 'All writers', linked) }}
   {{ peopleShelf('crew', 'Crew', cast.crew.featured, cast.crew.full, 'Full crew', linked) }}
 
-  {% if show.characters.length %}
-  <section class="shelf" aria-labelledby="characters-title">
-    <div class="shelf__head">
-      <h2 id="characters-title">Characters</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-    </div>
-    <dl class="characters">
-      {% for ch in show.characters %}
-      <div class="characters__item">
-        <dt>{{ ch.name }}</dt>
-        {% if ch.description %}<dd>{{ ch.description }}</dd>{% endif %}
-      </div>
-      {% endfor %}
-    </dl>
-  </section>
-  {% endif %}
-
+  {# Characters: the Main Characters panel (partials/characters.njk), above On the Air. #}
 {% endmacro %}
 
 {% macro sourceList(show) %}

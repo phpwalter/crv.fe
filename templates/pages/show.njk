@@ -10,6 +10,7 @@
 {% endblock %}
 
 {% from "partials/show-sections.njk" import sections, sourceList %}
+{% from "partials/characters.njk" import mainCharacters %}
 
 {% block main %}
 {% include "partials/breadcrumb.njk" %}
@@ -54,6 +55,8 @@
   </header>
 
   {{ mostPlayedStrip(mostPlayed) }}
+
+  {{ mainCharacters(mainChars) }}
 
   {{ sections(show, cast, linked) }}
 

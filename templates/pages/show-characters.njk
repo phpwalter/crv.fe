@@ -1,0 +1,27 @@
+{% extends "layouts/base.njk" %}
+{# /shows/<slug>/characters/: every character of a show whose Main Characters panel can't hold them all. #}
+{% from "partials/characters.njk" import mainCharacterItem %}
+
+{% block main %}
+{% include "partials/breadcrumb.njk" %}
+
+<article class="show show-characters">
+  <header class="list-head">
+    <h1 class="page-title"><a href="{{ show.href }}">{{ show.title }}</a>: Characters</h1>
+    <p class="genre-intro">{{ total }} characters, main characters first, with who played them.</p>
+  </header>
+
+  <section class="shelf" aria-labelledby="characters-title">
+    <div class="shelf__head">
+      <h2 id="characters-title">Characters</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      <span class="shelf__count">{{ total }}</span>
+    </div>
+    <dl class="main-chars">
+      {% for c in characters %}{{ mainCharacterItem(c, true) }}{% endfor %}
+    </dl>
+  </section>
+
+  <p class="asection__back"><a href="{{ show.href }}">← {{ show.title }}</a></p>
+</article>
+{% endblock %}
