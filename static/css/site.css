@@ -1386,6 +1386,16 @@ body.theme-harbor {
 /* Show page Main Characters: a small round portrait inline with the name. */
 .main-chars dt:has(.char-portrait--inline) { display: flex; align-items: center; gap: 12px; }
 .char-portrait--inline { flex: none; }
+
+/* Main Characters on the regular (light) show pages: the same panel, in the site's own colours. */
+body:not(.theme-noir) .main-chars__item { border: 1.5px solid var(--parchment-dark); background: rgba(251, 236, 203, .55); }
+body:not(.theme-noir) .main-chars dt, body:not(.theme-noir) .main-chars dt a { color: var(--red-700); }
+body:not(.theme-noir) .main-chars dt a:hover { color: var(--red-600); }
+body:not(.theme-noir) .main-chars dd { color: var(--ink); }
+body:not(.theme-noir) .main-chars__meta { color: var(--ink-soft); }
+body:not(.theme-noir) .main-chars__meta a { color: var(--red-700); }
+body:not(.theme-noir) .main-chars__item:target { border-color: var(--gold-700); }
+body:not(.theme-noir) .char-portrait { border-color: var(--gold-700); background: var(--parchment); }
 .cast__as a, .name-list__as a { color: inherit; text-decoration-color: var(--noir-gold, currentColor); text-underline-offset: 2px; }
 
 /* Episode groups, shared: stand-alone episodes, folded serials (long lists), light pages. */

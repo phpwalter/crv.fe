@@ -1,5 +1,6 @@
 {% extends "layouts/base.njk" %}
 {% from "partials/most-played.njk" import mostPlayedStrip %}
+{% from "partials/characters.njk" import mainCharacters %}
 {% from "partials/show-sections.njk" import sections, sourceList %}
 {% from "partials/tiles.njk" import tiles as tileRow %}
 {% from "partials/player.njk" import player %}
@@ -111,6 +112,8 @@
     <p class="show-aka"><span class="label">Also known as</span> {{ show.alternateTitles | join(' · ') }}</p>
     {% endif %}
   </section>
+
+  {{ mainCharacters(mainChars) }}
 
   {{ sections(show, cast, linked) }}
   {{ sourceList(show) }}

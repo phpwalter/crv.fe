@@ -10,13 +10,47 @@
 {% macro playedByLine(c, prefix = 'Played by ') %}
 {%- set split = c.playedBy.length > 1 or ((c.uncredited or c.mentioned) and c.playedBy.length) -%}
 {%- if split -%}
-{{ prefix }}{% for p in c.playedBy %}{{ player(p) }} ({{ p.count }}){% if not loop.last %}, {% endif %}{% endfor %}{% if c.uncredited %}, uncredited ({{ c.uncredited }}){% endif %}{% if c.mentioned %}, mentioned ({{ c.mentioned }}){% endif %}
+{{ prefix }}{% for p in c.playedBy %}{{ player(p) }}{% if p.count %} ({{ p.count }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if c.uncredited %}, uncredited ({{ c.uncredited }}){% endif %}{% if c.mentioned %}, mentioned ({{ c.mentioned }}){% endif %}
 {%- elif c.playedBy.length -%}
-{{ prefix }}{{ player(c.playedBy[0]) }} · {% if c.mentionedOnly %}mentioned only{% else %}{{ c.line }}{% endif %}
+{{ prefix }}{{ player(c.playedBy[0]) }}{% if c.mentionedOnly %} · mentioned only{% elif c.line %} · {{ c.line }}{% endif %}
 {%- elif c.mentionedOnly -%}mentioned only{%- else -%}{{ c.line }}{%- endif -%}
 {% endmacro %}
 
 {# Character names in a cast list: linked to the character's own page where one exists. "and 4 more" past the limit. #}
 {% macro castCharacters(list, more = 0) %}
 {%- for ch in list %}{% if ch.href %}<a href="{{ ch.href }}">{{ ch.name }}</a>{% else %}{{ ch.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if more %} and {{ more }} more{% endif -%}
+{% endmacro %}
+
+{#
+  One character in a Main Characters panel or a show's Characters page: portrait, name (linked when it
+  has a page or an entry), description and who played them. The same on every show page.
+#}
+{% macro mainCharacterItem(c, withId = false) %}
+      <div class="main-chars__item"{% if withId %} id="{{ c.anchor }}"{% endif %}>
+        <dt>{% if c.portrait %}<img class="char-portrait char-portrait--inline" src="{{ c.portrait.small.src }}" srcset="{{ c.portrait.small.srcset }}" sizes="56px" width="56" height="56" alt="" loading="lazy" decoding="async">{% endif %}{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</dt>
+        <dd>
+          {% if c.text %}<p>{{ c.text }}</p>{% endif %}
+          {% set meta = playedByLine(c) | trim %}
+          {% if meta %}<p class="main-chars__meta">{{ meta | safe }}</p>{% endif %}
+        </dd>
+      </div>
+{% endmacro %}
+
+{#
+  The Main Characters panel: every show page has it, after Most played and About the Show and before
+  On the Air (Walter, 2026-12-24). `mc` = { main, total, href }; "All N characters" when there are more.
+#}
+{% macro mainCharacters(mc) %}
+  {% if mc and mc.main.length %}
+  <section class="shelf" aria-labelledby="main-chars-title">
+    <div class="shelf__head">
+      <h2 id="main-chars-title">Main Characters</h2>
+      <span class="shelf__rule" aria-hidden="true"></span>
+      {% if mc.href %}<a class="shelf__more" href="{{ mc.href }}">All {{ mc.total }} characters →</a>{% endif %}
+    </div>
+    <dl class="main-chars">
+      {% for c in mc.main %}{{ mainCharacterItem(c) }}{% endfor %}
+    </dl>
+  </section>
+  {% endif %}
 {% endmacro %}
