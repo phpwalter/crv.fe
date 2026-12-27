@@ -449,6 +449,7 @@ body { font-size: 18px; }
 .sources h2 { margin-bottom: 10px; }
 .sources li { padding: 4px 0; overflow-wrap: anywhere; }
 
+.menu { display: none; }
 .foot { padding: 30px 0; border-top: 2px solid #c9973a; }
 .foot .in { flex-wrap: wrap; justify-content: space-between; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
@@ -642,7 +643,44 @@ body { font-size: 18px; }
   .fold { width: 100%; display: flex; justify-content: space-between; align-items: center; min-height: 50px; padding: 0; border: 0; background: none; text-align: left; font: inherit; font-size: 24px; letter-spacing: inherit; }
   .fold::after { content: "+"; font: 400 28px/1 system-ui, sans-serif; }
   .fold[aria-expanded="true"]::after { content: "\2212"; }
-  .foot { padding: 14px 0; }
-  .foot .in { gap: 4px; }
-  .foot nav { gap: 0 16px; }
+  .top { position: relative; z-index: 45; }
+  .top .in { flex-wrap: wrap; gap: 4px 6px; }
+  .logo img { height: 32px; }
+  .top > .in > nav { margin-left: auto; }
+  .menu { display: block; margin-right: -8px; }
+  .menu summary { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; list-style: none; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu i, .menu i::before, .menu i::after { display: block; width: 24px; height: 3px; background: #ffdf94; }
+  .menu i { position: relative; }
+  .menu i::before, .menu i::after { content: ""; position: absolute; left: 0; }
+  .menu i::before { top: -8px; }
+  .menu i::after { top: 8px; }
+  .menu[open] i { background: none; }
+  .menu[open] i::before { top: 0; transform: rotate(45deg); }
+  .menu[open] i::after { top: 0; transform: rotate(-45deg); }
+  .top .menu nav { position: absolute; right: 16px; top: 50px; z-index: 46; display: block; min-width: 190px; background: var(--pop, #1d1712); color: #f8ecd2; border: 2px solid #c9973a; box-shadow: 0 14px 40px #000c; }
+  .top .menu nav a { display: block; padding: 14px 18px 11px; font-size: 17px; }
+  .top .menu nav a + a { border-top: 1px solid #c9973a55; }
+
+  body { padding-bottom: calc(46px + env(safe-area-inset-bottom)); }
+  .foot { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; padding: 0 0 env(safe-area-inset-bottom); }
+  .foot .in { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; min-height: 44px; }
+  .foot nav { display: none; }
+  .foot .social { gap: 0; margin-left: -10px; }
+  .foot .social a { width: 40px; }
+  .foot .social svg { width: 21px; height: 21px; }
+  .foot p { font-size: 12px; line-height: 1.25; text-align: right; text-wrap: balance; }
+}
+@media (max-width: 760px) {
+  /* Gold marks what can be tapped in the header. */
+  .top > .in > nav a { color: #ffdf94; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .tabs a:not([aria-current]) { color: #ffdf94; }
+}
+@media (max-width: 385px) {
+  .logo img { height: 26px; }
+  .top nav a { font-size: 14px; padding-left: 3px; padding-right: 3px; }
+  .dk .hero .btn { font-size: 13px; padding: 2px 6px 0; }
+  .dk .hd h2 { font-size: 20px; }
+  .dk .gt b { font-size: 13px; }
+  .dk .gt > span { padding-left: 8px; }
 }

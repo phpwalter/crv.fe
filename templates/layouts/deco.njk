@@ -45,6 +45,8 @@
         <div class="hits" hidden></div>
       </form>
       <nav aria-label="Main"><a href="/shows/">All shows</a><a href="/shows/?a=1">Recordings</a></nav>
+      {# Phones only: the footer's links live here, and the footer is a slim bar at the bottom of the screen. #}
+      <details class="menu"><summary aria-label="Menu"><i></i></summary><nav aria-label="More">{% for item in footerNav %}<a href="{{ item.href }}">{{ item.label }}</a>{% endfor %}</nav></details>
     </div>
   </header>
   <nav class="tabs" aria-label="Genres"><div>

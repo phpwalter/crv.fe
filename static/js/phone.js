@@ -7,6 +7,11 @@
   const tab = document.querySelector('.tabs [aria-current]');
   if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - (tab.parentElement.clientWidth - tab.offsetWidth) / 2;
 
+  // A tap elsewhere, or Escape, closes the menu.
+  const menu = document.querySelector('.menu');
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
+
   document.querySelectorAll('.more section').forEach((section) => {
     const heading = section.querySelector('h2');
     const button = document.createElement('button');
