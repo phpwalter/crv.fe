@@ -1,4 +1,4 @@
-{% extends "layouts/base.njk" %}
+{% extends "layouts/deco.njk" %}
 {% from "partials/episode-groups.njk" import episodeGroups %}
 
 {% block preload %}
@@ -8,9 +8,8 @@
 {% endblock %}
 
 {% block main %}
-{% include "partials/breadcrumb.njk" %}
-
-<article class="person">
+<article class="person"><div class="sec"><div class="in">
+  <p class="back"><a href="/people/">All radio people</a></p>
   <header class="person-head{% if not person.portrait %} person-head--no-photo{% endif %}">
     {% if person.portrait %}
     <figure class="person-photo">
@@ -44,7 +43,7 @@
       {% endif %}
 
       {# bio is escaped by the generator; only <em>/<strong> remain #}
-      {% for para in person.bio %}<p class="show-description">{{ para | safe }}</p>{% endfor %}
+      {% if person.bio.length %}<div class="bio">{% for para in person.bio %}<p class="para">{{ para | safe }}</p>{% endfor %}</div>{% endif %}
 
       {% if person.links.length %}
       <ul class="person-links">
@@ -61,6 +60,7 @@
       <span class="shelf__rule" aria-hidden="true"></span>
     </div>
 
+    <div data-page="5" data-noun="shows">
     {% for g in groups %}
     <section class="credit-show" aria-labelledby="show-{{ g.slug }}">
       {# The show's title art (else its wide card), a third of the width, in place of its name; the name where it has neither. #}
@@ -101,6 +101,7 @@
       {% endfor %}
     </section>
     {% endfor %}
+    </div>
   </section>
   {% endif %}
 
@@ -121,14 +122,14 @@
   {% endif %}
 
   {% if person.sources.length %}
-  <section class="sources" aria-labelledby="sources-title">
+  <div class="more"><section class="sources" aria-labelledby="sources-title">
     <h2 id="sources-title">Sources</h2>
     <ul>
       {% for s in person.sources %}
       <li>{% if s.url %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.source or s.url }}</a>{% else %}{{ s.source }}{% endif %}{% if s.notes %} <span class="sources__note">{{ s.notes }}</span>{% endif %}</li>
       {% endfor %}
     </ul>
-  </section>
+  </section></div>
   {% endif %}
-</article>
+</div></div></article>
 {% endblock %}

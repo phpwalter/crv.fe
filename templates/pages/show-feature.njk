@@ -1,4 +1,4 @@
-{% extends "layouts/base.njk" %}
+{% extends "layouts/deco.njk" %}
 {% from "partials/most-played.njk" import mostPlayedStrip %}
 {% from "partials/characters.njk" import mainCharacters %}
 {% from "partials/show-sections.njk" import sections, sourceList %}
@@ -10,10 +10,10 @@
 {% if f.hero.title %}<link rel="preload" as="image" imagesrcset="{{ f.hero.title.srcset }}" imagesizes="{{ f.hero.title.sizes }}" fetchpriority="high">{% endif %}
 {% endblock %}
 
-{% block main %}
-{% include "partials/breadcrumb.njk" %}
+{% block styles %}<link rel="stylesheet" href="{{ assets.feature }}">{% endblock %}
 
-<article class="show show--feature">
+{% block main %}
+<article class="lk lk-{{ look }} feat show--feature"><div class="sec"><div class="in">
   {# ---- Hero: microphone, title art and intro, the host's welcome ---- #}
   <header class="fhero">
     {% if f.hero.mic %}
@@ -87,7 +87,8 @@
   </section>
   {% endif %}
 
-  {# ---- About the show, then the regular sections ---- #}
+  {# ---- About the show, then the regular sections; on phones they fold ---- #}
+  <div class="more">
   {{ mostPlayedStrip(mostPlayed or []) }}
 
   <section class="shelf" aria-labelledby="about-title">
@@ -106,7 +107,7 @@
     </dl>
     {% endif %}
     {% for para in show.paragraphs %}
-    <p class="show-description{% if loop.first %} show-description--lead{% endif %}">{{ para }}</p>
+    <p class="para">{{ para }}</p>
     {% endfor %}
     {% if show.alternateTitles.length %}
     <p class="show-aka"><span class="label">Also known as</span> {{ show.alternateTitles | join(' · ') }}</p>
@@ -117,7 +118,8 @@
 
   {{ sections(show, cast, linked) }}
   {{ sourceList(show) }}
-</article>
+  </div>
+</div></div></article>
 {% endblock %}
 
 {% block scripts %}

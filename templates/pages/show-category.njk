@@ -1,17 +1,18 @@
-{% extends "layouts/base.njk" %}
+{% extends "layouts/deco.njk" %}
 {% from "partials/tiles.njk" import tiles as tileRow %}
-{% from "partials/episode-table.njk" import listenMark %}
-{% set listenShown = (episodes | selectattr("listen") | length) > 0 %}
+{% from "partials/episode-rows.njk" import episodeRows %}
 {% set c = category %}
 
 {% block preload %}
 {% if c.banner %}<link rel="preload" as="image" imagesrcset="{{ c.banner.srcset }}" imagesizes="{{ c.banner.sizes }}" fetchpriority="high">{% endif %}
 {% endblock %}
 
-{% block main %}
-{% include "partials/breadcrumb.njk" %}
+{% block styles %}<link rel="stylesheet" href="{{ assets.feature }}">{% endblock %}
 
-<article class="show-category">
+{% block main %}
+{% set have = episodes | selectattr("on_hand") | length %}
+<article class="lk lk-{{ look }} feat show-category"><div class="sec"><div class="in">
+  <p class="back"><a href="/shows/{{ show.slug }}/">Back to {{ show.title }}</a></p>
   {% if c.banner %}
   {# The banner's lettering names the category; the heading says which show. #}
   <h1 class="category-banner">
@@ -19,36 +20,23 @@
          width="{{ c.banner.width }}" height="{{ c.banner.height }}" alt="{{ c.heading }}" fetchpriority="high">
   </h1>
   {% else %}
-  <h1 class="page-title">{{ c.heading }}</h1>
+  <h1>{{ c.heading }}</h1>
   {% endif %}
 
   <div class="category-about">
     {% if c.intro %}<p class="category-intro">{{ c.intro }}</p>{% endif %}
-    <p class="category-count"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a> · {{ c.count }}</p>
   </div>
 
   <section class="shelf" aria-labelledby="episodes-title">
     <div class="shelf__head">
       <h2 id="episodes-title">Episodes</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-      <span class="shelf__count">{{ episodes.length }}</span>
+      <div class="epb" hidden>
+        {% if have and have < episodes.length %}<div class="seg" role="group" aria-label="Recordings"><button type="button" data-have="" aria-pressed="true">All {{ episodes.length | number }}</button><button type="button" data-have="1" aria-pressed="false">Recordings {{ have | number }}</button></div>{% endif %}
+        <input type="search" aria-label="Find an episode" placeholder="Find an episode">
+      </div>
     </div>
-    <table class="episodes">
-      <thead>
-        <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Title</th><th scope="col" class="episodes__cats">Categories</th><th scope="col" class="episodes__date">Aired</th>{% if listenShown %}<th scope="col" class="episodes__listen-col"><span class="visually-hidden">Listen</span></th>{% endif %}</tr>
-      </thead>
-      <tbody>
-        {% for e in episodes %}
-        <tr>
-          <td class="episodes__no">{{ e.number if e.number else '' }}</td>
-          <td><a href="{{ e.href }}">{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}</a></td>
-          <td class="episodes__cats">{% for k in e.categories %}<a class="chip" href="{{ k.href }}">{{ k.name }}</a>{% endfor %}</td>
-          <td class="episodes__date">{{ e.date }}</td>
-          {% if listenShown %}<td class="episodes__listen-col">{{ listenMark(e) }}</td>{% endif %}
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <ol class="eps" id="all-episodes">{{ episodeRows(episodes) }}</ol>
+    <p class="nil" hidden>No episode matches that.</p>
   </section>
 
   {% if tiles.length %}
@@ -60,5 +48,7 @@
     {{ tileRow(tiles) }}
   </section>
   {% endif %}
-</article>
+</div></div></article>
 {% endblock %}
+
+{% block scripts %}<script src="{{ assets.js }}/listings.js" defer></script>{% endblock %}

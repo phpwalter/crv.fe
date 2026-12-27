@@ -1,4 +1,4 @@
-{% extends "layouts/base.njk" %}
+{% extends "layouts/deco.njk" %}
 {% from "partials/most-played.njk" import mostPlayedStrip %}
 {% from "partials/show-sections.njk" import sections, sourceList %}
 {% from "partials/player.njk" import player %}
@@ -28,10 +28,10 @@
 {% if f.hero %}<link rel="preload" as="image" imagesrcset="{{ f.hero.srcset }}" imagesizes="{{ f.hero.sizes }}" fetchpriority="high">{% endif %}
 {% endblock %}
 
-{% block main %}
-{% include "partials/breadcrumb.njk" %}
+{% block styles %}<link rel="stylesheet" href="{{ assets.feature }}">{% endblock %}
 
-<article class="show show--feature show--adventure">
+{% block main %}
+<article class="lk lk-{{ look }} feat show--feature show--adventure"><div class="sec"><div class="in">
   {# ---- Header: the painted title identifies the page; the show's lead and facts beside it ---- #}
   <header class="ahead">
     <h1 class="ahead__title">
@@ -143,7 +143,8 @@
     {% endfor %}
   </div>
 
-  {# ---- About, the regular sections, every episode ---- #}
+  {# ---- About, the regular sections, every episode; on phones they fold ---- #}
+  <div class="more">
   {# With a header summary the description is shown whole here; without one, its first paragraph is the header lead. #}
   {% set skipFirst = not f.summary %}
   {% if show.paragraphs.length > (1 if skipFirst else 0) or show.alternateTitles.length %}
@@ -155,7 +156,7 @@
       <span class="shelf__rule" aria-hidden="true"></span>
     </div>
     {% for para in show.paragraphs %}{% if not (skipFirst and loop.first) %}
-    <p class="show-description">{{ para }}</p>
+    <p class="para">{{ para }}</p>
     {% endif %}{% endfor %}
     {% if show.alternateTitles.length %}
     <p class="show-aka"><span class="label">Also known as</span> {{ show.alternateTitles | join(' · ') }}</p>
@@ -181,7 +182,8 @@
   {% endif %}
 
   {{ sourceList(show) }}
-</article>
+  </div>
+</div></div></article>
 {% endblock %}
 
 {% block scripts %}

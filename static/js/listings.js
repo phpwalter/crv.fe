@@ -62,6 +62,54 @@
     if (phone || have || genre.value) draw();
   }
 
+  const people = document.getElementById('all-people');
+  if (people) {
+    const bar = document.querySelector('.epb');
+    const box = bar.querySelector('input');
+    const jump = document.querySelector('.ltrs');
+    const sections = [...people.children].map((el) => ({ el, rows: [...el.querySelectorAll('li')].map((li) => ({ li, text: norm(li.textContent) })) }));
+    const PAGE = phone ? 60 : Infinity;
+    let limit = PAGE;
+    let letter = (sections.find((s) => `#${s.el.id}` === location.hash) || sections[0]).el.id;
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn mo';
+    more.addEventListener('click', () => { limit += PAGE; draw(); });
+    people.after(more);
+    const draw = () => {
+      const words = norm(box.value).split(' ').filter(Boolean);
+      const one = phone && !words.length;
+      let n = 0;
+      for (const s of sections) {
+        let any = false;
+        for (const r of s.rows) {
+          const match = words.every((w) => r.text.includes(w)) && !(one && s.el.id !== letter);
+          if (match) n += 1;
+          r.li.hidden = !match || n > limit;
+          any = any || !r.li.hidden;
+        }
+        s.el.hidden = !any;
+      }
+      jump.hidden = words.length > 0;
+      jump.querySelectorAll('a').forEach((a) => { if (one && a.hash === `#${letter}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      document.querySelector('.nil').hidden = n > 0;
+      more.hidden = n <= limit;
+      more.textContent = `Show ${Math.min(PAGE, n - limit)} more`;
+    };
+    box.addEventListener('input', () => { limit = PAGE; draw(); });
+    jump.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a || !phone) return;
+      e.preventDefault();
+      letter = a.hash.slice(1);
+      limit = PAGE;
+      history.replaceState(null, '', a.hash);
+      draw();
+    });
+    bar.hidden = false;
+    draw();
+  }
+
   const episodes = document.getElementById('all-episodes');
   if (episodes) {
     const bar = document.querySelector('.epb');

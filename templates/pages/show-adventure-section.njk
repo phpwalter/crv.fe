@@ -1,13 +1,12 @@
-{% extends "layouts/base.njk" %}
+{% extends "layouts/deco.njk" %}
 {% set s = section %}
 {% from "partials/characters.njk" import playedByLine, player %}
 {% from "partials/episode-groups.njk" import episodeGroups %}
 
+{% block styles %}<link rel="stylesheet" href="{{ assets.feature }}">{% endblock %}
 
 {% block main %}
-{% include "partials/breadcrumb.njk" %}
-
-<article class="asection">
+<article class="lk lk-{{ look }} feat asection"><div class="sec"><div class="in">
   <header class="asection__head{% if not s.image %} asection__head--text{% endif %}">
     {% if s.image %}
     <img class="asection__img{% if s.kind == 'character' %} asection__img--portrait{% endif %}" src="{{ s.image.src }}" srcset="{{ s.image.srcset }}" sizes="{{ s.image.sizes }}"
@@ -103,7 +102,7 @@
       <span class="shelf__rule" aria-hidden="true"></span>
       <span class="shelf__count">{{ g.characters.length }}</span>
     </div>
-    <ul class="char-grid">
+    <ul class="char-grid" data-page="12">
       {% for c in g.characters %}
       <li id="{{ c.anchor }}"{% if c.portrait %} class="char-grid__item--portrait"{% endif %}>
         {% if c.portrait %}<img class="char-portrait" src="{{ c.portrait.small.src }}" srcset="{{ c.portrait.small.srcset }}" sizes="56px" width="56" height="56" alt="" loading="lazy" decoding="async">{% endif %}
@@ -140,7 +139,7 @@
     {% if g.role %}
     <div class="shelf__head"><h2 id="role-{{ loop.index }}">{{ g.role }}</h2><span class="shelf__rule" aria-hidden="true"></span></div>
     {% endif %}
-    <ul class="people-cards">
+    <ul class="people-cards" data-page="24">
       {% for p in g.people %}
       <li class="person-card">
         {% if p.thumb %}
@@ -159,5 +158,5 @@
   <p class="asection__empty">No one is credited yet.</p>
   {% endfor %}
   {% endif %}
-</article>
+</div></div></article>
 {% endblock %}

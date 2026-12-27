@@ -1,4 +1,4 @@
-{# The art deco pages: main page, genres, show list, show pages and search. Other pages still use base.njk. #}
+{# Every page. `look` gives a show's own pages their colors and lettering; without one a page is black and gold. #}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,6 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700{{ {comic: '&family=Bangers&family=Comic+Neue:wght@400;700', noir: '&family=Abril+Fatface&family=Courier+Prime:wght@400;700', tv: '&family=Shrikhand&family=Outfit:wght@400;500;700', gothic: '&family=Pirata+One&family=Spectral:wght@400;700', western: '&family=Rye&family=Spectral:wght@400;700', playbill: '&family=Limelight&family=EB+Garamond:wght@400;700'}[look] or '' }}&display=swap">
   <link rel="stylesheet" href="{{ assets.deco }}">
+  {% block styles %}{% endblock %}
 
   {% for item in jsonld %}
   <script type="application/ld+json">{{ item | dump | safe }}</script>

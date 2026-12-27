@@ -1,4 +1,4 @@
-{% extends "layouts/base.njk" %}
+{% extends "layouts/deco.njk" %}
 {% from "partials/characters.njk" import castCharacters %}
 {% from "partials/player.njk" import player, playerOff %}
 
@@ -11,9 +11,7 @@
 {% macro person(p) %}{% if p.slug %}<a href="/people/{{ p.slug }}/">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% endmacro %}
 
 {% block main %}
-{% include "partials/breadcrumb.njk" %}
-
-<article class="episode">
+<article class="lk lk-{{ look }} episode"><div class="sec"><div class="in">
   {% if episode.art %}
   {# Episode artwork has no lettering: the title stays text, in the heading below. #}
   <figure class="episode-art">
@@ -46,7 +44,7 @@
       </dl>
       {% endif %}
 
-      {% for para in episode.synopsis %}<p class="show-description{% if loop.first %} show-description--lead{% endif %}">{{ para }}</p>{% endfor %}
+      {% if episode.synopsis.length %}<div class="bio">{% for para in episode.synopsis %}<p class="para">{{ para }}</p>{% endfor %}</div>{% endif %}
 
       {% if episode.alternateTitles.length %}
       <p class="show-aka"><span class="label">Also titled</span> {{ episode.alternateTitles | join(' · ') }}</p>
@@ -59,7 +57,8 @@
     </div>
   </header>
 
-  {# Every episode page has the same sections in the same order; an empty one says so. #}
+  {# Every episode page has the same sections in the same order; an empty one says so. On phones they fold. #}
+  <div class="more">
   <div class="episode-people">
     <section class="shelf" aria-labelledby="cast-title">
       <div class="shelf__head"><h2 id="cast-title">Cast</h2><span class="shelf__rule" aria-hidden="true"></span></div>
@@ -148,12 +147,6 @@
     {% else %}<p class="shelf__empty">None recorded yet.</p>{% endif %}
   </section>
 
-  <nav class="episode-nav" aria-label="Other episodes">
-    {% if episode.prev %}<a class="episode-nav__prev" href="{{ episode.prev.href }}" rel="prev"><span class="label">Previous</span> {% if episode.prev.number != null %}{{ episode.prev.number }}. {% endif %}{{ episode.prev.label }}</a>{% else %}<span></span>{% endif %}
-    <a class="episode-nav__all" href="/shows/{{ show.slug }}/#episodes-title">All episodes</a>
-    {% if episode.next %}<a class="episode-nav__next" href="{{ episode.next.href }}" rel="next"><span class="label">Next</span> {% if episode.next.number != null %}{{ episode.next.number }}. {% endif %}{{ episode.next.label }}</a>{% else %}<span></span>{% endif %}
-  </nav>
-
   <section class="sources" aria-labelledby="sources-title">
     <h2 id="sources-title">Sources</h2>
     {% if episode.sources.length %}
@@ -164,7 +157,15 @@
     </ul>
     {% else %}<p class="shelf__empty">None recorded yet.</p>{% endif %}
   </section>
-</article>
+  </div>
+
+  <nav class="episode-nav" aria-label="Other episodes">
+    {% if episode.prev %}<a class="episode-nav__prev" href="{{ episode.prev.href }}" rel="prev"><span class="label">Previous</span> {% if episode.prev.number != null %}{{ episode.prev.number }}. {% endif %}{{ episode.prev.label }}</a>{% else %}<span></span>{% endif %}
+    <a class="episode-nav__all" href="/shows/{{ show.slug }}/episodes/">All episodes</a>
+    {% if episode.next %}<a class="episode-nav__next" href="{{ episode.next.href }}" rel="next"><span class="label">Next</span> {% if episode.next.number != null %}{{ episode.next.number }}. {% endif %}{{ episode.next.label }}</a>{% else %}<span></span>{% endif %}
+  </nav>
+
+</div></div></article>
 {% endblock %}
 
 {% block scripts %}

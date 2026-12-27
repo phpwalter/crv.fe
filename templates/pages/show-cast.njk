@@ -1,14 +1,13 @@
-{% extends "layouts/base.njk" %}
+{% extends "layouts/deco.njk" %}
 {# /shows/<slug>/cast/, /writers/ and /crew/: everyone in that section of a show, most episodes first, each linked to their page. #}
 {% from "partials/show-sections.njk" import castItem %}
 
 {% block main %}
-{% include "partials/breadcrumb.njk" %}
-
-<article class="show show-cast">
+<article class="lk lk-{{ look }} show-cast"><div class="sec"><div class="in">
+  <p class="back"><a href="{{ show.href }}">Back to {{ show.title }}</a></p>
   <header class="list-head">
-    <h1 class="page-title"><a href="{{ show.href }}">{{ show.title }}</a>: {{ list.title }}</h1>
-    <p class="genre-intro">{% if cast.length %}{{ list.count }}, most episodes first. Each name leads to their page: every show and episode they were in.{% else %}None recorded yet.{% endif %}</p>
+    <h1>{{ show.title }} {{ list.title | lower }}</h1>
+    <p class="intro">{% if cast.length %}{{ list.count }}, most episodes first. Each name leads to their page: every show and episode they were in.{% else %}None recorded yet.{% endif %}</p>
   </header>
 
   <section class="shelf" aria-labelledby="{{ list.kind }}-title">
@@ -18,12 +17,11 @@
       <span class="shelf__count">{{ cast.length }}</span>
     </div>
     {% if cast.length %}
-    <ul class="cast">
+    <ul class="cast" data-page="24">
       {% for p in cast %}{{ castItem(p, linked) }}{% endfor %}
     </ul>
     {% else %}<p class="shelf__empty">None recorded yet.</p>{% endif %}
   </section>
 
-  <p class="asection__back"><a href="{{ show.href }}">← {{ show.title }}</a></p>
-</article>
+</div></div></article>
 {% endblock %}
