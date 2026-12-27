@@ -23,13 +23,13 @@
 </div></section>
 
 <section class="sec gs" aria-labelledby="genres-title"><div class="in">
-  <div class="hd"><h2 id="genres-title">Pick a kind of story</h2></div>
+  <div class="hd"><h2 id="genres-title">Pick a kind of story</h2><a href="/genre/">See all {{ home.genreCount }}</a></div>
   <ul class="gts">{% for g in home.genres %}{{ genreTile(g) }}{% endfor %}</ul>
 </div></section>
 
 {% if home.voices.length %}
 <section class="sec" aria-labelledby="voices-title"><div class="in">
-  <div class="hd"><h2 id="voices-title">Voices you will know</h2></div>
+  <div class="hd"><h2 id="voices-title">Voices you will know</h2><a href="/people/">See all {{ home.peopleCount.toLocaleString('en-US') }}</a></div>
   <ul class="voices">{% for v in home.voices %}<li><a href="/people/{{ v.slug }}/"><span class="gilt"><img src="{{ v.portrait.src }}" srcset="{{ v.portrait.srcset }}" sizes="160px" width="{{ v.portrait.width }}" height="{{ v.portrait.height }}" alt="" loading="lazy" decoding="async"></span><b>{{ v.name }}</b><small>{{ v.shows }} shows</small></a></li>{% endfor %}</ul>
 </div></section>
 {% endif %}
