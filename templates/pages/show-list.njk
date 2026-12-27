@@ -1,39 +1,27 @@
-{% extends "layouts/base.njk" %}
-{% from "partials/cards.njk" import showCard %}
+{% extends "layouts/deco.njk" %}
+{% from "partials/cards.njk" import cover, stockLine %}
 
 {% block main %}
-{% include "partials/breadcrumb.njk" %}
-
-<header class="list-head">
-  <h1 class="page-title">Radio Shows</h1>
-  <p class="genre-intro">{{ intro }}</p>
-  {% if summary %}<p class="genre-summary">{{ summary }}</p>{% endif %}
-  {% if genres.length %}
-  <nav class="genre-links" aria-label="Shows by genre">
-    <span class="genre-links__label">By genre</span>
-    <ul>{% for g in genres %}<li><a href="/genre/{{ g.slug }}/">{{ g.name }}</a></li>{% endfor %}</ul>
-  </nav>
-  {% endif %}
-</header>
-
-<section class="shelf" aria-labelledby="all-shows-title">
-  <div class="shelf__head">
-    <h2 id="all-shows-title">All Shows</h2>
-    <span class="shelf__rule" aria-hidden="true"></span>
-    <div class="sort" data-sort-for="all-shows" hidden>
-      <span class="sort__label" id="sort-label">Sort</span>
-      <div role="group" aria-labelledby="sort-label">
-        <button type="button" data-sort="title" aria-pressed="true">A–Z</button>
-        <button type="button" data-sort="year" aria-pressed="false">Years</button>
-      </div>
+<section class="sec lst"><div class="in">
+  <h1 aria-live="polite" data-count>{{ shows.length }} shows</h1>
+  {# Shown by listings.js; without JavaScript the full A–Z list stands. #}
+  <div class="bar1" hidden>
+    <div class="seg" role="group" aria-label="Recordings">
+      <button type="button" data-a="" aria-pressed="true">All shows</button><button type="button" data-a="1" aria-pressed="false">Recordings</button><button type="button" data-a="0" aria-pressed="false">No audio yet</button>
     </div>
+    <select data-g aria-label="Genre"><option value="">Any genre</option>{% for g in genres %}<option value="{{ g.slug }}">{{ g.name }}</option>{% endfor %}</select>
+    <select data-o aria-label="Order"><option value="">A to Z</option><option value="year">Oldest first</option><option value="stock">Most recordings</option></select>
   </div>
-  <ul class="grid grid--shows-wide" id="all-shows">
-    {% for show in shows %}{{ showCard(show, 'eager' if loop.index <= 8 else 'lazy', true) }}{% endfor %}
+  <nav class="ltrs" aria-label="Jump to a letter">{% for l in letters %}<a href="#{{ l.id }}">{{ l.label }}</a>{% endfor %}</nav>
+  <ul class="rows" id="all-shows">
+    {% for l in letters %}
+    <li class="lh" id="{{ l.id }}"><h2>{{ l.label }}</h2></li>
+    {% for s in shows %}{% if s.letter == l.label %}
+    <li data-g="{{ s.genre }}" data-n="{{ s.stock.count }}" data-y="{{ s.firstYear or 9999 }}"><a href="/shows/{{ s.slug }}/">{{ cover(s, 'lazy', '86px', false) }}<span><b>{{ s.title }}</b><small>{{ s.years }}</small></span><span class="st">{{ stockLine(s.stock) }}</span></a></li>
+    {% endif %}{% endfor %}{% endfor %}
   </ul>
-</section>
+  <p class="nil" hidden>No shows match. Take a filter off.</p>
+</div></section>
 {% endblock %}
 
-{% block scripts %}
-<script src="{{ assets.js }}/listings.js" defer></script>
-{% endblock %}
+{% block scripts %}<script src="{{ assets.js }}/listings.js" defer></script>{% endblock %}

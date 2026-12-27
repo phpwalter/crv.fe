@@ -1,30 +1,96 @@
-// Sort controls for card lists. The page is complete without this script
-// (lists are A–Z in the HTML); it only re-orders cards in the browser.
-//
-//   <div class="sort" data-sort-for="LIST_ID" hidden>
-//     <button data-sort="title" aria-pressed="true">A–Z</button>
-//     <button data-sort="year"  aria-pressed="false">Years</button>
-//   </div>
-//   <ul id="LIST_ID"> <li data-sort-title="…" data-sort-year="…"> … </ul>
+// Filters for the show list (/shows/) and a show's episode list. Both pages are complete without
+// this script: it reveals the controls, then hides or re-orders rows that are already there.
 (() => {
-  const compare = {
-    title: (a, b) => a.dataset.sortTitle.localeCompare(b.dataset.sortTitle),
-    year: (a, b) => (Number(a.dataset.sortYear) - Number(b.dataset.sortYear)) || compare.title(a, b),
-  };
+  // A phone shows one letter of the full A–Z list, and episodes a page at a time, to keep scrolling short.
+  const phone = matchMedia('(max-width: 760px)').matches;
+  const press = (buttons, on) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2019.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
-  document.querySelectorAll('.sort[data-sort-for]').forEach((control) => {
-    const list = document.getElementById(control.dataset.sortFor);
-    if (!list) return;
-    const buttons = control.querySelectorAll('button[data-sort]');
-    control.hidden = false;
+  const shows = document.getElementById('all-shows');
+  if (shows) {
+    const bar = document.querySelector('.bar1');
+    const [genre, order] = bar.querySelectorAll('select');
+    const buttons = [...bar.querySelectorAll('[data-a]')];
+    const rows = [...shows.children];
+    const items = rows.filter((r) => !r.classList.contains('lh'));
+    const jump = document.querySelector('.ltrs');
+    const params = new URLSearchParams(location.search);
+    let have = params.get('a') || '';
+    genre.value = params.get('g') || '';
+    const letterOf = new Map();
+    rows.forEach((r) => { letterOf.set(r, r.classList.contains('lh') ? r.id : letterOf.get(r.previousElementSibling)); });
+    let letter = [...letterOf.values()].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'l-A';
 
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const by = compare[button.dataset.sort];
-        if (!by) return;
-        [...list.children].sort(by).forEach((li) => list.appendChild(li));
-        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-      });
+    const draw = () => {
+      let n = 0;
+      const one = phone && have === '' && !genre.value && !order.value;
+      for (const r of items) {
+        const count = Number(r.dataset.n);
+        r.hidden = !((!genre.value || r.dataset.g === genre.value) && (have === '' || (have === '1') === count > 0));
+        if (!r.hidden) n += 1;
+        if (one && letterOf.get(r) !== letter) r.hidden = true;
+      }
+      const sorted = { year: (a, b) => a.dataset.y - b.dataset.y, stock: (a, b) => b.dataset.n - a.dataset.n }[order.value];
+      shows.append(...(sorted ? [...items].sort(sorted).concat(rows.filter((r) => r.classList.contains('lh'))) : rows));
+      let head = null;
+      const letters = new Set();
+      for (const r of rows) {
+        if (r.classList.contains('lh')) { head = r; r.hidden = true; } else if (!r.hidden && !sorted) { head.hidden = false; letters.add(head.id); }
+      }
+      jump.querySelectorAll('a').forEach((a) => { a.hidden = !one && !letters.has(a.hash.slice(1)); if (one && a.hash === `#${letter}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      jump.hidden = Boolean(sorted) || (phone && !one);
+      document.querySelector('[data-count]').textContent = `${n} ${n === 1 ? 'show' : 'shows'}${have === '1' ? ' with recordings' : ''}`;
+      document.querySelector('.nil').hidden = n > 0;
+      press(buttons, buttons.find((b) => b.dataset.a === have));
+      const q = new URLSearchParams();
+      if (have) q.set('a', have);
+      if (genre.value) q.set('g', genre.value);
+      history.replaceState(null, '', location.pathname + (q.size ? `?${q}` : '') + location.hash);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => { have = b.dataset.a; draw(); }));
+    genre.addEventListener('change', draw);
+    order.addEventListener('change', draw);
+    jump.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a || !phone) return;
+      e.preventDefault();
+      letter = a.hash.slice(1);
+      history.replaceState(null, '', a.hash);
+      draw();
     });
-  });
+    bar.hidden = false;
+    if (phone || have || genre.value) draw();
+  }
+
+  const episodes = document.getElementById('all-episodes');
+  if (episodes) {
+    const bar = document.querySelector('.epb');
+    const box = bar.querySelector('input');
+    const buttons = [...bar.querySelectorAll('[data-have]')];
+    const rows = [...episodes.children].map((el) => ({ el, text: norm(el.querySelector('.ti').textContent), have: el.dataset.have }));
+    let only = '';
+    const PAGE = phone ? 25 : Infinity;
+    let limit = PAGE;
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn mo';
+    more.addEventListener('click', () => { limit += PAGE; draw(); });
+    episodes.after(more);
+    const draw = () => {
+      const q = norm(box.value);
+      let n = 0;
+      for (const r of rows) {
+        r.el.hidden = !((!only || r.have === only) && (!q || r.text.includes(q)));
+        if (!r.el.hidden) n += 1;
+        if (n > limit) r.el.hidden = true;
+      }
+      document.querySelector('.nil').hidden = n > 0;
+      more.hidden = n <= limit;
+      more.textContent = `Show ${Math.min(PAGE, n - limit)} more`;
+    };
+    box.addEventListener('input', () => { limit = PAGE; draw(); });
+    buttons.forEach((b) => b.addEventListener('click', () => { only = b.dataset.have; limit = PAGE; press(buttons, b); draw(); }));
+    bar.hidden = false;
+    draw();
+  }
 })();

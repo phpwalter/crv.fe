@@ -1,82 +1,73 @@
-{% extends "layouts/base.njk" %}
-{% from "partials/episode-groups.njk" import episodeGroups %}
+{% extends "layouts/deco.njk" %}
+{% from "partials/cards.njk" import showCard, stockLine, playIcon %}
+{% from "partials/episode-rows.njk" import episodeRows %}
 {% from "partials/most-played.njk" import mostPlayedStrip %}
-{% from "partials/episode-table.njk" import episodeTable %}
-
-{% block preload %}
-{% if show.img %}
-  <link rel="preload" as="image" imagesrcset="{{ show.img.srcset }}" imagesizes="(max-width: 1100px) 34vw, 440px" fetchpriority="high">
-{% endif %}
-{% endblock %}
-
 {% from "partials/show-sections.njk" import sections, sourceList %}
 {% from "partials/characters.njk" import mainCharacters %}
 
+{# Every look keeps the same order and controls; `look` only changes colors, lettering and frames (deco.css). #}
 {% block main %}
-{% include "partials/breadcrumb.njk" %}
-
-<article class="show">
-  <header class="show-head">
-    {% if show.img %}
-    {# The card's lettering is the title: the image is the heading (alt = the lettering, word for word). #}
-    <h1 class="show-art">
-      <img src="{{ show.img.src }}" srcset="{{ show.img.srcset }}" sizes="(max-width: 1100px) 34vw, 440px"
-           width="{{ show.img.width }}" height="{{ show.img.height }}" alt="{{ show.alt }}" fetchpriority="high">
-    </h1>
-    {% else %}
-    <div class="show-art show-art--text">
-      <h1 class="card__text">
-        <span class="card__title">{{ show.title }}</span>
-        {% if show.years %}<span class="card__years">{{ show.years }}</span>{% endif %}
-      </h1>
+<article class="lk lk-{{ look }}">
+  <header class="sh{% if show.banner %} named{% endif %}">
+    <div class="art1">
+      {% if show.banner %}
+      <picture>
+        <img class="wide" src="{{ show.banner.src }}" srcset="{{ show.banner.srcset }}" sizes="{{ show.banner.sizes }}" width="{{ show.banner.width }}" height="{{ show.banner.height }}" alt="" fetchpriority="high">
+      </picture>
+      {% elif show.scene %}
+      <div class="wide scene"><img src="{{ show.scene.src }}" srcset="{{ show.scene.srcset }}" sizes="100vw" width="{{ show.scene.width }}" height="{{ show.scene.height }}" alt="" fetchpriority="high"><b aria-hidden="true" style="--f:{{ show.title | coverSize(0.62) }}cqi">{{ show.title }}</b></div>
+      {% endif %}
     </div>
-    {% endif %}
-
-    <div class="show-about">
-      {% if show.facts.length %}
-      <dl class="facts">
-        {% for f in show.facts %}
-        <div class="facts__row">
-          <dt>{{ f.label }}</dt>
-          <dd>{% if f.lines %}<span class="facts__lines">{% for ln in f.lines %}<span class="facts__line"><span class="facts__line-label">{{ ln.label }}:</span> {{ ln.value }}</span>{% endfor %}</span>{% elif f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}{% for nt in f.notes %}<span class="facts__note">{% if nt.href %}<a href="{{ nt.href }}">{{ nt.text }}</a>{% else %}{{ nt.text }}{% endif %}</span>{% endfor %}</dd>
-        </div>
-        {% endfor %}
-      </dl>
-      {% endif %}
-
-      {% for para in show.paragraphs %}
-      <p class="show-description{% if loop.first %} show-description--lead{% endif %}">{{ para }}</p>
-      {% endfor %}
-
-      {% if show.alternateTitles.length %}
-      <p class="show-aka"><span class="label">Also known as</span> {{ show.alternateTitles | join(' · ') }}</p>
-      {% endif %}
+    <div class="in">
+      <div class="say">
+        <h1>{{ show.title }}</h1>
+        <p class="meta">{% if genre %}<a href="/genre/{{ genre.slug }}/">{{ genre.name }}</a>{% endif %}{% if show.years %}<span>{{ show.years }}</span>{% endif %}</p>
+        {% if show.lead %}<p>{{ show.lead }}</p>{% endif %}
+      </div>
+      <div class="act">
+        {% if listen %}<a class="btn" href="{{ listen.href }}">{{ playIcon() }}<span>Play an episode</span></a>{% endif %}
+        {% if show.stock.kind != 'none' %}
+        <p class="cnt">{{ stockLine(show.stock) }}</p>
+        {% if not listen %}<p class="na">These recordings can’t be played here yet.</p>{% endif %}
+        {% else %}
+        <p class="na"><b>No audio yet.</b> {% if episodes.length %}We have the list of episodes, but no recordings.{% else %}We have the history of this show, but no episode list or recordings.{% endif %}</p>
+        {% endif %}
+      </div>
     </div>
   </header>
 
-  {{ mostPlayedStrip(mostPlayed) }}
+  {% if episodes.length %}
+  <section class="sec" aria-labelledby="episodes-title"><div class="in">
+    <div class="hd"><h2 id="episodes-title">Episodes</h2><a href="{{ allEpisodes.href }}">{% if episodes.length == 1 %}See the episode{% else %}See all {{ allEpisodes.count }}{% endif %}</a></div>
+    <ol class="eps">{{ episodeRows(episodesPreview) }}</ol>
+    {% if episodes.length > episodesPreview.length %}<a class="btn mo" href="{{ allEpisodes.href }}">See all {{ allEpisodes.count }} episodes</a>{% endif %}
+  </div></section>
+  {% endif %}
 
-  {{ mainCharacters(mainChars) }}
+  <div class="sec more"><div class="in">
+    {% if episodes.length %}{{ mostPlayedStrip(mostPlayed) }}{% endif %}
 
-  {{ sections(show, cast, linked) }}
+    <section class="shelf" aria-labelledby="about-title">
+      <div class="shelf__head"><h2 id="about-title">About the show</h2></div>
+      <dl class="facts">
+        {% for f in show.facts %}
+        <div class="facts__row"><dt>{{ f.label }}</dt><dd>{% if f.lines %}{% for ln in f.lines %}<span class="facts__line">{{ ln.label }}: {{ ln.value }}</span>{% endfor %}{% elif f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}</dd></div>
+        {% endfor %}
+      </dl>
+      {% for para in show.paragraphs %}<p class="para">{{ para }}</p>{% endfor %}
+      {% if show.alternateTitles.length %}<p class="para"><b>Also known as</b> {{ show.alternateTitles | join(' · ') }}</p>{% endif %}
+    </section>
 
-  <section class="shelf" aria-labelledby="episodes-title">
-    <div class="shelf__head">
-      <h2 id="episodes-title">Episodes</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-      {% if allEpisodes %}<a class="shelf__more" href="{{ allEpisodes.href }}">All {{ allEpisodes.count }} episodes <span aria-hidden="true">→</span></a>{% endif %}
-    </div>
-    {# The start of the run only; every episode is on the All Episodes page. #}
-    {% if serialGroups %}
-    {{ episodeGroups(serialGroups) }}
-    {% elif episodes.length %}
-    {{ episodeTable(episodesPreview, playsShown, listenShown) }}
-    {% else %}
-    <p class="empty">The episode log for {{ show.title }} is being prepared. Check back soon.</p>
-    {% endif %}
-    {% if allEpisodes %}<p class="shelf__foot"><a class="shelf__more" href="{{ allEpisodes.href }}">See all {{ allEpisodes.count }} episodes <span aria-hidden="true">→</span></a></p>{% endif %}
-  </section>
+    {{ mainCharacters(mainChars) }}
+    {{ sections(show, cast, linked) }}
+    {{ sourceList(show) }}
+  </div></div>
 
-  {{ sourceList(show) }}
+  {% if related.length %}
+  <section class="sec rp" aria-labelledby="related-title"><div class="in">
+    <div class="hd"><h2 id="related-title">More in {{ genre.name }}</h2><a href="/genre/{{ genre.slug }}/">See all</a></div>
+    <ul class="cards">{% for s in related %}{{ showCard(s) }}{% endfor %}</ul>
+  </div></section>
+  {% endif %}
 </article>
 {% endblock %}
