@@ -21,7 +21,7 @@
     <div class="in">
       <div class="say">
         <h1>{{ show.title }}</h1>
-        <p class="meta">{% if genre %}<a href="/genre/{{ genre.slug }}/">{{ genre.name }}</a>{% endif %}{% if show.years %}<span>{{ show.years }}</span>{% endif %}</p>
+        <p class="meta">{% if genre %}<a href="/genre/{{ genre.slug }}/">{{ genre.name }}</a>{% endif %}{% if show.years and not show.banner %}<span>{{ show.years }}</span>{% endif %}</p>
         {% if show.lead %}<p>{{ show.lead }}</p>{% endif %}
       </div>
       <div class="act">
