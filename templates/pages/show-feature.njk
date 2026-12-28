@@ -119,7 +119,10 @@
   {{ sections(show, cast, linked) }}
   {{ sourceList(show) }}
   </div>
-</div></div></article>
+</div></div>
+
+  {% include "partials/curate-banner.njk" %}
+</article>
 {% endblock %}
 
 {% block scripts %}

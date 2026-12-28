@@ -63,6 +63,8 @@
     {{ sourceList(show) }}
   </div></div>
 
+  {% include "partials/curate-banner.njk" %}
+
   {% if related.length %}
   <section class="sec rp" aria-labelledby="related-title"><div class="in">
     <div class="hd"><h2 id="related-title">More in {{ genre.name }}</h2><a href="/genre/{{ genre.slug }}/">See all</a></div>
