@@ -83,7 +83,7 @@
     load().then((i) => {
       const r = find(i, q);
       const MAX = matchMedia('(max-width: 760px)').matches ? 25 : 100;
-      const list = (title, rows, row) => (rows.length ? `<h2>${title}</h2><div class="found">${rows.slice(0, MAX).map(row).join('')}</div>${rows.length > MAX ? `<p>The first ${MAX} are shown. Add a word to narrow it down.</p>` : ''}` : '');
+      const list = (title, rows, row) => (rows.length ? `<section><h2>${title}</h2><ul>${rows.slice(0, MAX).map((r) => `<li>${row(r)}</li>`).join('')}</ul>${rows.length > MAX ? `<p>The first ${MAX} are shown. Add a word to narrow it down.</p>` : ''}</section>` : '');
       results.innerHTML = `<h1>Results for “${esc(q)}”</h1>${list(plural(r.shows.length, 'show'), r.shows, showRow)}${list(plural(r.episodes.length, 'episode'), r.episodes, (e) => episodeRow(e, r.all))}`
         + (r.shows.length || r.episodes.length ? '' : nothing(q));
     }, () => { results.innerHTML = `<h1>Search</h1>${failed}`; });
