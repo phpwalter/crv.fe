@@ -1,10 +1,16 @@
-{% extends "layouts/deco.njk" %}
-{% from "partials/cards.njk" import genreTile %}
+{% extends "layouts/page.njk" %}
+{% from "partials/show-parts.njk" import genreTile %}
+
+{% block facts %}data-page="genres"{% endblock %}
 
 {% block main %}
-<section class="sec gs"><div class="in">
-  <div class="hd"><h1>Pick a kind of story</h1></div>
-  <p class="intro">{{ intro }}</p>
-  <ul class="gts">{% for g in genres %}{{ genreTile(g) }}{% endfor %}</ul>
-</div></section>
+<article>
+  <header>
+    <h1>Pick a kind of story</h1>
+    <p class="intro">{{ intro }}</p>
+  </header>
+  <ul class="kinds">
+    {% for g in genres %}{{ genreTile(g) }}{% endfor %}
+  </ul>
+</article>
 {% endblock %}

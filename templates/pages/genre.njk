@@ -1,17 +1,26 @@
-{% extends "layouts/deco.njk" %}
-{% from "partials/cards.njk" import showCard %}
+{% extends "layouts/page.njk" %}
+{% from "partials/show-parts.njk" import showCard %}
+
+{% block facts %}data-page="genre" data-genre="{{ genre.slug }}"{% endblock %}
 
 {% block main %}
-<header class="gh">
-  {% if genre.scene %}<img src="{{ genre.scene.src }}" srcset="{{ genre.scene.srcset }}" sizes="100vw" width="{{ genre.scene.width }}" height="{{ genre.scene.height }}" alt="" fetchpriority="high">{% endif %}
-  <div class="in"><h1>{{ genre.name }}</h1><p>{{ genre.summary }}</p></div>
-</header>
-
-<section class="sec" aria-labelledby="shows-title"><div class="in">
+<article>
+  <header>
+    {% if genre.scene %}<figure><img src="{{ genre.scene.src }}" srcset="{{ genre.scene.srcset }}" sizes="100vw" width="{{ genre.scene.width }}" height="{{ genre.scene.height }}" alt="" fetchpriority="high"></figure>{% endif %}
+    <h1>{{ genre.name }}</h1>
+    <p>{{ genre.summary }}</p>
+  </header>
   {% if genre.intro %}<p class="intro">{{ genre.intro }}</p>{% endif %}
-  <div class="hd"><h2 id="shows-title">Every show</h2>{% if shows.length %}<p>Shows with recordings come first</p>{% endif %}</div>
-  {% if shows.length %}
-  <ul class="cards" data-first>{% for s in shows %}{{ showCard(s, 'eager' if loop.index <= 6 else 'lazy') }}{% endfor %}</ul>
-  {% else %}<p>{{ genre.name }} shows are being added to the collection. Check back soon.</p>{% endif %}
-</div></section>
+  <section id="shows" aria-labelledby="shows-title">
+    <h2 id="shows-title">Every show</h2>
+    {% if shows.length %}
+    <p class="order">Shows with recordings come first</p>
+    <ul class="shows" data-first="12">
+      {% for s in shows %}{{ showCard(s, 'eager' if loop.index <= 6 else 'lazy') }}{% endfor %}
+    </ul>
+    {% else %}
+    <p class="none">{{ genre.name }} shows are being added to the collection. Check back soon.</p>
+    {% endif %}
+  </section>
+</article>
 {% endblock %}
