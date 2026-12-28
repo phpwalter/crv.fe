@@ -1,8 +1,8 @@
 // The "Help curate a show" form: fills in the show the visitor came from and sends the form to the API.
 (() => {
   const form = document.getElementById('apply');
-  const msg = form.querySelector('.apply__msg');
-  const done = document.querySelector('.apply__done');
+  const msg = form.querySelector('[role="alert"]');
+  const done = document.getElementById('sent');
   const button = form.querySelector('button');
 
   const from = new URLSearchParams(location.search).get('show');

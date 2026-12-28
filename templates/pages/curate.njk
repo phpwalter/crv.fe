@@ -1,13 +1,16 @@
-{% extends "layouts/deco.njk" %}
+{% extends "layouts/page.njk" %}
+
+{% block facts %}data-page="apply"{% endblock %}
 
 {% block main %}
-<section class="sec lst"><div class="in curate-page">
-  {# In the left margin beside the form; hidden where the window has no margin to spare. #}
-  <img class="curate-page__art" src="{{ images.curator.src }}" srcset="{{ images.curator.srcset }}" sizes="(max-width: 1159px) 1px, (max-width: 1720px) calc(50vw - 458px), 400px" width="{{ images.curator.width }}" height="{{ images.curator.height }}" alt="A man and a woman study a page in a typewriter, a tape recorder beside them">
-  <h1>Help curate a show</h1>
-  <p class="intro">Do you know a radio show better than most? Tell us which one and what you can bring to it: a missing date, a voice you recognize, a picture or a recording.</p>
+<article>
+  <header>
+    <h1>Help curate a show</h1>
+    <p class="intro">Do you know a radio show better than most? Tell us which one and what you can bring to it: a missing date, a voice you recognize, a picture or a recording.</p>
+    <figure><img src="{{ images.curator.src }}" srcset="{{ images.curator.srcset }}" sizes="(max-width: 1159px) 1px, (max-width: 1720px) calc(50vw - 458px), 400px" width="{{ images.curator.width }}" height="{{ images.curator.height }}" alt="A man and a woman study a page in a typewriter, a tape recorder beside them"></figure>
+  </header>
   <noscript><p>This form needs JavaScript to send.</p></noscript>
-  <form class="apply" id="apply" action="{{ apiUrl }}/curators" method="post" novalidate>
+  <form id="apply" action="{{ apiUrl }}/curators" method="post" novalidate>
     <p><label for="a-shows">Show or shows</label><input id="a-shows" name="shows" list="show-titles" required maxlength="500" autocomplete="off"></p>
     <datalist id="show-titles">{% for s in shows %}<option value="{{ s.title }}" data-slug="{{ s.slug }}"></option>{% endfor %}</datalist>
     <p><label for="a-name">Your name</label><input id="a-name" name="name" required maxlength="100" autocomplete="name"></p>
@@ -19,17 +22,18 @@
       <label><input type="checkbox" name="helps_with" value="pictures"> Pictures</label>
     </fieldset>
     <p><label for="a-about">What do you know or have? <small>(optional)</small></label><textarea id="a-about" name="about" rows="5" maxlength="3000"></textarea></p>
-    <p class="apply__trap" aria-hidden="true"><label for="a-website">Leave this empty</label><input id="a-website" name="website" tabindex="-1" autocomplete="off"></p>
-    <p class="apply__note">Please don’t send any files yet. We use your email address only to reply about this.</p>
-    <p class="apply__msg" role="alert" hidden></p>
-    <button class="btn" type="submit">Send</button>
+    {# Only a program fills this in; base.css keeps it out of sight. #}
+    <p class="trap" aria-hidden="true"><label for="a-website">Leave this empty</label><input id="a-website" name="website" tabindex="-1" autocomplete="off"></p>
+    <p class="note">Please don’t send any files yet. We use your email address only to reply about this.</p>
+    <p role="alert" hidden></p>
+    <button class="action" type="submit">Send</button>
   </form>
-  <div class="apply__done" tabindex="-1" hidden>
+  <div id="sent" tabindex="-1" hidden>
     <h2>Thank you</h2>
     <p>Your offer to help with <b></b> has been saved.</p>
-    <p><a class="btn" href="/shows/">Back to the shows</a></p>
+    <p><a class="action" href="/shows/">Back to the shows</a></p>
   </div>
-</div></section>
+</article>
 {% endblock %}
 
 {% block scripts %}<script src="{{ assets.js }}/curate.js" defer></script>{% endblock %}
