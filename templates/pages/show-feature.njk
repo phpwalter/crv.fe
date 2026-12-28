@@ -1,7 +1,7 @@
 {% extends "layouts/deco.njk" %}
 {% from "partials/most-played.njk" import mostPlayedStrip %}
 {% from "partials/characters.njk" import mainCharacters %}
-{% from "partials/show-sections.njk" import sections, sourceList %}
+{% from "partials/show-sections.njk" import sections, onAir, sourceList %}
 {% from "partials/tiles.njk" import tiles as tileRow %}
 {% from "partials/player.njk" import player %}
 {% set f = feature %}
@@ -12,8 +12,11 @@
 
 {% block styles %}<link rel="stylesheet" href="{{ assets.feature }}">{% endblock %}
 
+{# Adventure and Detective pages (Walter, 2026-12-28): On the Air sits just above Sources, and it and Most played have no lines. #}
+{% set plain = genre and genre.slug in ['adventure', 'detective'] %}
+
 {% block main %}
-<article class="lk lk-{{ look }} feat show--feature"><div class="sec"><div class="in">
+<article class="lk lk-{{ look }} feat show--feature{% if plain %} plain{% endif %}"><div class="sec"><div class="in">
   {# ---- Hero: microphone, title art and intro, the host's welcome ---- #}
   <header class="fhero">
     {% if f.hero.mic %}
@@ -116,7 +119,9 @@
 
   {{ mainCharacters(mainChars) }}
 
+  {% if not plain %}{{ onAir(show) }}{% endif %}
   {{ sections(show, cast, linked) }}
+  {% if plain %}{{ onAir(show) }}{% endif %}
   {{ sourceList(show) }}
   </div>
 </div></div>

@@ -2,12 +2,17 @@
 {% from "partials/cards.njk" import showCard, stockLine, playIcon %}
 {% from "partials/episode-rows.njk" import episodeRows %}
 {% from "partials/most-played.njk" import mostPlayedStrip %}
-{% from "partials/show-sections.njk" import sections, sourceList %}
+{% from "partials/show-sections.njk" import sections, onAir, sourceList %}
 {% from "partials/characters.njk" import mainCharacters %}
 
 {# Every look keeps the same order and controls; `look` only changes colors, lettering and frames (deco.css). #}
+{# Adventure and Detective pages (Walter, 2026-12-28): On the Air sits just above Sources, and it and Most played have no lines. #}
+{% set plain = genre and genre.slug in ['adventure', 'detective'] %}
+{# Adventure pages keep Bold Venture's order: the episodes come after the crew. #}
+{% set late = genre and genre.slug == 'adventure' %}
+
 {% block main %}
-<article class="lk lk-{{ look }}">
+<article class="lk lk-{{ look }}{% if plain %} plain{% endif %}">
   <header class="sh{% if show.banner %} named{% endif %}">
     <div class="art1">
       {% if show.banner %}
@@ -36,7 +41,7 @@
     </div>
   </header>
 
-  {% if episodes.length %}
+  {% if episodes.length and not late %}
   <section class="sec" aria-labelledby="episodes-title"><div class="in">
     <div class="hd"><h2 id="episodes-title">Episodes</h2><a href="{{ allEpisodes.href }}">{% if episodes.length == 1 %}See the episode{% else %}See all {{ allEpisodes.count }}{% endif %}</a></div>
     <ol class="eps">{{ episodeRows(episodesPreview) }}</ol>
@@ -59,7 +64,16 @@
     </section>
 
     {{ mainCharacters(mainChars) }}
+    {% if not plain %}{{ onAir(show) }}{% endif %}
     {{ sections(show, cast, linked) }}
+    {% if episodes.length and late %}
+    <section class="shelf" aria-labelledby="episodes-title">
+      <div class="shelf__head"><h2 id="episodes-title">Episodes</h2><a class="shelf__more" href="{{ allEpisodes.href }}">{% if episodes.length == 1 %}See the episode{% else %}See all {{ allEpisodes.count }}{% endif %}</a></div>
+      <ol class="eps">{{ episodeRows(episodesPreview) }}</ol>
+      {% if episodes.length > episodesPreview.length %}<a class="btn mo" href="{{ allEpisodes.href }}">See all {{ allEpisodes.count }} episodes</a>{% endif %}
+    </section>
+    {% endif %}
+    {% if plain %}{{ onAir(show) }}{% endif %}
     {{ sourceList(show) }}
   </div></div>
 

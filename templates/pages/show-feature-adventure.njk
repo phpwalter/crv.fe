@@ -1,6 +1,6 @@
 {% extends "layouts/deco.njk" %}
 {% from "partials/most-played.njk" import mostPlayedStrip %}
-{% from "partials/show-sections.njk" import sections, sourceList %}
+{% from "partials/show-sections.njk" import sections, onAir, sourceList %}
 {% from "partials/player.njk" import player %}
 {% from "partials/characters.njk" import playedByLine, mainCharacters %}
 {% from "partials/episode-groups.njk" import episodeGroups %}
@@ -30,8 +30,11 @@
 
 {% block styles %}<link rel="stylesheet" href="{{ assets.feature }}">{% endblock %}
 
+{# Adventure and Detective pages (Walter, 2026-12-28): On the Air sits just above Sources, and it and Most played have no lines. #}
+{% set plain = genre and genre.slug in ['adventure', 'detective'] %}
+
 {% block main %}
-<article class="lk lk-{{ look }} feat show--feature show--adventure"><div class="sec"><div class="in">
+<article class="lk lk-{{ look }} feat show--feature show--adventure{% if plain %} plain{% endif %}"><div class="sec"><div class="in">
   {# ---- Header: the painted title identifies the page; the show's lead and facts beside it ---- #}
   <header class="ahead">
     <h1 class="ahead__title">
@@ -166,6 +169,7 @@
 
   {{ mainCharacters(f.characters) }}
 
+  {% if not plain %}{{ onAir(show) }}{% endif %}
   {{ sections(show, cast, linked) }}
 
   {% if f.episodeGroups.length %}
@@ -181,6 +185,7 @@
   </section>
   {% endif %}
 
+  {% if plain %}{{ onAir(show) }}{% endif %}
   {{ sourceList(show) }}
   </div>
 </div></div>

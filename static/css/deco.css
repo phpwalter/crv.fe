@@ -443,6 +443,7 @@ body { font-size: 18px; }
 .cast__text > span { display: block; line-height: 1.3; }
 .cast__name { font-weight: 700; }
 .runs li, .most-played__item { padding: 9px 0; border-top: 1px solid var(--line); }
+.plain .runs li, .plain .most-played__item { padding: 6px 0; border-top: 0; }
 .most-played__item { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto auto; gap: 14px; align-items: baseline; }
 .most-played__rank { font-family: var(--disp); font-size: 26px; }
 .sources { padding: 34px 0 10px; font-size: 16px; }

@@ -38,7 +38,7 @@
   </section>
 {% endmacro %}
 
-{% macro sections(show, cast, linked) %}
+{% macro onAir(show) %}
   {% if show.runs.length %}
   <section class="shelf" aria-labelledby="runs-title">
     <div class="shelf__head">
@@ -50,13 +50,13 @@
     </ul>
   </section>
   {% endif %}
+{% endmacro %}
 
+{% macro sections(show, cast, linked) %}
   {# Cast, Writers and Crew: up to six each, the same layout, always shown, each with a link to its full list. #}
   {{ peopleShelf('cast', 'Cast', cast.featured, cast.full, 'Full cast', linked) }}
   {{ peopleShelf('writers', 'Writers', cast.writers.featured, cast.writers.full, 'All writers', linked) }}
   {{ peopleShelf('crew', 'Crew', cast.crew.featured, cast.crew.full, 'Full crew', linked) }}
-
-  {# Characters: the Main Characters panel (partials/characters.njk), above On the Air. #}
 {% endmacro %}
 
 {% macro sourceList(show) %}
