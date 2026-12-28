@@ -245,7 +245,7 @@
     [data-page="episode"] #cast { grid-column: 1; padding-right: 30px; }
     [data-page="episode"] #crew { grid-column: 2; padding-left: 30px; }
   }
-  [data-page="episode"] cite { font-style: italic; }
+  :is([data-page="episode"], [data-page="person"]) cite { font-style: italic; }
   [data-page="episode"] #characters .none { color: var(--dim); }
   table { width: 100%; border-collapse: collapse; text-align: left; }
   :is(td, th) { padding: 9px 16px 9px 0; border-top: 1px solid var(--line); vertical-align: top; }
@@ -263,6 +263,72 @@
   .neighbors small { display: block; font-weight: 400; color: var(--dim); }
   .neighbors a:not([rel]) { grid-column: 2; }
   .neighbors [rel="next"] { grid-column: 3; text-align: right; }
+
+  /* ---------- People: one person, and the list of everyone ---------- */
+  [data-page^="pe"] article { padding-block: 58px; }
+  [data-page^="pe"] article > :is(header, p, div) { margin-inline: var(--side); }
+  [data-page^="pe"] small { color: var(--dim); }
+  .back { margin-bottom: 14px; }
+  .back a { display: inline-block; padding: 8px 0; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+  /* The picture beside the rest; the last row takes what it is taller by. */
+  [data-page="person"] article > header:has(.portrait) { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: 44px; }
+  .portrait { grid-row: 1 / 10; }
+  .portrait img { width: 100%; border: var(--cb); }
+  .portrait figcaption { margin-top: 10px; text-align: center; color: var(--dim); }
+  .portrait ~ * { grid-column: 2; }
+  [data-page="person"] h1 { font-size: clamp(42px, 4.6vw, 68px); }
+  .life { margin: 8px 0 18px; color: var(--dim); }
+  .totals { max-width: 760px; margin-bottom: 20px; }
+  .born-as, .credited-as { margin-bottom: 12px; }
+  :is(.born-as, .credited-as) b { margin-right: 6px; font-size: 15px; font-weight: 400; color: var(--dim); }
+  .bio p { max-width: 46em; margin-bottom: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+  .links a { display: inline-block; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
+  #credits section { padding: 22px 0; border-top: 1px solid var(--line); }
+  #credits h3 { font-size: 1.17em; }
+  #credits h3 a { display: inline-block; font-size: 24px; }
+  #credits h3 img { width: 340px; }
+  /* Title lettering is drawn for a light page: a cream edge keeps the dark ones readable. */
+  #credits [data-art="title"] img { filter: drop-shadow(0 0 1px #f8ecd2) drop-shadow(0 0 1px #f8ecd2) drop-shadow(0 0 1px #f8ecd2); }
+  #credits h4 { margin: 0; font-size: inherit; }
+  #credits :is(table, .serials) + h4 { margin-top: 20px; }
+  #credits .credit { margin: 10px 0; }
+  #credits :is(td, th):first-child { width: 4em; }
+  #credits td:first-child, #credits td:nth-child(3) { color: var(--dim); }
+  #credits td:nth-child(3) { white-space: nowrap; }
+  #works ul { columns: 3 220px; }
+  #works li { padding: 5px 0; break-inside: avoid; }
+  [data-page="person"] #sources span { font-size: 15px; color: var(--dim); }
+
+  .serials { columns: 3 300px; column-gap: 36px; }
+  .serials > * { break-inside: avoid; margin-bottom: 18px; }
+  .serials > p { margin-bottom: 6px; }
+  .serials > details { margin-bottom: 4px; }
+  .serials :is(h4, h5), .serials summary { margin: 0 0 4px; font-size: 19px; font-weight: 700; }
+  .serials summary { padding: 8px 0; cursor: pointer; }
+  .serials small { font-weight: 400; }
+  .serials ol { padding-left: 16px; border-left: 1px solid var(--line); }
+  .serials :is(li, p) a:not(:hover) { text-decoration: none; }
+  .serials details p a:not(:hover) { text-decoration: underline; }
+  .serials details p a::after { content: " \2192"; }
+  .serials li a { display: block; padding: 5px 0; }
+
+  .more-rows { min-height: 56px; margin-top: 26px; padding: 0 26px; border: 0; border-radius: var(--r, 0); background: var(--bbg); color: var(--bink); font-size: 18px; font-weight: 700; }
+  .more-rows:hover { filter: brightness(1.1); }
+
+  [data-page="people"] h1 { margin-bottom: 20px; font-size: 46px; color: #ffdf94; }
+  .intro { max-width: 46em; margin-bottom: 30px; font-size: 20px; }
+  .filter { margin-bottom: 16px; }
+  .filter input { height: 46px; padding: 0 14px; border: 0; border-radius: var(--r, 0); background: var(--panel); color: var(--panel-ink, var(--ink)); }
+  #letters { display: flex; flex-wrap: wrap; gap: 6px; }
+  #letters a { display: grid; place-items: center; min-width: 44px; height: 46px; padding: 0 6px; border-radius: var(--r, 0); background: var(--panel); color: var(--panel-ink, var(--ink)); font-weight: 700; }
+  #letters a:hover { background: var(--bbg); color: var(--bink); }
+  #all-people section { padding: 0; }
+  #all-people h2 { margin: 30px 0 8px; }
+  #all-people ul { columns: 4 220px; column-gap: 30px; }
+  #all-people a { display: block; padding: 7px 0; }
+  #all-people a:not(:hover) { text-decoration: none; }
+  .no-match { padding: 26px 0; }
 
   /* ---------- Phones ---------- */
   @media (max-width: 760px) {
@@ -372,5 +438,41 @@
     .neighbors { gap: 12px; margin-top: 0; font-size: 15px; }
     .neighbors a { padding: 6px 0; }
     .neighbors [rel] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+    [data-page^="pe"] article { padding-block: 20px; }
+    .back { margin: -8px 0 2px; font-size: 16px; }
+    [data-page="person"] article > header:has(.portrait) { grid-template: none / 104px minmax(0, 1fr); column-gap: 16px; }
+    .portrait { grid-row: 1 / 4; }
+    .portrait img { max-height: 138px; object-fit: cover; object-position: 50% 15%; }
+    .portrait figcaption { display: none; }
+    .portrait ~ :not(h1, .life) { grid-column: 1 / -1; }
+    [data-page="person"] h1 { font-size: 29px; }
+    .life { margin: 4px 0 0; font-size: 16px; }
+    .totals { margin: 12px 0 8px; font-size: 15px; }
+    .totals :is(td, th) { padding: 6px 8px 6px 0; }
+    .bio p { margin-bottom: 8px; }
+    .read-more { justify-self: start; }
+    #credits section { padding: 12px 0; }
+    #credits h3 img { width: 168px; }
+    #credits .credit { margin: 5px 0; font-size: 15px; }
+    #credits thead, #credits td:first-child { display: none; }
+    #credits tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+    #credits td { padding: 0; border: 0; font-size: 16px; }
+    #credits td a { display: inline-block; padding: 4px 0; }
+    #credits td:nth-child(n+3) { font-size: 14px; }
+    #credits td:nth-child(4) { grid-column: 1 / -1; color: var(--dim); }
+    .serials { columns: 1; }
+    .serials li a { padding: 8px 0; }
+    .more-rows { width: 100%; min-height: 46px; margin-top: 12px; font-size: 16px; }
+    [data-page="people"] h1 { margin-bottom: 14px; font-size: 32px; }
+    [data-page="people"] .more-rows { width: auto; margin-inline: var(--side); }
+    .intro { display: none; }
+    .filter input { width: 100%; }
+    #letters { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
+    #letters a { min-width: 0; height: 42px; padding-inline: 0; }
+    #letters [aria-current] { background: var(--bbg); color: var(--bink); }
+    #all-people h2 { margin: 14px 0 2px; }
+    #all-people ul { columns: 2; column-gap: 16px; font-size: 16px; }
+    #all-people a { padding: 9px 0; line-height: 1.25; }
   }
 }

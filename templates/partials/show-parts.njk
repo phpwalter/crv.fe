@@ -60,3 +60,32 @@
   {% if full %}<p class="all"><a href="{{ full.href }}">{{ fullLabel }} ({{ full.count }}) →</a></p>{% endif %}
 </section>
 {% endmacro %}
+
+{# Episodes of a show with serials: each serial's title (in heading `h`) with its parts beneath; an episode outside any
+   serial stands on its own line. In long lists every serial starts closed. Groups come from crv.gen src/lib/episode-groups.js. #}
+{% macro serials(groups, h) %}
+<div class="serials">
+  {% for g in groups %}
+  {% if g.kind == 'single' %}
+  <p>{% if g.date %}<small>{{ g.number or '' }}</small> {% endif %}<a href="{{ g.href }}">{{ g.title }}</a>{% if g.date %} <small>{{ g.date }}</small>{% endif %}</p>
+  {% elif g.collapsed %}
+  <details>
+    <summary>{{ g.title }} <small>{{ g.count }}</small></summary>
+    {% if g.href %}<p><a href="{{ g.href }}">About this serial</a></p>{% endif %}
+    {{ parts(g) }}
+  </details>
+  {% else %}
+  <div>
+    <{{ h }}>{% if g.href %}<a href="{{ g.href }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %} <small>{{ g.count }}</small></{{ h }}>
+    {{ parts(g) }}
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro parts(g) %}
+<ol>
+  {% for e in g.episodes %}<li><a href="{{ e.href }}"><small>{{ e.label }}</small>{% if e.chapter %} {{ e.chapter }}{% endif %}</a></li>{% endfor %}
+</ol>
+{% endmacro %}

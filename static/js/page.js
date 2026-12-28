@@ -1,5 +1,5 @@
 // Pages on the fixed structure (layouts/page.njk), phones only: fold the longer sections under their headings
-// and shorten a long synopsis. It finds sections by id and marks them with data attributes, so it works with any look.
+// and shorten long lists and texts. It finds sections by id and marks them with data attributes, so it works with any look.
 (() => {
   if (!matchMedia('(max-width: 760px)').matches) return;
 
@@ -11,7 +11,7 @@
   }
 
   // The episodes stay open at the top of a page. On Adventure pages they come after the crew, and fold.
-  const open = document.body.dataset.genre === 'adventure' ? '#related' : '#related, #episodes';
+  const open = document.body.dataset.genre === 'adventure' ? '#related' : '#related, #episodes, #credits, #works';
   const empty = [];
   document.querySelectorAll(`article > section:not(${open})`).forEach((section) => {
     const heading = section.querySelector('h2');
@@ -32,8 +32,34 @@
     document.querySelector('#curate, article > nav').before(p);
   }
 
-  // A long synopsis shows its opening lines.
-  const synopsis = document.querySelector('.synopsis');
+  // A long list shows its first rows and a button: for the next ones, or for all the rest.
+  const shorten = (list, first, step, label) => {
+    const rows = [...list.children];
+    if (rows.length <= first + 3) return;
+    rows.slice(first).forEach((row) => { row.hidden = true; });
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'more-rows';
+    button.textContent = label(rows.length - first, rows.length);
+    button.addEventListener('click', () => {
+      const next = rows.filter((row) => row.hidden).slice(0, step);
+      next.forEach((row) => { row.hidden = false; });
+      const left = rows.filter((row) => row.hidden).length;
+      button.textContent = label(left, rows.length);
+      button.hidden = !left;
+      next[0].querySelector('a')?.focus({ preventScroll: true });
+    });
+    (list.closest('table') || list).after(button);
+  };
+  document.querySelectorAll('[data-rows]').forEach((list) => {
+    const size = Number(list.dataset.rows);
+    shorten(list, size, size, (left) => `Show ${Math.min(size, left)} more ${list.dataset.noun}`);
+  });
+  document.querySelectorAll('#credits .serials ol').forEach((list) => shorten(list, 10, 10, (left) => `Show ${Math.min(10, left)} more`));
+  document.querySelectorAll('#credits tbody').forEach((list) => shorten(list, 5, Infinity, (left, all) => `Show all ${all} episodes`));
+
+  // A long synopsis or biography shows its opening lines.
+  const synopsis = document.querySelector('.synopsis, .bio');
   if (synopsis && synopsis.scrollHeight > 190) {
     synopsis.toggleAttribute('data-clamped', true);
     const button = document.createElement('button');

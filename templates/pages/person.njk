@@ -1,5 +1,5 @@
-{% extends "layouts/deco.njk" %}
-{% from "partials/episode-groups.njk" import episodeGroups %}
+{% extends "layouts/page.njk" %}
+{% from "partials/show-parts.njk" import serials %}
 
 {% block preload %}
 {% if person.portrait %}
@@ -7,129 +7,105 @@
 {% endif %}
 {% endblock %}
 
+{% block facts %}data-page="person"{% endblock %}
+
 {% block main %}
-<article class="person"><div class="sec"><div class="in">
+<article>
   <p class="back"><a href="/people/">All radio people</a></p>
-  <header class="person-head{% if not person.portrait %} person-head--no-photo{% endif %}">
+  <header>
     {% if person.portrait %}
-    <figure class="person-photo">
-      <img src="{{ person.portrait.src }}" srcset="{{ person.portrait.srcset }}" sizes="{{ person.portrait.sizes }}"
-           width="{{ person.portrait.width }}" height="{{ person.portrait.height }}" alt="{{ '' if person.portrait.placeholder else person.name }}" fetchpriority="high">
+    <figure class="portrait"{% if person.portrait.placeholder %} data-placeholder{% endif %}>
+      <img src="{{ person.portrait.src }}" srcset="{{ person.portrait.srcset }}" sizes="{{ person.portrait.sizes }}" width="{{ person.portrait.width }}" height="{{ person.portrait.height }}" alt="{{ '' if person.portrait.placeholder else person.name }}" fetchpriority="high">
       {% if person.portraitYear and not person.portrait.placeholder %}<figcaption>{{ person.portraitYear }}</figcaption>{% endif %}
     </figure>
     {% endif %}
-
-    <div class="person-about">
-      <h1 class="page-title person-name">{{ person.name }}</h1>
-      {% if person.life %}<p class="person-life">{{ person.life }}</p>{% endif %}
-
-      {% if person.facts.length %}
-      {# One line per credit type: Actor · 1 show · 1 episode · 1951 #}
-      <table class="role-summary">
-        <thead><tr><th scope="col">Credit</th><th scope="col">Shows</th><th scope="col">Episodes</th><th scope="col">On the air</th></tr></thead>
-        <tbody>
-          {% for f in person.facts %}
-          <tr><th scope="row">{{ f.role }}</th><td>{{ f.shows }}</td><td>{{ f.episodes }}</td><td>{{ f.years }}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-      {% endif %}
-
-      {% if person.bornAs and person.bornAs.length %}
-      <p class="show-aka"><span class="label">Born</span> {{ person.bornAs | join(' · ') }}</p>
-      {% endif %}
-      {% if person.aliases.length %}
-      <p class="show-aka"><span class="label">Also credited as</span> {{ person.aliases | join(' · ') }}</p>
-      {% endif %}
-
-      {# bio is escaped by the generator; only <em>/<strong> remain #}
-      {% if person.bio.length %}<div class="bio">{% for para in person.bio %}<p class="para">{{ para | safe }}</p>{% endfor %}</div>{% endif %}
-
-      {% if person.links.length %}
-      <ul class="person-links">
-        {% for l in person.links %}<li><a href="{{ l.url }}" rel="nofollow noopener" target="_blank">{{ l.label }}</a> <span class="person-links__host">{{ l.host }}</span></li>{% endfor %}
-      </ul>
-      {% endif %}
-    </div>
+    <h1>{{ person.name }}</h1>
+    {% if person.life %}<p class="life">{{ person.life }}</p>{% endif %}
+    {% if person.facts.length %}
+    {# One line per credit type: Actor · 1 show · 1 episode · 1951 #}
+    <table class="totals">
+      <thead><tr><th scope="col">Credit</th><th scope="col">Shows</th><th scope="col">Episodes</th><th scope="col">On the air</th></tr></thead>
+      <tbody>
+        {% for f in person.facts %}
+        <tr><th scope="row">{{ f.role }}</th><td>{{ f.shows }}</td><td>{{ f.episodes }}</td><td>{{ f.years }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    {% if person.bornAs and person.bornAs.length %}<p class="born-as"><b>Born</b> {{ person.bornAs | join(' · ') }}</p>{% endif %}
+    {% if person.aliases.length %}<p class="credited-as"><b>Also credited as</b> {{ person.aliases | join(' · ') }}</p>{% endif %}
+    {# bio is escaped by the generator; only <em>/<strong> remain #}
+    {% if person.bio.length %}<div class="bio">{% for para in person.bio %}<p>{{ para | safe }}</p>{% endfor %}</div>{% endif %}
+    {% if person.links.length %}
+    <ul class="links">
+      {% for l in person.links %}<li><a href="{{ l.url }}" rel="nofollow noopener" target="_blank">{{ l.label }}</a> <small>{{ l.host }}</small></li>{% endfor %}
+    </ul>
+    {% endif %}
   </header>
 
   {% if groups.length %}
-  <section class="shelf" aria-labelledby="credits-title">
-    <div class="shelf__head">
-      <h2 id="credits-title">Radio Credits</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-    </div>
-
-    <div data-page="5" data-noun="shows">
-    {% for g in groups %}
-    <section class="credit-show" aria-labelledby="show-{{ g.slug }}">
-      {# The show's title art (else its wide card), a third of the width, in place of its name; the name where it has neither. #}
-      <h3 id="show-{{ g.slug }}" class="credit-show__title{% if g.card %} credit-show__title--card{% if g.card.kind == 'title' %} credit-show__title--logo{% endif %}{% endif %}"><a href="/shows/{{ g.slug }}/">
-        {%- if g.card -%}
-        <img class="credit-show__card" src="{{ g.card.src }}" srcset="{{ g.card.srcset }}" sizes="{{ g.card.sizes }}" width="{{ g.card.width }}" height="{{ g.card.height }}" alt="{{ g.title }}" loading="lazy" decoding="async">
-        {%- else -%}{{ g.title }}{%- endif -%}
-      </a></h3>
-      {% for l in g.lists %}
-      {# One list per credit type; a show with a single credit type keeps one plain list. #}
-      <div class="credit-role">
+  <section id="credits" aria-labelledby="credits-title">
+    <h2 id="credits-title">Radio Credits</h2>
+    {# On phones js/page.js shows the first shows and a button for the next ones. #}
+    <div data-rows="5" data-noun="shows">
+      {% for g in groups %}
+      <section aria-labelledby="show-{{ g.slug }}">
+        {# The show's title art (else its wide card) in place of its name; the name where it has neither. #}
+        <h3 id="show-{{ g.slug }}"{% if g.card %} data-art="{{ g.card.kind }}"{% endif %}><a href="/shows/{{ g.slug }}/">{% if g.card %}<img src="{{ g.card.src }}" srcset="{{ g.card.srcset }}" sizes="{{ g.card.sizes }}" width="{{ g.card.width }}" height="{{ g.card.height }}" alt="{{ g.title }}" loading="lazy" decoding="async">{% else %}{{ g.title }}{% endif %}</a></h3>
+        {# One list per credit type; a show with a single credit type keeps one plain list. #}
+        {% for l in g.lists %}
         {% if g.lists.length > 1 %}
-        <h4 class="credit-role__title">{{ l.role }}</h4>
-        <p class="credit-show__line">{{ l.detail }}</p>
+        <h4>{{ l.role }}</h4>
+        <p class="credit">{{ l.detail }}</p>
         {% else %}
-        <p class="credit-show__line">{{ l.line }}</p>
+        <p class="credit">{{ l.line }}</p>
         {% endif %}
         {% if l.serialGroups %}
-        {{ episodeGroups(l.serialGroups) }}
+        {{ serials(l.serialGroups, 'h5' if g.lists.length > 1 else 'h4') }}
         {% elif l.episodes.length %}
-        <table class="episodes episodes--credits">
-          <thead>
-            <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Episode</th><th scope="col" class="episodes__date">Aired</th><th scope="col">Credit</th></tr>
-          </thead>
+        <table>
+          <thead><tr><th scope="col">No.</th><th scope="col">Episode</th><th scope="col">Aired</th><th scope="col">Credit</th></tr></thead>
           <tbody>
             {% for e in l.rows %}
             <tr>
-              <td class="episodes__no">{{ e.number if e.number else '' }}</td>
-              <td><a href="{{ e.href }}">{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}</a>{% if e.parts > 1 %} <span class="episodes__arc">{{ e.parts }} parts</span>{% endif %}</td>
-              <td class="episodes__date">{{ e.date }}</td>
-              <td class="credit-stack">{% for c in e.credits %}<span class="credit-stack__item">{{ c.role }}{% if c.characters.length %}, as {{ c.characters | join(', ') }}{% endif %}{% if c.creditedAs %} <span class="episodes__arc">(credited as {{ c.creditedAs }})</span>{% endif %}</span>{% endfor %}</td>
+              <td>{{ e.number if e.number else '' }}</td>
+              <td><a href="{{ e.href }}">{{ e.title or 'Untitled' }}</a>{% if e.parts > 1 %} <small>{{ e.parts }} parts</small>{% endif %}</td>
+              <td>{% if e.datetime %}<time datetime="{{ e.datetime }}">{{ e.date }}</time>{% else %}{{ e.date }}{% endif %}</td>
+              <td>{% for c in e.credits %}<p>{{ c.role }}{% if c.characters.length %}, as {{ c.characters | join(', ') }}{% endif %}{% if c.creditedAs %} <small>(credited as {{ c.creditedAs }})</small>{% endif %}</p>{% endfor %}</td>
             </tr>
             {% endfor %}
           </tbody>
         </table>
         {% endif %}
-      </div>
+        {% endfor %}
+      </section>
       {% endfor %}
-    </section>
-    {% endfor %}
     </div>
   </section>
   {% endif %}
 
   {% if person.works.length %}
-  <section class="shelf" aria-labelledby="works-title">
-    <div class="shelf__head">
-      <h2 id="works-title">Original Works</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-    </div>
-    <ul class="name-list">
-      {% for w in person.works %}<li><cite>{{ w.title }}</cite>{% if w.type or w.year %} <span class="name-list__as">{{ [w.type, w.year] | select | join(', ') }}</span>{% endif %}</li>{% endfor %}
+  <section id="works" aria-labelledby="works-title">
+    <h2 id="works-title">Original Works</h2>
+    <ul>
+      {% for w in person.works %}<li><cite>{{ w.title }}</cite>{% if w.type or w.year %} <small>{{ [w.type, w.year] | select | join(', ') }}</small>{% endif %}</li>{% endfor %}
     </ul>
   </section>
   {% endif %}
 
   {% if not groups.length and not person.works.length %}
-  <p class="empty">Credits for {{ person.name }} are being added to the collection.</p>
+  <p class="pending">Credits for {{ person.name }} are being added to the collection.</p>
   {% endif %}
 
   {% if person.sources.length %}
-  <div class="more"><section class="sources" aria-labelledby="sources-title">
+  <section id="sources" aria-labelledby="sources-title">
     <h2 id="sources-title">Sources</h2>
     <ul>
       {% for s in person.sources %}
-      <li>{% if s.url %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.source or s.url }}</a>{% else %}{{ s.source }}{% endif %}{% if s.notes %} <span class="sources__note">{{ s.notes }}</span>{% endif %}</li>
+      <li>{% if s.url %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.source or s.url }}</a>{% else %}{{ s.source }}{% endif %}{% if s.notes %} <span>{{ s.notes }}</span>{% endif %}</li>
       {% endfor %}
     </ul>
-  </section></div>
+  </section>
   {% endif %}
-</div></div></article>
+</article>
 {% endblock %}

@@ -64,16 +64,16 @@
 
   const people = document.getElementById('all-people');
   if (people) {
-    const bar = document.querySelector('.epb');
+    const bar = document.querySelector('.filter');
     const box = bar.querySelector('input');
-    const jump = document.querySelector('.ltrs');
+    const jump = document.getElementById('letters');
     const sections = [...people.children].map((el) => ({ el, rows: [...el.querySelectorAll('li')].map((li) => ({ li, text: norm(li.textContent) })) }));
     const PAGE = phone ? 60 : Infinity;
     let limit = PAGE;
     let letter = (sections.find((s) => `#${s.el.id}` === location.hash) || sections[0]).el.id;
     const more = document.createElement('button');
     more.type = 'button';
-    more.className = 'btn mo';
+    more.className = 'more-rows';
     more.addEventListener('click', () => { limit += PAGE; draw(); });
     people.after(more);
     const draw = () => {
@@ -92,7 +92,7 @@
       }
       jump.hidden = words.length > 0;
       jump.querySelectorAll('a').forEach((a) => { if (one && a.hash === `#${letter}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-      document.querySelector('.nil').hidden = n > 0;
+      document.querySelector('.no-match').hidden = n > 0;
       more.hidden = n <= limit;
       more.textContent = `Show ${Math.min(PAGE, n - limit)} more`;
     };

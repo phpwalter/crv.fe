@@ -1,0 +1,12 @@
+/* Black and gold, for the pages that belong to no show. */
+article { --bg: #100d0b; --ink: #f8ecd2; --dim: #bfae91; --line: #c9973a55; --go: #f0bd58; --track: #c9973a40; --bbg: #f0bd58; --bink: #1a120a; --panel: #221a13; --title: #ffe6a6; --disp: 'Josefin Sans', sans-serif; --body: 'Josefin Sans', system-ui, sans-serif; --cb: 2px solid #c9973a; }
+h1, section h2 { font-weight: 700; text-transform: uppercase; }
+h1 { line-height: .98; letter-spacing: .02em; }
+section h2 { font-size: 38px; line-height: 1; letter-spacing: .05em; color: #ffdf94; }
+.portrait img { outline: 2px solid #c9973a; outline-offset: 3px; }
+#letters a { border: 1px solid #c9973a; padding-top: 4px; }
+.more-rows { padding-top: 3px; background: var(--gold); text-transform: uppercase; letter-spacing: .04em; clip-path: polygon(10px 0, calc(100% - 10px) 0, calc(100% - 10px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 10px) calc(100% - 6px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 6px), 0 calc(100% - 6px), 0 6px, 10px 6px); }
+@media (max-width: 760px) {
+  section h2 { font-size: 26px; }
+  .portrait img { border-width: 1px; outline: 0; }
+}

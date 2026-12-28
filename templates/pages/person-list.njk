@@ -1,22 +1,26 @@
-{% extends "layouts/deco.njk" %}
+{% extends "layouts/page.njk" %}
 
 {# /people/: everyone, A to Z. Complete without a script; listings.js adds the search box and, on phones, one letter at a time. #}
+{% block facts %}data-page="people"{% endblock %}
+
 {% block main %}
-<section class="sec lst"><div class="in">
-  <h1>Radio people</h1>
-  <p class="intro">{{ intro }}</p>
-  <div class="epb" hidden><input type="search" aria-label="Find a person" placeholder="Find a person"></div>
-  <nav class="ltrs" aria-label="Jump to a letter">{% for g in groups %}<a href="#letter-{{ g.letter | replace('#', 'other') }}">{{ g.letter }}</a>{% endfor %}</nav>
+<article>
+  <header>
+    <h1>Radio people</h1>
+    <p class="intro">{{ intro }}</p>
+    <div class="filter" hidden><input type="search" aria-label="Find a person" placeholder="Find a person"></div>
+    <nav id="letters" aria-label="Jump to a letter">{% for g in groups %}<a href="#letter-{{ g.letter | replace('#', 'other') }}">{{ g.letter }}</a>{% endfor %}</nav>
+  </header>
   <div id="all-people">
     {% for g in groups %}
     <section id="letter-{{ g.letter | replace('#', 'other') }}">
       <h2>{{ g.letter }}</h2>
-      <ul class="people-index">{% for p in g.people %}<li><a href="/people/{{ p.slug }}/">{{ p.sortName }}</a></li>{% endfor %}</ul>
+      <ul>{% for p in g.people %}<li><a href="/people/{{ p.slug }}/">{{ p.sortName }}</a></li>{% endfor %}</ul>
     </section>
     {% endfor %}
   </div>
-  <p class="nil" hidden>No one matches that.</p>
-</div></section>
+  <p class="no-match" hidden>No one matches that.</p>
+</article>
 {% endblock %}
 
 {% block scripts %}<script src="{{ assets.js }}/listings.js" defer></script>{% endblock %}
