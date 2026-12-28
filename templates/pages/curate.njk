@@ -2,6 +2,8 @@
 
 {% block main %}
 <section class="sec lst"><div class="in curate-page">
+  {# In the left margin beside the form; hidden where the window has no margin to spare. #}
+  <img class="curate-page__art" src="{{ images.curator.src }}" srcset="{{ images.curator.srcset }}" sizes="(max-width: 1159px) 1px, (max-width: 1720px) calc(50vw - 458px), 400px" width="{{ images.curator.width }}" height="{{ images.curator.height }}" alt="A man and a woman study a page in a typewriter, a tape recorder beside them">
   <h1>Help curate a show</h1>
   <p class="intro">Do you know a radio show better than most? Tell us which one and what you can bring to it: a missing date, a voice you recognize, a picture or a recording.</p>
   <noscript><p>This form needs JavaScript to send.</p></noscript>
