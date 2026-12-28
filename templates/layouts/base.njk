@@ -30,7 +30,7 @@
   {% block head %}{% endblock %}
 
   {% for item in jsonld %}
-  <script type="application/ld+json">{{ item | dump | safe }}</script>
+  <script type="application/ld+json">{{ item | jsonLd | safe }}</script>
   {% endfor %}
 </head>
 <body class="{{ page.bodyClass }}">
