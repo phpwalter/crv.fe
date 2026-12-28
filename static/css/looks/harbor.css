@@ -1,0 +1,8 @@
+/* Painted board, harbor blue: Bold Venture. The show page itself is not on the fixed structure yet. */
+article { --bg: #0b2429; --ink: #f4ead6; --dim: #c3b79d; --line: #d8ac6266; --go: #d8ac62; --title: #f2d49a; --panel: #1a4850; --track: #ffffff26; --bbg: var(--go); --bink: #14100a; --panel-ink: var(--title); --disp: 'Painted Garamond', Georgia, serif; --body: 'Painted Garamond', Georgia, serif; --cb: 1px solid var(--go); font-size: 19px; }
+h1, section h2 { font-weight: 600; color: var(--title); }
+section h2 { font-size: 28px; letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  article { font-size: 17px; }
+  section h2, section h2 > button { font-size: 20px; letter-spacing: .06em; }
+}

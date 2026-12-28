@@ -1,0 +1,8 @@
+/* Painted board, black and gold: CBS Radio Mystery Theater. The show page itself is not on the fixed structure yet. */
+article { --bg: #060606; --ink: #ece4d4; --dim: #a89e8c; --line: #c9a36a66; --go: #c9a36a; --title: #e6c88f; --panel: #1b1814; --track: #ffffff26; --bbg: var(--go); --bink: #14100a; --panel-ink: var(--title); --disp: 'Painted Garamond', Georgia, serif; --body: 'Painted Garamond', Georgia, serif; --cb: 1px solid var(--go); font-size: 19px; }
+h1, section h2 { font-weight: 600; color: var(--title); }
+section h2 { font-size: 28px; letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  article { font-size: 17px; }
+  section h2, section h2 > button { font-size: 20px; letter-spacing: .06em; }
+}

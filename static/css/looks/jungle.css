@@ -1,0 +1,8 @@
+/* Painted board, jungle green: Adventures by Morse. The show page itself is not on the fixed structure yet. */
+article { --bg: #10261a; --ink: #f4ecd6; --dim: #bfb594; --line: #d9b25f66; --go: #d9b25f; --title: #f2d78f; --panel: #1d4429; --track: #ffffff26; --bbg: var(--go); --bink: #14100a; --panel-ink: var(--title); --disp: 'Painted Garamond', Georgia, serif; --body: 'Painted Garamond', Georgia, serif; --cb: 1px solid var(--go); font-size: 19px; }
+h1, section h2 { font-weight: 600; color: var(--title); }
+section h2 { font-size: 28px; letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  article { font-size: 17px; }
+  section h2, section h2 > button { font-size: 20px; letter-spacing: .06em; }
+}

@@ -34,9 +34,9 @@
      On the Air just above Sources, and on Adventure pages the episodes after the crew. */
   article { display: flex; flex-direction: column; reading-flow: flex-visual; }
   article > * { min-width: 0; }
-  [data-genre="adventure"] #episodes { order: 1; }
-  :is([data-genre="adventure"], [data-genre="detective"]) #on-the-air { order: 2; }
-  :is([data-genre="adventure"], [data-genre="detective"]) :is(#sources, .unrecorded, #curate, #related) { order: 3; }
+  [data-page="show"][data-genre="adventure"] #episodes { order: 1; }
+  [data-page="show"]:is([data-genre="adventure"], [data-genre="detective"]) #on-the-air { order: 2; }
+  [data-page="show"]:is([data-genre="adventure"], [data-genre="detective"]) :is(#sources, .unrecorded, #curate, #related) { order: 3; }
 
   /* One menu: a row of links on a wide screen, opened by the button on a phone. */
   @media (min-width: 761px) {
@@ -49,6 +49,7 @@
   @media (max-width: 760px) {
     #episodes li:nth-child(n+6) { display: none !important; }
     [data-folded] > :not(h2) { display: none !important; }
+    [data-clamped] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
     h2 > button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 50px; padding: 0; border: 0; background: none; text-align: left; letter-spacing: inherit; text-transform: inherit; }
     h2 > button::after { content: "\2212"; font: 400 28px/1 system-ui, sans-serif; }
     [data-folded] > h2 > button::after { content: "+"; }

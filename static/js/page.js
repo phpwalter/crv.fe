@@ -1,5 +1,5 @@
-// Pages on the fixed structure (layouts/page.njk), phones only: fold the longer sections under their headings.
-// It finds sections by id and marks them with data attributes, so it works with any look.
+// Pages on the fixed structure (layouts/page.njk), phones only: fold the longer sections under their headings
+// and shorten a long synopsis. It finds sections by id and marks them with data attributes, so it works with any look.
 (() => {
   if (!matchMedia('(max-width: 760px)').matches) return;
 
@@ -29,6 +29,18 @@
     const p = document.createElement('p');
     p.className = 'unrecorded';
     p.textContent = `Not recorded yet: ${empty.join(', ').toLowerCase()}`;
-    document.getElementById('curate').before(p);
+    document.querySelector('#curate, article > nav').before(p);
+  }
+
+  // A long synopsis shows its opening lines.
+  const synopsis = document.querySelector('.synopsis');
+  if (synopsis && synopsis.scrollHeight > 190) {
+    synopsis.toggleAttribute('data-clamped', true);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'read-more';
+    button.textContent = 'Read more';
+    button.addEventListener('click', () => { synopsis.removeAttribute('data-clamped'); button.remove(); });
+    synopsis.after(button);
   }
 })();

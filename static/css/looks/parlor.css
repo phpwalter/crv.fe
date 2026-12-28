@@ -1,0 +1,8 @@
+/* Painted board, parlor teal: The Adventures of Topper. The show page itself is not on the fixed structure yet. */
+article { --bg: #0c2726; --ink: #f3ead5; --dim: #c2b79c; --line: #d4b26a66; --go: #d4b26a; --title: #f1d99a; --panel: #1c4a48; --track: #ffffff26; --bbg: var(--go); --bink: #14100a; --panel-ink: var(--title); --disp: 'Painted Garamond', Georgia, serif; --body: 'Painted Garamond', Georgia, serif; --cb: 1px solid var(--go); font-size: 19px; }
+h1, section h2 { font-weight: 600; color: var(--title); }
+section h2 { font-size: 28px; letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  article { font-size: 17px; }
+  section h2, section h2 > button { font-size: 20px; letter-spacing: .06em; }
+}
