@@ -1,0 +1,281 @@
+/* The black and gold frame (header, genres, footer, curate banner) and the page layout that today's show looks share.
+   A look in looks/ is loaded after this one and adds its colors, lettering and frames. A look that wants nothing of
+   this can leave it out: see assetUrls() in crv.gen src/render/static.js. */
+@layer house {
+  body {
+    --gold: linear-gradient(100deg, #a8741f, #ffe6a6 30%, #d79c37 55%, #ffdf94 78%, #a8741f);
+    --play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M16 1a15 15 0 1 0 0 30 15 15 0 0 0 0-30zM12.5 9.5l10 6.5-10 6.5z'/%3E%3C/svg%3E") 50% / contain no-repeat;
+    --side: max(40px, (100% - 1320px) / 2);
+    background: #100d0b; color: #f8ecd2; font: 18px/1.45 'Josefin Sans', system-ui, sans-serif;
+  }
+  a { text-decoration: none; }
+
+  /* ---------- Header: scrolls away up to the genres, which stay ---------- */
+  body > header { position: sticky; z-index: 40; top: -78px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 78px auto; align-items: center; column-gap: 26px; padding-inline: var(--side); background: linear-gradient(#c9973a 0 0) 0 78px / 100% 2px no-repeat, #0b0908; border-bottom: 2px solid #c9973a; box-shadow: 0 5px 0 #0b0908, 0 7px 0 #c9973a; }
+  .logo img { width: auto; height: 56px; }
+  search { width: 100%; max-width: 620px; justify-self: center; }
+  search input { width: 100%; height: 48px; padding: 0 14px 0 46px; border: 0; border-radius: 0; background: #f8ecd2; color: #1a120a; }
+  search input::placeholder { color: inherit; opacity: .75; }
+  search form::before { content: ""; position: absolute; left: 16px; top: 15px; width: 19px; height: 19px; border: 2.5px solid #1a120a; border-radius: 50%; }
+  search form::after { content: ""; position: absolute; left: 30px; top: 30px; width: 8px; height: 2.5px; background: #1a120a; transform: rotate(45deg); }
+  .hits { background: #1d1712; color: #f8ecd2; box-shadow: 0 14px 44px #0008; }
+  .hits h3 { padding: 12px 16px 4px; font-size: 14px; opacity: .75; }
+  .hits a { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 46px; padding: 9px 16px; }
+  .hits :is(a:hover, .on) { background: #3a2b18; }
+  .hits small { display: block; font-size: 15px; opacity: .75; }
+  .hits p { padding: 14px 16px; }
+  .hits .can { font-weight: 700; line-height: 1.2; white-space: nowrap; color: #f0bd58; }
+  .hits .can.no { font-weight: 400; color: #bfae91; }
+  #menu ul { gap: 4px; }
+  #menu a { display: block; padding: 11px 12px; font-weight: 600; white-space: nowrap; }
+  #menu a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  #genres { grid-column: 1 / -1; min-width: 0; margin: 2px -10px 0; }
+  #genres ul { justify-content: space-between; }
+  #genres a { padding: 15px 9px 10px; font-size: 17px; font-weight: 600; }
+  #genres a:hover { color: #ffdf94; }
+  #genres [aria-current] { background: var(--gold); color: #1a120a; }
+
+  /* ---------- Footer ---------- */
+  body > footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 30px; padding: 30px var(--side); border-top: 2px solid #c9973a; background: #0b0908; }
+  body > footer nav ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  body > footer nav a { display: block; padding: 11px 0; }
+  body > footer nav a:hover { text-decoration: underline; }
+  .social { gap: 6px; }
+  .social a { color: #ffdf94; }
+
+  /* ---------- The page: colors and lettering come from the look ---------- */
+  article { container-type: inline-size; background: var(--bg); color: var(--ink); font-family: var(--body); }
+  h1, section h2 { font-family: var(--disp); font-weight: 400; }
+  h1 { font-size: clamp(46px, 5.6vw, 84px); line-height: 1; }
+  section h2 { margin-bottom: 16px; font-size: 42px; line-height: 1.05; }
+  h3 { font-size: inherit; }
+  small { font-size: 15px; }
+
+  /* ---------- Opening: picture, name, a few words, what can be heard ---------- */
+  article > header {
+    --art: min(1320px, 100cqi - 80px); --frame: 0px; --foot: var(--frame); --gap: 30px;
+    position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); grid-template-rows: auto 1fr auto auto 1fr; column-gap: 60px; padding: 36px var(--side) 44px;
+  }
+  article > header > * { position: relative; }
+  figure { grid-area: 1 / 1 / 2 / -1; justify-self: center; width: var(--art); margin-bottom: var(--gap); }
+  figure img { width: 100%; }
+  .scene img { aspect-ratio: 2.75; object-fit: cover; object-position: 0 40%; }
+  .kind, .lead { grid-column: 1; }
+  .kind { grid-row: 3; display: flex; gap: 18px; margin: 10px 0; font-size: 20px; line-height: 1.42; font-weight: 700; }
+  .kind > * { padding: 6px 0; }
+  .kind a { text-decoration: underline; text-underline-offset: 4px; }
+  .lead { grid-row: 4; max-width: 34em; font-size: 20px; line-height: 1.42; }
+  .listen { grid-area: 2 / 2 / -1; align-self: center; padding: 22px; font-size: 19px; }
+  .listen > * + .stock { margin-top: 14px; }
+  .listen > * + .note { margin-top: 10px; }
+  /* A banner is painted with the show's name, so the heading is for screen readers. */
+  .banner + h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* A genre scene has room for the name on its right. data-lettering: larger for shorter names. */
+  @media (min-width: 761px) {
+    .scene + h1 {
+      --wide: calc(var(--art) - 2 * var(--frame)); --up: 9%; --in: 4%;
+      grid-area: 1 / 1 / 2 / -1; place-self: end center; z-index: 1; width: var(--wide); padding: 0 var(--in) 0 calc(44% - var(--in));
+      margin-bottom: calc(var(--gap) + var(--foot) + var(--rise, .033) * var(--wide)); text-align: right; line-height: .95; color: var(--sc, #fff); text-shadow: 0 3px 20px #000, 0 0 5px #000;
+      font-size: calc(var(--wide) * var(--letters));
+    }
+    [data-lettering="20"] { --letters: .124; }
+    [data-lettering="16"] { --letters: .099; }
+    [data-lettering="13"] { --letters: .081; }
+    [data-lettering="11"] { --letters: .068; }
+    [data-lettering="9"] { --letters: .056; }
+  }
+
+  /* ---------- Buttons and what can be heard ---------- */
+  .action, #episodes .all a { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; background: var(--bbg); color: var(--bink); font-size: 19px; font-weight: 700; }
+  :is(.action, #episodes .all a):hover { filter: brightness(1.1); }
+  .listen .action { width: 100%; }
+  .listen .action::before { content: ""; width: 32px; height: 32px; background: currentColor; mask: var(--play); }
+  .stock { --fill: var(--go); display: block; font-weight: 700; line-height: 1.2; color: var(--go); }
+  .stock[data-audio="none"] { font-weight: 400; color: var(--dim); }
+  .stock[data-audio="play"] b::before { content: ""; display: inline-block; width: 20px; height: 20px; margin-right: 7px; vertical-align: -4px; background: currentColor; mask: var(--play); }
+  meter { margin-top: 5px; border-radius: 3px; overflow: hidden; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 34px var(--side) 10px; }
+  section a, .all a { text-decoration: underline; text-underline-offset: 4px; }
+  .all { margin-top: 12px; font-weight: 700; }
+  .all a { display: inline-block; padding: 9px 0; }
+  .none, .credit, #most-played small { color: var(--dim); }
+
+  body:not([data-genre="adventure"]) #episodes { padding-block: 58px; }
+  #episodes h2 { margin-bottom: 24px; }
+  #episodes ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; }
+  #episodes li { border-top: 1px solid var(--line); }
+  #episodes li a { display: grid; grid-template-columns: 2.6em minmax(0, 1fr) auto; align-content: center; column-gap: 10px; min-height: 62px; padding: 6px 0; text-decoration: none; }
+  #episodes li a:hover cite { text-decoration: underline; }
+  #episodes .number { grid-area: 1 / 1 / 3; align-self: center; }
+  #episodes cite { grid-area: 1 / 2 / 3; align-self: center; font-weight: 700; line-height: 1.2; }
+  #episodes a:has(.serial) cite { grid-row: 1; align-self: end; }
+  #episodes .serial { grid-area: 2 / 2; }
+  #episodes time { grid-area: 1 / 3 / 3; align-self: center; text-align: right; }
+  #episodes a:has(small) time { grid-row: 1; }
+  #episodes small { grid-area: 2 / 3; text-align: right; }
+  #episodes :is(.number, .serial, time, small) { font-size: 15px; color: var(--dim); }
+  #episodes [data-audio="none"] cite { font-weight: 400; color: var(--dim); }
+  #episodes [data-audio="play"] a { position: relative; padding-left: 46px; }
+  #episodes [data-audio="play"] a::before { content: ""; position: absolute; left: 0; top: calc(50% - 17px); width: 34px; height: 34px; background: var(--go); mask: var(--play); }
+  #episodes .all { margin-top: 26px; }
+  #episodes .all a { padding: 0 26px; text-decoration: none; }
+
+  #most-played li, #on-the-air li { padding: 9px 0; border-top: 1px solid var(--line); }
+  :is([data-genre="adventure"], [data-genre="detective"]) :is(#most-played, #on-the-air) li { padding: 6px 0; border-top: 0; }
+  #most-played li { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto auto; gap: 14px; align-items: baseline; }
+  #most-played .number { font-family: var(--disp); font-size: 26px; }
+  #most-played cite a { display: inline-block; padding: 5px 0; }
+  #most-played small { font-size: inherit; }
+
+  #about dl { display: flex; flex-wrap: wrap; gap: 14px 44px; margin-bottom: 22px; }
+  #about dt { font-size: 15px; color: var(--dim); }
+  #about dd { font-weight: 700; }
+  #about p { max-width: 46em; margin-bottom: 14px; }
+
+  .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 40px; }
+  .people li { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 14px; line-height: 1.3; }
+  .people li > * { grid-column: 2; }
+  .people li > img { grid-area: 1 / 1 / -1; align-self: center; width: 84px; height: 100px; object-fit: cover; object-position: 50% 20%; border: var(--cb); }
+  .people h3 { grid-row: 2; }
+  .people h3 + p { grid-row: 3; }
+  .people p + p { grid-row: 4; }
+  .people p { color: var(--dim); }
+  /* The photo is part of the name's link. */
+  .people:not(#characters *) h3 a::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 84px; }
+
+  #characters, #related { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  #characters .people, #related .shows { grid-column: 1 / -1; }
+  #characters .all, #related .all { grid-area: 1 / 2; margin: 0 0 16px; }
+  #characters .people { gap: 24px 40px; }
+  #characters li { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: none; align-content: start; column-gap: 12px; line-height: inherit; }
+  #characters li > * { grid-area: auto / 1 / auto / -1; }
+  #characters li > img { grid-area: 1 / 1; width: 56px; height: 56px; border: 0; border-radius: 50%; }
+  #characters h3 { grid-row: 1; align-self: center; }
+  #characters img + h3 { grid-column: 2; }
+  #characters p { margin-top: 6px; color: inherit; }
+  #characters .credit { margin-top: 0; color: var(--dim); }
+
+  #sources { font-size: 16px; }
+  #sources h2 { margin-bottom: 10px; }
+  #sources li { padding: 4px 0; overflow-wrap: anywhere; }
+
+  /* ---------- Help curate this show ---------- */
+  #curate { margin-top: 58px; padding: 34px var(--side); background: #0b0908; }
+  #curate a { --notch: polygon(24px 0, calc(100% - 24px) 0, calc(100% - 24px) 8px, calc(100% - 12px) 8px, calc(100% - 12px) 16px, 100% 16px, 100% calc(100% - 16px), calc(100% - 12px) calc(100% - 16px), calc(100% - 12px) calc(100% - 8px), calc(100% - 24px) calc(100% - 8px), calc(100% - 24px) 100%, 24px 100%, 24px calc(100% - 8px), 12px calc(100% - 8px), 12px calc(100% - 16px), 0 calc(100% - 16px), 0 16px, 12px 16px, 12px 8px, 24px 8px);
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: 34px; min-height: 176px; padding: 29px 51px 29px 287px; background: var(--gold); clip-path: var(--notch); color: #f8ecd2; font: 400 19px/1.35 'Josefin Sans', system-ui, sans-serif; }
+  #curate a::before { content: ""; position: absolute; inset: 3px; background: linear-gradient(90deg, #100d0bcc, #100d0b 45%, #100d0bcc), repeating-conic-gradient(from -90deg at 50% 100%, #3a2a15 0 4deg, #100d0b 4deg 8deg); clip-path: var(--notch); }
+  #curate img { position: absolute; left: 3px; top: 3px; width: 250px; height: calc(100% - 6px); object-fit: cover; object-position: 50% 28%; border-right: 3px solid #d79c37; clip-path: polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 24px calc(100% - 8px), 12px calc(100% - 8px), 12px calc(100% - 16px), 0 calc(100% - 16px), 0 16px, 12px 16px, 12px 8px, 24px 8px); }
+  #curate :is(h2, p, .action) { position: relative; }
+  #curate h2 { margin-bottom: 6px; font-size: 34px; line-height: 1.05; text-transform: uppercase; letter-spacing: .04em; color: #ffdf94; }
+  #curate p { grid-column: 1; }
+  #curate .action { grid-area: 1 / 2 / 3; align-self: center; min-height: 52px; padding: 3px 26px 0; background: #f0bd58; color: #1a120a; font-size: 18px; line-height: 1; text-transform: uppercase; letter-spacing: .04em; }
+  #curate a:hover .action { filter: brightness(1.12); }
+  #curate a:focus-visible { outline: 0; }
+  #curate a:focus-visible .action { outline: 3px solid #fff; outline-offset: -6px; }
+
+  /* ---------- More in the genre: the art carries each show's name ---------- */
+  #related { padding-block: 58px; }
+  #related h2 { margin-bottom: 24px; align-self: end; }
+  .shows { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 20px; }
+  .shows a { position: relative; display: block; text-decoration: none; }
+  .shows img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; transform: scale(1.05); clip-path: inset(2.38% round var(--corner, 0)); transition: transform .25s, clip-path .25s; }
+  .shows a::after { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 5 / 4; border: var(--cb); border-radius: var(--corner, 0); }
+  .shows a:hover img { transform: scale(1.09); clip-path: inset(4.13% round var(--corner, 0)); filter: brightness(1.12); }
+  .shows .stock { margin-top: 11px; }
+
+  @media (max-width: 1100px) {
+    #episodes ol { grid-template-columns: minmax(0, 1fr); }
+    .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shows { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1000px) {
+    #curate a { grid-template-columns: minmax(0, 1fr); }
+    #curate .action { grid-area: auto; justify-self: start; margin-top: 16px; }
+  }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 760px) {
+    body { --side: 16px; padding-bottom: calc(46px + env(safe-area-inset-bottom)); }
+    body > header { top: -105px; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 44px 44px auto; row-gap: 4px; column-gap: 6px; padding-top: 5px; background-position: 0 105px; }
+    .logo img { height: 32px; }
+    search { grid-area: 2 / 1 / 3 / -1; max-width: none; }
+    search input { height: 44px; }
+    search form::before { top: 13px; }
+    search form::after { top: 28px; }
+    .hits .can { font-size: 15px; }
+    button.menu { grid-area: 1 / 2; position: relative; width: 44px; height: 44px; margin-right: -8px; padding: 0; border: 0; background: none; font-size: 0; color: #ffdf94; }
+    button.menu::before, button.menu::after { content: ""; position: absolute; left: 10px; top: 21px; width: 24px; height: 3px; background: currentColor; }
+    button.menu::before { box-shadow: 0 -8px, 0 8px; }
+    button.menu:has(+ :popover-open)::before { box-shadow: none; transform: rotate(45deg); }
+    button.menu:has(+ :popover-open)::after { transform: rotate(-45deg); }
+    #menu { position: absolute; inset: 50px 16px auto auto; min-width: 190px; margin: 0; padding: 0; border: 2px solid #c9973a; background: #1d1712; color: #f8ecd2; box-shadow: 0 14px 40px #000c; }
+    #menu a { padding: 14px 18px 11px; font-size: 17px; font-weight: 600; }
+    #menu li + li { border-top: 1px solid #c9973a55; }
+    #menu ul:not(.more) { font-weight: 700; color: #ffdf94; }
+    #menu .more { border-top: 2px solid #c9973a; }
+    #genres { margin: 6px -16px 0; }
+    #genres ul { justify-content: start; padding: 0 50px 0 6px; mask: linear-gradient(90deg, #000 86%, #0000); }
+    #genres a { padding: 12px 9px 8px; font-size: 16px; }
+    #genres a:not([aria-current]) { color: #ffdf94; }
+
+    body > footer { position: fixed; z-index: 30; inset: auto 0 0; flex-wrap: nowrap; gap: 8px; min-height: 46px; padding: 0 16px env(safe-area-inset-bottom); }
+    body > footer nav { display: none; }
+    body > footer p { font-size: 12px; line-height: 1.25; text-align: right; text-wrap: balance; }
+    .social { gap: 0; margin-left: -10px; }
+    .social a { width: 40px; }
+    .social svg { width: 21px; height: 21px; }
+
+    article > header { --art: calc(100cqi - 28px); --gap: 12px; display: flex; flex-direction: column; padding-block: 10px 14px; }
+    figure { align-self: center; }
+    .scene img { aspect-ratio: 2.3; }
+    h1 { font-size: 38px; }
+    .kind { margin: 0 0 4px; font-size: 16px; line-height: 1.38; }
+    .kind > * { padding: 9px 0; }
+    .lead { font-size: 16px; line-height: 1.38; }
+    .listen { align-self: stretch; margin-top: 10px; padding: 11px 14px; font-size: 16px; }
+    .listen > * + .note { margin-top: 6px; }
+    .listen .stock { font-size: 15px; }
+
+    section { padding-block: 14px 4px; }
+    section h2 { margin-bottom: 6px; font-size: 28px; }
+    section h2 > button { font-size: 24px; }
+    #sources { margin-inline: var(--side); padding: 0 0 16px; border-top: 1px solid var(--line); }
+    #sources h2 { margin-bottom: 0; }
+    #episodes h2:has(button) { margin-bottom: 6px; }
+    #sources[data-folded] { padding-bottom: 0; }
+    .unrecorded { margin: 0 var(--side); padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--dim); }
+    body:not([data-genre="adventure"]) #episodes, #related { padding-block: 20px; }
+    :is(#episodes, #related) h2:not(:has(button)) { margin-bottom: 14px; }
+
+    #episodes li a { grid-template-columns: minmax(0, 1fr) auto; min-height: 52px; padding: 4px 0; }
+    #episodes li .number, #episodes li .plays { display: none; }
+    #episodes cite { grid-column: 1; font-size: 16px; }
+    #episodes .serial { grid-column: 1; }
+    #episodes :is(time, small) { grid-column: 2; }
+    #episodes :is(.serial, time, small) { font-size: 14px; }
+    #episodes .all { margin-top: 12px; }
+    #episodes .all a { width: 100%; min-height: 46px; font-size: 16px; }
+    #most-played li { grid-template-columns: 1.6em minmax(0, 1fr) auto; gap: 0 10px; }
+    #most-played cite { grid-column: 2 / 4; }
+    #most-played small { grid-column: 2; }
+    #about dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+    .people { grid-template-columns: minmax(0, 1fr); }
+    #characters { display: block; }
+    #characters .all { margin: 12px 0 0; }
+
+    #curate { margin-top: 20px; padding-block: 18px; }
+    #curate a { min-height: 0; padding: 21px 23px 21px 139px; font-size: 16px; }
+    #curate img { width: 120px; object-position: 24% 50%; border-width: 2px; }
+    #curate h2 { margin-bottom: 3px; font-size: 21px; }
+    #curate .action { justify-self: stretch; min-height: 46px; margin-top: 12px; font-size: 16px; }
+
+    #related .all { margin-bottom: 14px; font-size: 16px; }
+    .shows { display: flex; gap: 10px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+    .shows li { flex: 0 0 128px; }
+    .shows .stock { font-size: 14px; }
+    .shows .stock span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .shows meter { height: 4px; margin-top: 3px; }
+  }
+}

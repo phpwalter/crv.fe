@@ -1,0 +1,56 @@
+/* Pages on the fixed structure (layouts/page.njk): how a page behaves, whatever it looks like.
+   Loaded before the look. Everything is in a layer, so any rule in a look wins without extra weight.
+   The few things a look must not undo (folding, hiding) are !important, which a layer keeps even against a look. */
+@layer base {
+  *, ::before, ::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body, h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+  body { overflow-x: clip; }
+  ul, ol { list-style: none; }
+  img, svg { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  cite { font-style: inherit; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #4aa3ff; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .skip:not(:focus), label[for="q"], .plays-here { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .skip:focus { position: absolute; z-index: 60; left: 10px; top: 10px; padding: 12px 18px; background: #f8ecd2; color: #1a120a; }
+  .social { display: flex; }
+  .social a { display: grid; place-items: center; width: 44px; height: 44px; }
+  .social svg { width: 24px; height: 24px; fill: currentColor; }
+  search form { position: relative; }
+  .hits { position: absolute; z-index: 40; inset: calc(100% + 6px) 0 auto; max-height: 70vh; overflow: auto; background: #fff; color: #000; }
+  #genres ul { display: flex; overflow-x: auto; scrollbar-width: none; }
+  #genres a { display: block; white-space: nowrap; }
+  meter { appearance: none; display: block; width: 100%; height: 5px; border: 0; background: var(--track, #8886); }
+  meter::-webkit-meter-inner-element { display: block; height: 100%; }
+  meter::-webkit-meter-bar { display: block; height: 100%; border: 0; border-radius: 0; background: var(--track, #8886); }
+  meter::-webkit-meter-optimum-value { height: 100%; background: var(--fill, currentColor); }
+  meter::-moz-meter-bar { background: var(--fill, currentColor); }
+  section { scroll-margin-top: 62px; }
+
+  /* The HTML order is the same on every show; two genres show whole sections elsewhere (Walter, 2026-12-28):
+     On the Air just above Sources, and on Adventure pages the episodes after the crew. */
+  article { display: flex; flex-direction: column; reading-flow: flex-visual; }
+  article > * { min-width: 0; }
+  [data-genre="adventure"] #episodes { order: 1; }
+  :is([data-genre="adventure"], [data-genre="detective"]) #on-the-air { order: 2; }
+  :is([data-genre="adventure"], [data-genre="detective"]) :is(#sources, .unrecorded, #curate, #related) { order: 3; }
+
+  /* One menu: a row of links on a wide screen, opened by the button on a phone. */
+  @media (min-width: 761px) {
+    button.menu, #menu .more { display: none !important; }
+    #menu { display: block; position: static; margin: 0; border: 0; padding: 0; background: none; color: inherit; overflow: visible; }
+    #menu ul { display: flex; }
+  }
+
+  /* Phones: js/page.js folds the long sections under their headings. */
+  @media (max-width: 760px) {
+    #episodes li:nth-child(n+6) { display: none !important; }
+    [data-folded] > :not(h2) { display: none !important; }
+    h2 > button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 50px; padding: 0; border: 0; background: none; text-align: left; letter-spacing: inherit; text-transform: inherit; }
+    h2 > button::after { content: "\2212"; font: 400 28px/1 system-ui, sans-serif; }
+    [data-folded] > h2 > button::after { content: "+"; }
+  }
+}

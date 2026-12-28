@@ -1,89 +1,120 @@
-{% extends "layouts/deco.njk" %}
-{% from "partials/cards.njk" import showCard, stockLine, playIcon %}
-{% from "partials/episode-rows.njk" import episodeRows %}
-{% from "partials/most-played.njk" import mostPlayedStrip %}
-{% from "partials/show-sections.njk" import sections, onAir, sourceList %}
-{% from "partials/characters.njk" import mainCharacters %}
+{% extends "layouts/page.njk" %}
+{% from "partials/show-parts.njk" import stock, episode, topEpisode, character, people %}
 
-{# Every look keeps the same order and controls; `look` only changes colors, lettering and frames (deco.css). #}
-{# Adventure and Detective pages (Walter, 2026-12-28): On the Air sits just above Sources, and it and Most played have no lines. #}
-{% set plain = genre and genre.slug in ['adventure', 'detective'] %}
-{# Adventure pages keep Bold Venture's order: the episodes come after the crew. #}
-{% set late = genre and genre.slug == 'adventure' %}
+{# Every show has these sections in this order. Where a genre shows them in another order
+   (Adventure and Detective, Walter, 2026-12-28), base.css moves them by data-genre. #}
+
+{% block facts %}data-page="show" data-show="{{ show.slug }}" data-genre="{{ genre.slug if genre }}"{% endblock %}
 
 {% block main %}
-<article class="lk lk-{{ look }}{% if plain %} plain{% endif %}">
-  <header class="sh{% if show.banner %} named{% endif %}">
-    <div class="art1">
-      {% if show.banner %}
-      <picture>
-        <img class="wide" src="{{ show.banner.src }}" srcset="{{ show.banner.srcset }}" sizes="{{ show.banner.sizes }}" width="{{ show.banner.width }}" height="{{ show.banner.height }}" alt="" fetchpriority="high">
-      </picture>
-      {% elif show.scene %}
-      <div class="wide scene"><img src="{{ show.scene.src }}" srcset="{{ show.scene.srcset }}" sizes="100vw" width="{{ show.scene.width }}" height="{{ show.scene.height }}" alt="" fetchpriority="high"><b aria-hidden="true" style="--f:{{ show.title | coverSize(0.62) }}cqi">{{ show.title }}</b></div>
+<article>
+  <header>
+    {% if show.banner %}
+    <figure class="banner"><img src="{{ show.banner.src }}" srcset="{{ show.banner.srcset }}" sizes="{{ show.banner.sizes }}" width="{{ show.banner.width }}" height="{{ show.banner.height }}" alt="" fetchpriority="high"></figure>
+    {% elif show.scene %}
+    <figure class="scene"><img src="{{ show.scene.src }}" srcset="{{ show.scene.srcset }}" sizes="100vw" width="{{ show.scene.width }}" height="{{ show.scene.height }}" alt="" fetchpriority="high"></figure>
+    {% endif %}
+    <h1 data-lettering="{{ show.title | coverSize }}">{{ show.title }}</h1>
+    <p class="kind">{% if genre %}<a href="/genre/{{ genre.slug }}/">{{ genre.name }}</a>{% endif %}{% if show.years and not show.banner %} <span>{{ show.years }}</span>{% endif %}</p>
+    {% if show.lead %}<p class="lead">{{ show.lead }}</p>{% endif %}
+    <div class="listen">
+      {% if listen %}<a class="action" href="{{ listen.href }}">Play an episode</a>{% endif %}
+      {% if show.stock.kind != 'none' %}
+      {{ stock(show.stock) }}
+      {% if not listen %}<p class="note">These recordings can’t be played here yet.</p>{% endif %}
+      {% else %}
+      <p class="note"><b>No audio yet.</b> {% if episodes.length %}We have the list of episodes, but no recordings.{% else %}We have the history of this show, but no episode list or recordings.{% endif %}</p>
       {% endif %}
-    </div>
-    <div class="in">
-      <div class="say">
-        <h1>{{ show.title }}</h1>
-        <p class="meta">{% if genre %}<a href="/genre/{{ genre.slug }}/">{{ genre.name }}</a>{% endif %}{% if show.years and not show.banner %}<span>{{ show.years }}</span>{% endif %}</p>
-        {% if show.lead %}<p>{{ show.lead }}</p>{% endif %}
-      </div>
-      <div class="act">
-        {% if listen %}<a class="btn" href="{{ listen.href }}">{{ playIcon() }}<span>Play an episode</span></a>{% endif %}
-        {% if show.stock.kind != 'none' %}
-        <p class="cnt">{{ stockLine(show.stock) }}</p>
-        {% if not listen %}<p class="na">These recordings can’t be played here yet.</p>{% endif %}
-        {% else %}
-        <p class="na"><b>No audio yet.</b> {% if episodes.length %}We have the list of episodes, but no recordings.{% else %}We have the history of this show, but no episode list or recordings.{% endif %}</p>
-        {% endif %}
-      </div>
     </div>
   </header>
 
-  {% if episodes.length and not late %}
-  <section class="sec" aria-labelledby="episodes-title"><div class="in">
-    <div class="hd"><h2 id="episodes-title">Episodes</h2><a href="{{ allEpisodes.href }}">{% if episodes.length == 1 %}See the episode{% else %}See all {{ allEpisodes.count }}{% endif %}</a></div>
-    <ol class="eps">{{ episodeRows(episodesPreview) }}</ol>
-    {% if episodes.length > episodesPreview.length %}<a class="btn mo" href="{{ allEpisodes.href }}">See all {{ allEpisodes.count }} episodes</a>{% endif %}
-  </div></section>
+  {% if episodes.length %}
+  <section id="episodes" aria-labelledby="episodes-title">
+    <h2 id="episodes-title">Episodes</h2>
+    <ol>
+      {% for e in episodesPreview %}{{ episode(e) }}{% endfor %}
+    </ol>
+    <p class="all"><a href="{{ allEpisodes.href }}">{% if episodes.length == 1 %}See the episode{% else %}See all {{ allEpisodes.count }} episodes{% endif %}</a></p>
+  </section>
+
+  <section id="most-played" aria-labelledby="most-played-title">
+    <h2 id="most-played-title">Most played</h2>
+    {% if mostPlayed.length %}
+    <ol>
+      {% for m in mostPlayed %}{{ topEpisode(m) }}{% endfor %}
+    </ol>
+    {% else %}
+    <p class="none">Not enough plays yet to rank this show's episodes.</p>
+    {% endif %}
+  </section>
   {% endif %}
 
-  <div class="sec more"><div class="in">
-    {% if episodes.length %}{{ mostPlayedStrip(mostPlayed) }}{% endif %}
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About the show</h2>
+    <dl>
+      {% for f in show.facts %}
+      <div><dt>{{ f.label }}</dt>{% if f.lines %}{% for ln in f.lines %}<dd>{{ ln.label }}: {{ ln.value }}</dd>{% endfor %}{% elif f.href %}<dd><a href="{{ f.href }}">{{ f.value }}</a></dd>{% else %}<dd>{{ f.value }}</dd>{% endif %}</div>
+      {% endfor %}
+    </dl>
+    {% for para in show.paragraphs %}
+    <p>{{ para }}</p>
+    {% endfor %}
+    {% if show.alternateTitles.length %}<p><b>Also known as</b> {{ show.alternateTitles | join(' · ') }}</p>{% endif %}
+  </section>
 
-    <section class="shelf" aria-labelledby="about-title">
-      <div class="shelf__head"><h2 id="about-title">About the show</h2></div>
-      <dl class="facts">
-        {% for f in show.facts %}
-        <div class="facts__row"><dt>{{ f.label }}</dt><dd>{% if f.lines %}{% for ln in f.lines %}<span class="facts__line">{{ ln.label }}: {{ ln.value }}</span>{% endfor %}{% elif f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}</dd></div>
-        {% endfor %}
-      </dl>
-      {% for para in show.paragraphs %}<p class="para">{{ para }}</p>{% endfor %}
-      {% if show.alternateTitles.length %}<p class="para"><b>Also known as</b> {{ show.alternateTitles | join(' · ') }}</p>{% endif %}
-    </section>
+  {% if mainChars and mainChars.main.length %}
+  <section id="characters" aria-labelledby="characters-title">
+    <h2 id="characters-title">Main Characters</h2>
+    <ul class="people">
+      {% for c in mainChars.main %}{{ character(c) }}{% endfor %}
+    </ul>
+    {% if mainChars.href %}<p class="all"><a href="{{ mainChars.href }}">All {{ mainChars.total }} characters →</a></p>{% endif %}
+  </section>
+  {% endif %}
 
-    {{ mainCharacters(mainChars) }}
-    {% if not plain %}{{ onAir(show) }}{% endif %}
-    {{ sections(show, cast, linked) }}
-    {% if episodes.length and late %}
-    <section class="shelf" aria-labelledby="episodes-title">
-      <div class="shelf__head"><h2 id="episodes-title">Episodes</h2><a class="shelf__more" href="{{ allEpisodes.href }}">{% if episodes.length == 1 %}See the episode{% else %}See all {{ allEpisodes.count }}{% endif %}</a></div>
-      <ol class="eps">{{ episodeRows(episodesPreview) }}</ol>
-      {% if episodes.length > episodesPreview.length %}<a class="btn mo" href="{{ allEpisodes.href }}">See all {{ allEpisodes.count }} episodes</a>{% endif %}
-    </section>
-    {% endif %}
-    {% if plain %}{{ onAir(show) }}{% endif %}
-    {{ sourceList(show) }}
-  </div></div>
+  {% if show.runs.length %}
+  <section id="on-the-air" aria-labelledby="on-the-air-title">
+    <h2 id="on-the-air-title">On the Air</h2>
+    <ul>
+      {% for run in show.runs %}
+      <li>{{ run }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
-  {% include "partials/curate-banner.njk" %}
+  {{ people('cast', 'Cast', cast.featured, cast.full, 'Full cast', linked) }}
+  {{ people('writers', 'Writers', cast.writers.featured, cast.writers.full, 'All writers', linked) }}
+  {{ people('crew', 'Crew', cast.crew.featured, cast.crew.full, 'Full crew', linked) }}
+
+  {% if show.sources.length %}
+  <section id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <ul>
+      {% for s in show.sources %}
+      <li>{% if s.url %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.source or s.url }}</a>{% else %}{{ s.source }}{% endif %}{% if s.notes %} <span>{{ s.notes }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <aside id="curate" aria-labelledby="curate-title"><a href="/curate/?show={{ show.slug }}">
+    <img src="{{ images.curator.src }}" srcset="{{ images.curator.srcset }}" sizes="(max-width: 760px) 120px, 250px" width="{{ images.curator.width }}" height="{{ images.curator.height }}" alt="" loading="lazy" decoding="async">
+    <h2 id="curate-title">Help curate this show</h2>
+    <p>Know {{ show.title }} well? Help us with its dates, its cast, its pictures or its recordings.</p>
+    <span class="action">Offer to help</span>
+  </a></aside>
 
   {% if related.length %}
-  <section class="sec rp" aria-labelledby="related-title"><div class="in">
-    <div class="hd"><h2 id="related-title">More in {{ genre.name }}</h2><a href="/genre/{{ genre.slug }}/">See all</a></div>
-    <ul class="cards">{% for s in related %}{{ showCard(s) }}{% endfor %}</ul>
-  </div></section>
+  <section id="related" aria-labelledby="related-title">
+    <h2 id="related-title">More in {{ genre.name }}</h2>
+    <ul class="shows">
+      {% for s in related %}
+      <li><a href="/shows/{{ s.slug }}/"><img src="{{ s.img.src }}" srcset="{{ s.img.srcset }}" sizes="(max-width: 760px) 46vw, (max-width: 1100px) 23vw, 220px" width="{{ s.img.width }}" height="{{ s.img.height }}" alt="{{ s.alt }}" loading="lazy" decoding="async">{{ stock(s.stock, 'span') }}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="all"><a href="/genre/{{ genre.slug }}/">See all</a></p>
+  </section>
   {% endif %}
 </article>
 {% endblock %}

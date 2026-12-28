@@ -1,0 +1,13 @@
+/* Theater program: Drama, Soaps and every genre without a look of its own. */
+article { --bg: #fbf0d9; --ink: #2a0d0c; --dim: #6d4b3c; --line: #b8741d66; --go: #9a1518; --track: #b8741d44; --bbg: #8c1416; --bink: #fff3d2; --disp: 'Limelight', Georgia, serif; --body: 'EB Garamond', Georgia, serif; --cb: 4px solid #c98a2b; font-size: 20px; }
+article > header { --frame: 12px; background: linear-gradient(90deg, #4a0709, #0000 14%, #0000 86%, #4a0709), repeating-linear-gradient(90deg, #4a0709 0, #8c1416 34px, #a11c1c 52px, #7a1012 70px, #4a0709 104px); color: #fff3d2; }
+figure { padding: var(--frame); background: linear-gradient(135deg, #b8741d, #fbe7b5 28%, #c98a2b 52%, #f4cf7e 76%, #a2611a); box-shadow: 0 20px 44px #1a0203cc; }
+.lead, .kind { text-shadow: 0 1px 6px #2b0405; }
+.listen { border: 2px solid #c98a2b; background: #fbf0d9; color: #2a0d0c; }
+@media (min-width: 761px) {
+  .lead, .kind { font-size: 23px; }
+}
+@media (max-width: 760px) {
+  article > header { --frame: 7px; }
+  .scene + h1 { color: #ffe2a0; }
+}

@@ -1,8 +1,8 @@
 // Search: suggestions under the header's search box, and the results on /search/.
 // The index (/assets/search.json, made by crv.gen) loads the first time someone uses the box.
 (() => {
-  const form = document.querySelector('.find');
-  const input = form.querySelector('input');
+  const input = document.getElementById('q');
+  const form = input.form;
   const hits = form.querySelector('.hits');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2019.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();

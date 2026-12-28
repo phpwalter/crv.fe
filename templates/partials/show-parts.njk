@@ -1,0 +1,62 @@
+{# The parts of a show page on the fixed structure (layouts/page.njk). Every section is <section id> with an h2,
+   its list, and p.all for the link to the whole of it. #}
+{% from "partials/characters.njk" import castCharacters, playedByLine %}
+
+{# "153 of 441 in collection" with how much of the show that is, or "No audio yet". #}
+{% macro stock(st, tag = 'p') %}
+<{{ tag }} class="stock" data-audio="{{ st.kind }}">{% if st.kind == 'none' %}{{ st.label }}{% else %}<b>{{ st.label | replace(' in collection', '') | replace(' to play', '') }}</b> <span>{{ 'to play' if st.kind == 'play' else 'in collection' }}</span><meter max="100" value="{{ st.percent }}" aria-hidden="true"></meter>{% endif %}</{{ tag }}>
+{% endmacro %}
+
+{% macro episode(e) %}
+<li data-audio="{{ 'play' if e.listen else ('have' if e.on_hand else 'none') }}"><a href="{{ e.href }}">
+  {% if e.listen %}<span class="plays-here">Plays here.</span>{% endif %}
+  <span class="number">{{ e.episode_number or '' }}</span>
+  <cite>{{ e.title or 'Untitled' }}</cite>
+  {% if e.arc_title and not e.partInTitle %}<span class="serial">{{ e.arc_title }}{% if e.arc_part %}, part {{ e.arc_part }}{% endif %}</span>{% endif %}
+  {% if e.date %}<time datetime="{{ e.datetime }}">{{ e.date }}</time>{% endif %}
+  {% if e.status or e.plays %}<small>{% if e.status %}<span class="status">{{ e.status }}</span>{% endif %}{% if e.plays %}<span class="plays">{{ ', ' if e.status }}{{ e.plays }} plays</span>{% endif %}</small>{% endif %}
+</a></li>
+{% endmacro %}
+
+{% macro topEpisode(m) %}
+<li>
+  <span class="number">{{ m.rank }}</span>
+  <cite>{% if m.href %}<a href="{{ m.href }}">{{ m.title }}</a>{% else %}{{ m.title }}{% endif %}</cite>
+  <small>{% if m.number %}No. {{ m.number }}{% endif %}{% if m.number and m.year %} · {% endif %}{{ m.year or '' }}</small>
+  <span class="plays">{{ m.plays }}</span>
+</li>
+{% endmacro %}
+
+{% macro character(c) %}
+<li>
+  {% if c.portrait %}<img src="{{ c.portrait.small.src }}" srcset="{{ c.portrait.small.srcset }}" sizes="56px" width="56" height="56" alt="" loading="lazy" decoding="async">{% endif %}
+  <h3>{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</h3>
+  {% if c.text %}<p>{{ c.text }}</p>{% endif %}
+  {% set line = playedByLine(c) | trim %}
+  {% if line %}<p class="credit">{{ line | safe }}</p>{% endif %}
+</li>
+{% endmacro %}
+
+{% macro person(p, linked) %}
+<li>
+  {% if p.thumb %}<img src="{{ p.thumb.src }}" srcset="{{ p.thumb.srcset }}" sizes="{{ p.thumb.sizes }}" width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="{{ '' if p.thumb.placeholder else p.name }}" loading="lazy" decoding="async">{% endif %}
+  <h3>{% if linked.people %}<a href="/people/{{ p.slug }}/">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+  {% if p.as.length %}<p>as {{ castCharacters(p.as, p.asMore) }}</p>{% elif p.role.code != 'actor' %}<p>{{ p.role.name }}</p>{% endif %}
+  {% if p.line %}<p class="credit">{{ p.line }}</p>{% endif %}
+</li>
+{% endmacro %}
+
+{# Cast, writers and crew: up to six each, always shown, with a link to the full list. #}
+{% macro people(id, title, featured, full, fullLabel, linked) %}
+<section id="{{ id }}" aria-labelledby="{{ id }}-title">
+  <h2 id="{{ id }}-title">{{ title }}</h2>
+  {% if featured.length %}
+  <ul class="people">
+    {% for p in featured %}{{ person(p, linked) }}{% endfor %}
+  </ul>
+  {% else %}
+  <p class="none">None recorded yet.</p>
+  {% endif %}
+  {% if full %}<p class="all"><a href="{{ full.href }}">{{ fullLabel }} ({{ full.count }}) →</a></p>{% endif %}
+</section>
+{% endmacro %}
