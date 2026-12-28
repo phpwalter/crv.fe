@@ -1,20 +1,25 @@
-{% extends "layouts/deco.njk" %}
-{% from "partials/episode-rows.njk" import episodeRows %}
+{% extends "layouts/page.njk" %}
+{% from "partials/show-parts.njk" import episode %}
 
 {# /shows/<slug>/episodes/: every episode of one show, in the show's own look. #}
+{% block facts %}data-page="episodes" data-show="{{ show.slug }}"{% endblock %}
+
 {% block main %}
-<article class="lk lk-{{ look }}">
-  <section class="sec"><div class="in">
-    <p class="back"><a href="/shows/{{ show.slug }}/">Back to {{ show.title }}</a></p>
-    <div class="hd"><h1>{{ show.title }} episodes</h1>
-      <div class="epb" hidden>
-        {% if show.stock.count and show.stock.count < episodes.length %}<div class="seg" role="group" aria-label="Recordings"><button type="button" data-have="" aria-pressed="true">All {{ episodes.length | number }}</button><button type="button" data-have="1" aria-pressed="false">Recordings {{ show.stock.count | number }}</button></div>{% endif %}
-        <input type="search" aria-label="Find an episode" placeholder="Find an episode">
-      </div>
+<article>
+  <p class="back"><a href="/shows/{{ show.slug }}/">Back to {{ show.title }}</a></p>
+  <header>
+    <h1>{{ show.title }} episodes</h1>
+    <div class="filter" hidden>
+      {% if show.stock.count and show.stock.count < episodes.length %}<div role="group" aria-label="Recordings"><button type="button" data-have="" aria-pressed="true">All {{ episodes.length | number }}</button><button type="button" data-have="1" aria-pressed="false">Recordings {{ show.stock.count | number }}</button></div>{% endif %}
+      <input type="search" aria-label="Find an episode" placeholder="Find an episode">
     </div>
-    <ol class="eps" id="all-episodes">{{ episodeRows(episodes) }}</ol>
-    <p class="nil" hidden>No episode matches that.</p>
-  </div></section>
+  </header>
+  <section id="episodes" aria-label="Episodes">
+    <ol id="all-episodes">
+      {% for e in episodes %}{{ episode(e) }}{% endfor %}
+    </ol>
+    <p class="no-match" hidden>No episode matches that.</p>
+  </section>
 </article>
 {% endblock %}
 
