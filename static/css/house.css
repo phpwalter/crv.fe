@@ -265,9 +265,9 @@
   .neighbors [rel="next"] { grid-column: 3; text-align: right; }
 
   /* ---------- People: one person, and the list of everyone ---------- */
-  [data-page^="pe"] article { padding-block: 58px; }
-  [data-page^="pe"] article > :is(header, p, div) { margin-inline: var(--side); }
-  [data-page^="pe"] small { color: var(--dim); }
+  :is([data-page^="pe"], [data-page^="c"]) article { padding-block: 58px; }
+  :is([data-page^="pe"], [data-page^="c"]) article > :is(header, p, div) { margin-inline: var(--side); }
+  :is([data-page^="pe"], [data-page^="c"]) small { color: var(--dim); }
   .back { margin-bottom: 14px; }
   .back a { display: inline-block; padding: 8px 0; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
   /* The picture beside the rest; the last row takes what it is taller by. */
@@ -312,6 +312,24 @@
   .serials details p a:not(:hover) { text-decoration: underline; }
   .serials details p a::after { content: " \2192"; }
   .serials li a { display: block; padding: 5px 0; }
+
+  /* ---------- Cast and character pages ---------- */
+  [data-page^="c"] h1 { margin-bottom: 10px; font-size: clamp(38px, 4vw, 58px); line-height: 1.05; }
+  [data-page^="c"] h2:has(+ .count), .count { display: inline-block; }
+  [data-page^="c"] h2 { margin-right: 18px; }
+  .count { color: var(--dim); }
+  [data-page="character"] article > header { margin-bottom: 14px; }
+  [data-page="character"] article > header:has(.portrait) { display: grid; grid-template: 1fr auto auto 1fr / 240px minmax(0, 1fr); column-gap: 34px; }
+  [data-page="character"] .portrait { grid-row: 1 / -1; }
+  [data-page="character"] .portrait img { height: 240px; object-fit: cover; border-radius: 50%; }
+  [data-page="character"] h1 { grid-row: 2; margin: 0; }
+  article > .credit { margin-top: 14px; font-size: 15px; }
+  .description { grid-row: 3; max-width: 46em; margin-top: 12px; font-size: 20px; }
+  #played-by ul { display: flex; flex-wrap: wrap; gap: 8px 30px; }
+  :is(#played-by, #appearances) :is(small, .number) { font-size: 15px; color: var(--dim); }
+  #appearances ol { columns: 2 320px; column-gap: 40px; }
+  #appearances li { padding: 9px 0 9px 2.8em; text-indent: -2.8em; border-top: 1px solid var(--line); break-inside: avoid; }
+  #appearances .number { display: inline-block; width: 2.98em; text-indent: 0; }
 
   .more-rows { min-height: 56px; margin-top: 26px; padding: 0 26px; border: 0; border-radius: var(--r, 0); background: var(--bbg); color: var(--bink); font-size: 18px; font-weight: 700; }
   .more-rows:hover { filter: brightness(1.1); }
@@ -439,7 +457,7 @@
     .neighbors a { padding: 6px 0; }
     .neighbors [rel] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
-    [data-page^="pe"] article { padding-block: 20px; }
+    :is([data-page^="pe"], [data-page^="c"]) article { padding-block: 20px; }
     .back { margin: -8px 0 2px; font-size: 16px; }
     [data-page="person"] article > header:has(.portrait) { grid-template: none / 104px minmax(0, 1fr); column-gap: 16px; }
     .portrait { grid-row: 1 / 4; }
@@ -450,6 +468,24 @@
     .life { margin: 4px 0 0; font-size: 16px; }
     .totals { margin: 12px 0 8px; font-size: 15px; }
     .totals :is(td, th) { padding: 6px 8px 6px 0; }
+    [data-page^="c"] h1 { font-size: 29px; }
+    .people { gap: 10px; }
+    .people li { grid-template-columns: 54px minmax(0, 1fr); column-gap: 12px; font-size: 16px; }
+    .people li > img { width: 54px; height: 64px; }
+    .people:not(#characters *) h3 a::after { width: 54px; }
+    .people .credit { font-size: 14px; }
+    #characters .people { gap: 14px; }
+    #characters li { font-size: inherit; }
+    .people h3 a { display: inline-block; padding: 4px 0; }
+    #characters .people p { font-size: 16px; }
+    #characters h3 + p { margin-top: 2px; }
+    [data-page="character"] article > header { margin-bottom: 8px; }
+    [data-page="character"] article > header:has(.portrait) { grid-template: auto 1fr / 96px minmax(0, 1fr); column-gap: 14px; }
+    [data-page="character"] .portrait img { width: 96px; height: 96px; }
+    [data-page="character"] h1 { grid-area: 1 / 2; }
+    [data-page="character"] .portrait ~ .description { grid-area: 2 / 2; }
+    .description { margin-top: 6px; font-size: 16px; }
+    #appearances li { padding-block: 5px; }
     .bio p { margin-bottom: 8px; }
     .read-more { justify-self: start; }
     #credits section { padding: 12px 0; }

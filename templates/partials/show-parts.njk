@@ -27,8 +27,8 @@
 </li>
 {% endmacro %}
 
-{% macro character(c) %}
-<li>
+{% macro character(c, id) %}
+<li{% if id %} id="{{ id }}"{% endif %}>
   {% if c.portrait %}<img src="{{ c.portrait.small.src }}" srcset="{{ c.portrait.small.srcset }}" sizes="56px" width="56" height="56" alt="" loading="lazy" decoding="async">{% endif %}
   <h3>{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</h3>
   {% if c.text %}<p>{{ c.text }}</p>{% endif %}

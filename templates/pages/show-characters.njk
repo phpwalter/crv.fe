@@ -1,25 +1,22 @@
-{% extends "layouts/deco.njk" %}
+{% extends "layouts/page.njk" %}
 {# /shows/<slug>/characters/: every character of a show whose Main Characters panel can't hold them all. #}
-{% from "partials/characters.njk" import mainCharacterItem %}
+{% from "partials/show-parts.njk" import character %}
+
+{% block facts %}data-page="characters" data-show="{{ show.slug }}" data-genre="{{ show.genre }}"{% endblock %}
 
 {% block main %}
-<article class="lk lk-{{ look }} show-characters"><div class="sec"><div class="in">
+<article>
   <p class="back"><a href="{{ show.href }}">Back to {{ show.title }}</a></p>
-  <header class="list-head">
+  <header>
     <h1>{{ show.title }} characters</h1>
     <p class="intro">{{ total }} characters, main characters first, with who played them.</p>
   </header>
-
-  <section class="shelf" aria-labelledby="characters-title">
-    <div class="shelf__head">
-      <h2 id="characters-title">Characters</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-      <span class="shelf__count">{{ total }}</span>
-    </div>
-    <dl class="main-chars" data-page="12">
-      {% for c in characters %}{{ mainCharacterItem(c, true) }}{% endfor %}
-    </dl>
+  <section id="characters" aria-labelledby="characters-title">
+    <h2 id="characters-title">Characters</h2>
+    <p class="count">{{ total }}</p>
+    <ul class="people" data-rows="12">
+      {% for c in characters %}{{ character(c, c.anchor) }}{% endfor %}
+    </ul>
   </section>
-
-</div></div></article>
+</article>
 {% endblock %}

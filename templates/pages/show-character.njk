@@ -1,45 +1,46 @@
-{% extends "layouts/deco.njk" %}
+{% extends "layouts/page.njk" %}
 {# /shows/<slug>/characters/<character>/: one main character of a regular show, as on Adventures by Morse:
    portrait, description, who played them and the episodes they are in. #}
 {% from "partials/characters.njk" import player %}
 
+{% block facts %}data-page="character" data-show="{{ show.slug }}" data-genre="{{ show.genre }}"{% endblock %}
+
 {% block main %}
 {% set c = character %}
-<article class="lk lk-{{ look }} show-character"><div class="sec"><div class="in">
+<article>
   <p class="back"><a href="{{ charactersHref }}">All {{ show.title }} characters</a></p>
-  <header class="char-head">
+  <header>
     {% if c.portrait %}
-    <img class="char-head__img" src="{{ c.portrait.large.src }}" srcset="{{ c.portrait.large.srcset }}" sizes="{{ c.portrait.large.sizes }}"
-         width="{{ c.portrait.large.width }}" height="{{ c.portrait.large.height }}" alt="{{ c.portrait.large.alt or c.name }}">
+    <figure class="portrait">
+      <img src="{{ c.portrait.large.src }}" srcset="{{ c.portrait.large.srcset }}" sizes="{{ c.portrait.large.sizes }}" width="{{ c.portrait.large.width }}" height="{{ c.portrait.large.height }}" alt="{{ c.portrait.large.alt or c.name }}">
+    </figure>
     {% endif %}
-    <div class="char-head__titles">
-      <h1 class="page-title">{{ c.name }}</h1>
-      {% if c.text %}<p class="char-head__intro">{{ c.text }}</p>{% endif %}
-    </div>
+    <h1>{{ c.name }}</h1>
+    {% if c.text %}<p class="description">{{ c.text }}</p>{% endif %}
   </header>
-
-  <section class="shelf" aria-labelledby="ch-played">
-    <div class="shelf__head"><h2 id="ch-played">Played By</h2><span class="shelf__rule" aria-hidden="true"></span></div>
+  <section id="played-by" aria-labelledby="played-by-title">
+    <h2 id="played-by-title">Played By</h2>
     {% if c.playedBy.length or c.uncredited or c.mentioned %}
-    <ul class="char-players">
-      {% for p in c.playedBy %}<li>{{ player(p) }}{% if p.count %} <span>{{ p.count }} {{ 'episode' if p.count == 1 else 'episodes' }}</span>{% endif %}</li>{% endfor %}
-      {% if c.uncredited %}<li>Uncredited <span>{{ c.uncredited }} {{ 'episode' if c.uncredited == 1 else 'episodes' }}</span></li>{% endif %}
-      {% if c.mentioned %}<li>Mentioned only <span>{{ c.mentioned }} {{ 'episode' if c.mentioned == 1 else 'episodes' }}</span></li>{% endif %}
+    <ul>
+      {% for p in c.playedBy %}<li>{{ player(p) }}{% if p.count %} <small>{{ p.count }} {{ 'episode' if p.count == 1 else 'episodes' }}</small>{% endif %}</li>{% endfor %}
+      {% if c.uncredited %}<li>Uncredited <small>{{ c.uncredited }} {{ 'episode' if c.uncredited == 1 else 'episodes' }}</small></li>{% endif %}
+      {% if c.mentioned %}<li>Mentioned only <small>{{ c.mentioned }} {{ 'episode' if c.mentioned == 1 else 'episodes' }}</small></li>{% endif %}
     </ul>
-    {% else %}<p class="shelf__empty">No one is credited yet.</p>{% endif %}
+    {% else %}
+    <p class="none">No one is credited yet.</p>
+    {% endif %}
   </section>
-
-  <section class="shelf" aria-labelledby="ch-eps">
-    <div class="shelf__head"><h2 id="ch-eps">Episodes</h2><span class="shelf__rule" aria-hidden="true"></span>{% if c.episodes.length %}<span class="shelf__count">{{ c.episodes.length }}</span>{% endif %}</div>
+  <section id="appearances" aria-labelledby="appearances-title">
+    <h2 id="appearances-title">Episodes</h2>
     {% if c.episodes.length %}
-    <ol class="char-episodes" data-page="25">
-      {% for e in c.episodes %}<li>{% if e.number %}<span class="char-episodes__no">{{ e.number }}</span> {% endif %}<a href="{{ e.href }}">{{ e.title }}</a>{% if e.mentioned %} <span class="char-episodes__note">mentioned</span>{% endif %}</li>{% endfor %}
+    <p class="count">{{ c.episodes.length }}</p>
+    <ol data-rows="25">
+      {% for e in c.episodes %}<li>{% if e.number %}<span class="number">{{ e.number }}</span> {% endif %}<a href="{{ e.href }}">{{ e.title }}</a>{% if e.mentioned %} <small>mentioned</small>{% endif %}</li>{% endfor %}
     </ol>
     {% else %}
-    <p class="shelf__empty">The episodes {{ c.name }} appears in haven't been logged yet. {% if hasEpisodes %}<a href="{{ show.href }}episodes/">All {{ show.title }} episodes →</a>{% endif %}</p>
+    <p class="none">The episodes {{ c.name }} appears in haven't been logged yet. {% if hasEpisodes %}<a href="{{ show.href }}episodes/">All {{ show.title }} episodes →</a>{% endif %}</p>
     {% endif %}
   </section>
-
-  {% if c.portrait and c.portrait.credit %}<p class="asection__credit">Portrait: {{ c.portrait.credit }}</p>{% endif %}
-</div></div></article>
+  {% if c.portrait and c.portrait.credit %}<p class="credit">Portrait: {{ c.portrait.credit }}</p>{% endif %}
+</article>
 {% endblock %}

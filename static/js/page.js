@@ -13,7 +13,9 @@
   // The episodes stay open at the top of a page. On Adventure pages they come after the crew, and fold.
   const open = document.body.dataset.genre === 'adventure' ? '#related' : '#related, #episodes, #credits, #works';
   const empty = [];
-  document.querySelectorAll(`article > section:not(${open})`).forEach((section) => {
+  // A page that is one list has nothing to fold.
+  const folds = !['cast', 'characters', 'character'].includes(document.body.dataset.page);
+  if (folds) document.querySelectorAll(`article > section:not(${open})`).forEach((section) => {
     const heading = section.querySelector('h2');
     // Nothing recorded: named in one line below instead of a heading each.
     if (section.querySelector('.none') && !section.querySelector('a, li')) { section.hidden = true; empty.push(heading.textContent); return; }
@@ -53,8 +55,11 @@
   };
   document.querySelectorAll('[data-rows]').forEach((list) => {
     const size = Number(list.dataset.rows);
-    shorten(list, size, size, (left) => `Show ${Math.min(size, left)} more ${list.dataset.noun}`);
+    shorten(list, size, size, (left) => `Show ${Math.min(size, left)} more ${list.dataset.noun || ''}`.trim());
   });
+  // A link to one row (a character) opens the list far enough to show it.
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('[data-rows] > [hidden]')) { target.parentElement.querySelectorAll(':scope > [hidden]').forEach((row) => { row.hidden = false; }); target.parentElement.nextElementSibling.hidden = true; target.scrollIntoView(); }
   document.querySelectorAll('#credits .serials ol').forEach((list) => shorten(list, 10, 10, (left) => `Show ${Math.min(10, left)} more`));
   document.querySelectorAll('#credits tbody').forEach((list) => shorten(list, 5, Infinity, (left, all) => `Show all ${all} episodes`));
 
