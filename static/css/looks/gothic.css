@@ -14,3 +14,6 @@ article { --bg: #0d1210; --ink: #e6e3d1; --dim: #a3a994; --line: #39443a; --go: 
   [data-page="show"] article > header { --gap: 12px; }
   section h2 { font-size: 32px; }
 }
+@media (min-width: 761px) {
+  [data-page="episodes"] h1 { font-size: clamp(60px, 7vw, 104px); color: #e9e5cf; text-shadow: 0 0 34px #b9d36a77; }
+}

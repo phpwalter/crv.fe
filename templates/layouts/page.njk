@@ -45,7 +45,7 @@
 <body {% block facts %}{% endblock %}>
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <a class="logo" href="/"><img src="{{ images.logo.src }}" srcset="{{ images.logo.srcset }}" sizes="220px" width="{{ images.logo.width }}" height="{{ images.logo.height }}" alt="{{ site.name }}"></a>
+    <a class="logo" href="/"{% if page.isHome %} aria-current="page"{% endif %}><img src="{{ images.logo.src }}" srcset="{{ images.logo.srcset }}" sizes="220px" width="{{ images.logo.width }}" height="{{ images.logo.height }}" alt="{{ site.name }}"></a>
     <search>
       <form action="/search/" method="get">
         <label for="q">Find a show or episode</label>

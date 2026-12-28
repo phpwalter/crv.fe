@@ -27,6 +27,7 @@ section h2 { letter-spacing: .03em; }
   .scene + h1 { line-height: .92; letter-spacing: .02em; }
   body:not([data-page="show"]) article { --title-stroke: 2px #14110f; --title-shadow: 2px 2px 0 #14110f; }
   body:not([data-page="show"]) h1 { font-size: 36px; }
+  [data-page="episodes"] h1 { font-size: 40px; }
   .lead { border-width: 3px; padding: 9px 12px; }
   .note { border: 0; padding: 0; background: none; }
   section h2 { font-size: 32px; }
@@ -34,3 +35,7 @@ section h2 { letter-spacing: .03em; }
   #episodes ol { gap: 5px; }
   #episodes li { border-width: 2px; padding: 0 10px; }
 }
+@media (min-width: 761px) {
+  [data-page="episodes"] h1 { font-size: clamp(66px, 8vw, 118px); line-height: .92; }
+}
+.filter :is([role="group"], input) { border: 3px solid #14110f; }

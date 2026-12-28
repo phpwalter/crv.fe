@@ -22,3 +22,6 @@ article { --bg: #d9f0ea; --ink: #1d2b3a; --dim: #4a5a66; --line: #1d2b3a30; --go
   :is(.banner, .scene)::after { inset: 14px 14px 28px; border-radius: 16px / 20px; }
   .scene + h1 { line-height: 1.05; }
 }
+@media (min-width: 761px) {
+  [data-page="episodes"] h1 { font-size: clamp(46px, 5.6vw, 82px); line-height: 1.05; }
+}
