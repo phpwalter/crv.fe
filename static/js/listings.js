@@ -8,46 +8,46 @@
 
   const shows = document.getElementById('all-shows');
   if (shows) {
-    const bar = document.querySelector('.bar1');
+    const bar = document.querySelector('.filter');
     const [genre, order] = bar.querySelectorAll('select');
-    const buttons = [...bar.querySelectorAll('[data-a]')];
+    const buttons = [...bar.querySelectorAll('[data-have]')];
     const rows = [...shows.children];
-    const items = rows.filter((r) => !r.classList.contains('lh'));
-    const jump = document.querySelector('.ltrs');
+    const items = rows.filter((r) => !r.id);   // a letter's row has an id
+    const jump = document.getElementById('letters');
     const params = new URLSearchParams(location.search);
     let have = params.get('a') || '';
     genre.value = params.get('g') || '';
     const letterOf = new Map();
-    rows.forEach((r) => { letterOf.set(r, r.classList.contains('lh') ? r.id : letterOf.get(r.previousElementSibling)); });
+    rows.forEach((r) => { letterOf.set(r, r.id || letterOf.get(r.previousElementSibling)); });
     let letter = [...letterOf.values()].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'l-A';
 
     const draw = () => {
       let n = 0;
       const one = phone && have === '' && !genre.value && !order.value;
       for (const r of items) {
-        const count = Number(r.dataset.n);
-        r.hidden = !((!genre.value || r.dataset.g === genre.value) && (have === '' || (have === '1') === count > 0));
+        const count = Number(r.dataset.recordings);
+        r.hidden = !((!genre.value || r.dataset.genre === genre.value) && (have === '' || (have === '1') === count > 0));
         if (!r.hidden) n += 1;
         if (one && letterOf.get(r) !== letter) r.hidden = true;
       }
-      const sorted = { year: (a, b) => a.dataset.y - b.dataset.y, stock: (a, b) => b.dataset.n - a.dataset.n }[order.value];
-      shows.append(...(sorted ? [...items].sort(sorted).concat(rows.filter((r) => r.classList.contains('lh'))) : rows));
+      const sorted = { year: (a, b) => a.dataset.year - b.dataset.year, stock: (a, b) => b.dataset.recordings - a.dataset.recordings }[order.value];
+      shows.append(...(sorted ? [...items].sort(sorted).concat(rows.filter((r) => r.id)) : rows));
       let head = null;
       const letters = new Set();
       for (const r of rows) {
-        if (r.classList.contains('lh')) { head = r; r.hidden = true; } else if (!r.hidden && !sorted) { head.hidden = false; letters.add(head.id); }
+        if (r.id) { head = r; r.hidden = true; } else if (!r.hidden && !sorted) { head.hidden = false; letters.add(head.id); }
       }
       jump.querySelectorAll('a').forEach((a) => { a.hidden = !one && !letters.has(a.hash.slice(1)); if (one && a.hash === `#${letter}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       jump.hidden = Boolean(sorted) || (phone && !one);
-      document.querySelector('[data-count]').textContent = `${n} ${n === 1 ? 'show' : 'shows'}${have === '1' ? ' with recordings' : ''}`;
-      document.querySelector('.nil').hidden = n > 0;
-      press(buttons, buttons.find((b) => b.dataset.a === have));
+      document.querySelector('h1').textContent = `${n} ${n === 1 ? 'show' : 'shows'}${have === '1' ? ' with recordings' : ''}`;
+      document.querySelector('.no-match').hidden = n > 0;
+      press(buttons, buttons.find((b) => b.dataset.have === have));
       const q = new URLSearchParams();
       if (have) q.set('a', have);
       if (genre.value) q.set('g', genre.value);
       history.replaceState(null, '', location.pathname + (q.size ? `?${q}` : '') + location.hash);
     };
-    buttons.forEach((b) => b.addEventListener('click', () => { have = b.dataset.a; draw(); }));
+    buttons.forEach((b) => b.addEventListener('click', () => { have = b.dataset.have; draw(); }));
     genre.addEventListener('change', draw);
     order.addEventListener('change', draw);
     jump.addEventListener('click', (e) => {

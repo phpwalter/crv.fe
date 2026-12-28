@@ -1,27 +1,33 @@
-{% extends "layouts/deco.njk" %}
-{% from "partials/cards.njk" import cover, stockLine %}
+{% extends "layouts/page.njk" %}
+{% from "partials/show-parts.njk" import stock %}
+
+{# /shows/: every show, A to Z. Complete without a script; listings.js adds the filters and, on phones, one letter at a time. #}
+{% block facts %}data-page="shows"{% endblock %}
 
 {% block main %}
-<section class="sec lst"><div class="in">
-  <h1 aria-live="polite" data-count>{{ shows.length }} shows</h1>
-  {# Shown by listings.js; without JavaScript the full A–Z list stands. #}
-  <div class="bar1" hidden>
-    <div class="seg" role="group" aria-label="Recordings">
-      <button type="button" data-a="" aria-pressed="true">All shows</button><button type="button" data-a="1" aria-pressed="false">Recordings</button><button type="button" data-a="0" aria-pressed="false">No audio yet</button>
+<article>
+  <header>
+    <h1 aria-live="polite">{{ shows.length }} shows</h1>
+    <div class="filter" hidden>
+      <div role="group" aria-label="Recordings">
+        <button type="button" data-have="" aria-pressed="true">All shows</button><button type="button" data-have="1" aria-pressed="false">Recordings</button><button type="button" data-have="0" aria-pressed="false">No audio yet</button>
+      </div>
+      <select aria-label="Genre"><option value="">Any genre</option>{% for g in genres %}<option value="{{ g.slug }}">{{ g.name }}</option>{% endfor %}</select>
+      <select aria-label="Order"><option value="">A to Z</option><option value="year">Oldest first</option><option value="stock">Most recordings</option></select>
     </div>
-    <select data-g aria-label="Genre"><option value="">Any genre</option>{% for g in genres %}<option value="{{ g.slug }}">{{ g.name }}</option>{% endfor %}</select>
-    <select data-o aria-label="Order"><option value="">A to Z</option><option value="year">Oldest first</option><option value="stock">Most recordings</option></select>
-  </div>
-  <nav class="ltrs" aria-label="Jump to a letter">{% for l in letters %}<a href="#{{ l.id }}">{{ l.label }}</a>{% endfor %}</nav>
-  <ul class="rows" id="all-shows">
+    <nav id="letters" aria-label="Jump to a letter">{% for l in letters %}<a href="#{{ l.id }}">{{ l.label }}</a>{% endfor %}</nav>
+  </header>
+  {# One list, so a script can put it in another order: each letter is a row with an id. #}
+  <ul id="all-shows">
     {% for l in letters %}
-    <li class="lh" id="{{ l.id }}"><h2>{{ l.label }}</h2></li>
+    <li id="{{ l.id }}"><h2>{{ l.label }}</h2></li>
     {% for s in shows %}{% if s.letter == l.label %}
-    <li data-g="{{ s.genre }}" data-n="{{ s.stock.count }}" data-y="{{ s.firstYear or 9999 }}"><a href="/shows/{{ s.slug }}/">{{ cover(s, 'lazy', '86px', false) }}<span><b>{{ s.title }}</b><small>{{ s.years }}</small></span><span class="st">{{ stockLine(s.stock) }}</span></a></li>
+    {% set picture = s.img or s.scene %}
+    <li data-genre="{{ s.genre }}" data-recordings="{{ s.stock.count }}" data-year="{{ s.firstYear or 9999 }}"><a href="/shows/{{ s.slug }}/"{% if not s.img %} data-art="none"{% endif %}>{% if picture %}<img src="{{ picture.src }}" srcset="{{ picture.srcset }}" sizes="86px" width="{{ picture.width }}" height="{{ picture.height }}" alt="" loading="lazy" decoding="async">{% endif %}<cite>{{ s.title }}</cite> <small>{{ s.years }}</small>{{ stock(s.stock, 'span') }}</a></li>
     {% endif %}{% endfor %}{% endfor %}
   </ul>
-  <p class="nil" hidden>No shows match. Take a filter off.</p>
-</div></section>
+  <p class="no-match" hidden>No shows match. Take a filter off.</p>
+</article>
 {% endblock %}
 
 {% block scripts %}<script src="{{ assets.js }}/listings.js" defer></script>{% endblock %}
