@@ -14,7 +14,7 @@
   }
 
   const say = (text, field) => { msg.textContent = text; msg.hidden = false; field?.focus(); };
-  const PROBLEMS = { shows: 'Please name at least one show.', name: 'Please give your name.', email: 'Please give a valid email address.' };
+  const PROBLEMS = { shows: 'Please name at least one show.', name: 'Please give your name.', email: 'Please give a valid email address.', adult: 'Please confirm that you are 18 or older.' };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

@@ -686,8 +686,9 @@
   #apply :is(p > input, textarea) { width: 100%; padding: 13px 14px 9px; border: var(--cb); border-radius: 0; background: #f8ecd2; color: #1a120a; }
   #apply [aria-invalid] { outline: 3px solid #ff9d7a; outline-offset: 2px; }
   #apply fieldset { display: flex; flex-wrap: wrap; gap: 6px 30px; min-width: 0; margin: 0; padding: 0; border: 0; }
-  #apply fieldset label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+  #apply :is(fieldset, .confirm) label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
   #apply [type="checkbox"] { width: 22px; height: 22px; margin: 0 0 4px; accent-color: var(--go); }
+  #apply .confirm label { margin: 0; font-weight: inherit; }
   #apply .note { color: var(--dim); }
   #apply [role="alert"] { padding: 12px 16px 9px; border: 2px solid #ff9d7a; }
   #apply .action { justify-self: start; padding-inline: 46px; border: 0; }
