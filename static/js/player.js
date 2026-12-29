@@ -4,6 +4,9 @@
 // this site's origin). On the first press of Play the player asks the API for the
 // episode's stream address, then the browser plays that stream directly; seeking uses
 // the stream host's range requests. Nothing is downloaded until Play is pressed.
+//
+// After 60 seconds heard (or the end of a shorter recording) it tells the API to add one play
+// to the episode's total, once per page visit. It sends no visitor id and saves nothing here.
 (function () {
   'use strict';
 
@@ -29,6 +32,9 @@
     audio.volume = parseFloat(volume.value);
     var source = null;     // promise of the stream address
     var dragging = false;
+    var heard = 0;         // seconds actually played, so skipping ahead doesn't count
+    var lastTime = 0;
+    var counted = false;
 
     function say(text) {
       msg.textContent = text || '';
@@ -64,6 +70,14 @@
       toggle.setAttribute('aria-label', (playing ? 'Pause “' : 'Play “') + title + '”');
     }
 
+    function countPlay() {
+      if (counted) return;
+      counted = true;
+      fetch(el.dataset.api + '/episodes/' + encodeURIComponent(el.dataset.episode) + '/plays', {
+        method: 'POST', headers: { 'X-API-Key': el.dataset.key }, credentials: 'omit', keepalive: true,
+      }).catch(function () {});   // a missed count never disturbs the listener
+    }
+
     toggle.addEventListener('click', function () {
       if (!audio.paused) { audio.pause(); return; }
       say('');
@@ -80,7 +94,7 @@
 
     audio.addEventListener('play', function () { setPlaying(true); });
     audio.addEventListener('pause', function () { setPlaying(false); });
-    audio.addEventListener('ended', function () { setPlaying(false); });
+    audio.addEventListener('ended', function () { setPlaying(false); if (heard > 0) countPlay(); });
     audio.addEventListener('loadedmetadata', function () {
       seek.max = String(Math.floor(audio.duration) || 0);
       seek.disabled = !isFinite(audio.duration);
@@ -88,6 +102,10 @@
       fill(seek);
     });
     audio.addEventListener('timeupdate', function () {
+      var step = audio.currentTime - lastTime;
+      lastTime = audio.currentTime;
+      if (step > 0 && step < 2) heard += step;
+      if (heard >= 60) countPlay();
       current.textContent = clock(audio.currentTime);
       if (!dragging) { seek.value = String(Math.floor(audio.currentTime)); fill(seek); }
     });
