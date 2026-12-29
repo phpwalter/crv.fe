@@ -265,8 +265,8 @@
   .neighbors [rel="next"] { grid-column: 3; text-align: right; }
 
   /* ---------- People: one person, and the list of everyone ---------- */
-  :is([data-page^="pe"], [data-page^="c"], [data-page="shows"], [data-page="episodes"], [data-page="search"], [data-page="apply"]) article { padding-block: 58px; }
-  :is([data-page^="pe"], [data-page^="c"], [data-page="shows"], [data-page="episodes"], [data-page="search"], [data-page="apply"]) article > :is(header, p, div) { margin-inline: var(--side); }
+  :is([data-page^="pe"], [data-page^="c"], [data-page="shows"], [data-page="episodes"], [data-page="search"], [data-page="apply"], [data-page="notice"]) article { padding-block: 58px; }
+  :is([data-page^="pe"], [data-page^="c"], [data-page="shows"], [data-page="episodes"], [data-page="search"], [data-page="apply"], [data-page="notice"]) article > :is(header, p, div) { margin-inline: var(--side); }
   :is([data-page^="pe"], [data-page^="c"], [data-page="shows"], [data-page="episodes"], [data-page="search"], [data-page="apply"]) small { color: var(--dim); }
   .back { margin-bottom: 14px; }
   .back a { display: inline-block; padding: 8px 0; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
@@ -334,7 +334,7 @@
   .more-rows { min-height: 56px; margin-top: 26px; padding: 0 26px; border: 0; border-radius: var(--r, 0); background: var(--bbg); color: var(--bink); font-size: 18px; font-weight: 700; }
   .more-rows:hover { filter: brightness(1.1); }
 
-  :is([data-page="people"], [data-page="shows"], [data-page="search"], [data-page="apply"], [data-page="genres"]) h1 { margin-bottom: 20px; font-size: 46px; color: #ffdf94; }
+  :is([data-page="people"], [data-page="shows"], [data-page="search"], [data-page="apply"], [data-page="genres"], [data-page="notice"]) h1 { margin-bottom: 20px; font-size: 46px; color: #ffdf94; }
   .intro { max-width: 46em; margin-bottom: 30px; font-size: 20px; }
   .filter { margin-bottom: 16px; }
   .filter input { height: 46px; padding: 0 14px; border: 0; border-radius: var(--r, 0); background: var(--panel); color: var(--panel-ink, var(--ink)); }
@@ -458,7 +458,7 @@
     .neighbors a { padding: 6px 0; }
     .neighbors [rel] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
-    :is([data-page^="pe"], [data-page^="c"], [data-page="shows"], [data-page="episodes"], [data-page="search"], [data-page="apply"]) article { padding-block: 20px; }
+    :is([data-page^="pe"], [data-page^="c"], [data-page="shows"], [data-page="episodes"], [data-page="search"], [data-page="apply"], [data-page="notice"]) article { padding-block: 20px; }
     .back { margin: -8px 0 2px; font-size: 16px; }
     [data-page="person"] article > header:has(.portrait) { grid-template: none / 104px minmax(0, 1fr); column-gap: 16px; }
     .portrait { grid-row: 1 / 4; }
@@ -501,7 +501,7 @@
     .serials { columns: 1; }
     .serials li a { padding: 8px 0; }
     .more-rows { width: 100%; min-height: 46px; margin-top: 12px; font-size: 16px; }
-    :is([data-page="people"], [data-page="shows"], [data-page="search"], [data-page="apply"], [data-page="genres"]) h1 { margin-bottom: 14px; font-size: 32px; }
+    :is([data-page="people"], [data-page="shows"], [data-page="search"], [data-page="apply"], [data-page="genres"], [data-page="notice"]) h1 { margin-bottom: 14px; font-size: 32px; }
     [data-page="people"] .more-rows { width: auto; margin-inline: var(--side); }
     .intro { display: none; }
     .filter input { width: 100%; }
@@ -659,6 +659,20 @@
   #results .can.no { font-weight: 400; color: var(--dim); }
   @media (max-width: 760px) {
     #results .can { font-size: 15px; }
+  }
+
+  /* ---------- Notices: plain text in one readable column ---------- */
+  [data-page="notice"] article { --side: max(40px, (100% - 780px) / 2); }
+  [data-page="notice"] article > header { margin-bottom: 16px; }
+  [data-page="notice"] section { margin: 0; padding-block: 17px; }
+  [data-page="notice"] h2 { margin-bottom: 10px; }
+  [data-page="notice"] section > * + p { margin-top: 12px; }
+  [data-page="notice"] section ul { margin: 12px 0 0; padding-left: 1.3em; list-style: disc; }
+  [data-page="notice"] section li + li { margin-top: 8px; }
+  [data-page="notice"] section a { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 760px) {
+    [data-page="notice"] article { --side: 16px; }
+    [data-page="notice"] section { padding-block: 12px; }
   }
 
   /* ---------- The curator form, with its picture in the left margin where there is room ---------- */
