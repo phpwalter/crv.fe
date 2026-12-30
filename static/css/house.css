@@ -15,10 +15,9 @@
   }
   a { text-decoration: none; }
 
-  /* ---------- Header: scrolls away up to the genres, which stay ---------- */
+  /* ---------- Header: scrolls away up to the genres and the magnifying glass, which stay ---------- */
   body > header { position: sticky; z-index: 40; top: -78px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 78px auto; align-items: center; column-gap: 26px; padding-inline: var(--side); background: linear-gradient(#c9973a 0 0) 0 78px / 100% 2px no-repeat, #0b0908; border-bottom: 2px solid #c9973a; box-shadow: 0 5px 0 #0b0908, 0 7px 0 #c9973a; }
   .logo img { width: auto; height: 56px; }
-  search { width: 100%; max-width: 620px; justify-self: center; }
   search input { width: 100%; height: 48px; padding: 0 14px 0 46px; border: 0; border-radius: 0; background: #f8ecd2; color: #1a120a; }
   search input::placeholder { color: inherit; opacity: .75; }
   search form::before { content: ""; position: absolute; left: 16px; top: 15px; width: 19px; height: 19px; border: 2.5px solid #1a120a; border-radius: 50%; }
@@ -40,11 +39,53 @@
   #genres a:hover { color: #ffdf94; }
   #genres [aria-current] { background: var(--gold); color: #1a120a; }
 
-  /* ---------- Footer ---------- */
-  body > footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 30px; padding: 30px var(--side); border-top: 2px solid #c9973a; background: #0b0908; }
-  body > footer nav ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
-  body > footer nav a { display: block; padding: 11px 0; }
+  /* The magnifying glass is 50px from the right of the page, and so is the arrow in the footer. */
+  @media (min-width: 761px) {
+    body { --clear: max(108px, (100vw - 1320px) / 2); }
+    #menu { grid-column: 3; }
+    #genres { margin-right: calc(var(--clear) - max(40px, (100vw - 1320px) / 2) - 10px); }
+    button.find { position: absolute; right: 40px; bottom: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; font-size: 0; color: #ffdf94; }
+    button.find:hover, button.find[aria-expanded="true"] { color: #fff; }
+    button.find::before { content: ""; position: absolute; left: 10px; top: 10px; width: 19px; height: 19px; border: 3px solid; border-radius: 50%; }
+    button.find::after { content: ""; position: absolute; left: 24px; top: 28px; width: 11px; height: 3px; background: currentColor; transform: rotate(45deg); }
+    search { position: absolute; right: 40px; top: calc(100% + 7px); width: min(620px, 100% - 80px); padding: 18px 20px 20px; border: 2px solid #c9973a; background: #1d1712; box-shadow: 0 14px 44px #000c; }
+    search legend { padding: 0; font-size: 15px; font-weight: 600; color: #ffdf94; }
+    search fieldset { display: flex; flex-wrap: wrap; margin-bottom: 14px; }
+    search fieldset label { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-right: 24px; cursor: pointer; }
+    search input[type="radio"] { width: 18px; height: 18px; margin: -3px 0 0; accent-color: #f0bd58; }
+    search form::before, search form::after { display: none; }
+    search #q { padding-left: 14px; }
+    /* What it finds pushes the panel longer instead of covering the page under a second box. */
+    .hits { position: static; max-height: calc(100vh - 400px); min-height: 120px; margin: 14px -20px -20px; border-top: 1px solid #c9973a55; box-shadow: none; }
+  }
+  @media (min-width: 761px) and (max-width: 1240px) {
+    #genres a { padding-inline: 6px; font-size: 16px; }
+  }
+  /* Tablets: the genres take two rows, so none is out of sight. */
+  @media (min-width: 761px) and (max-width: 1080px) {
+    #genres ul { flex-wrap: wrap; justify-content: start; column-gap: 8px; padding-block: 5px 2px; }
+    #genres a { padding: 9px 8px 5px; }
+    section, #all-shows [id] { scroll-margin-top: 92px; }
+  }
+
+  /* ---------- Footer: one row at the bottom of the window ---------- */
+  body { padding-bottom: 53px; }
+  body > footer { position: fixed; z-index: 30; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 53px; padding: 0 var(--clear) 0 var(--side); border-top: 2px solid #c9973a; background: #0b0908; font-size: 16px; }
+  body > footer nav ul { display: flex; gap: 0 20px; }
+  body > footer nav a { display: block; padding: 13px 0 11px; }
   body > footer nav a:hover { text-decoration: underline; }
+  body > footer p { font-size: 14px; line-height: 1.25; text-wrap: balance; }
+  @media (min-width: 761px) and (max-width: 1080px) {
+    body > footer { gap: 14px; font-size: 15px; }
+    body > footer nav ul { gap: 0 12px; }
+    body > footer p { font-size: 12px; }
+    body > footer .social { gap: 0; }
+    body > footer .social a { width: 36px; }
+  }
+  .up { position: absolute; right: 40px; top: 3px; width: 44px; height: 44px; font-size: 0; color: #ffdf94; }
+  .up:hover { color: #fff; }
+  .up::before { content: ""; position: absolute; left: 14px; top: 17px; width: 13px; height: 13px; border: solid; border-width: 3px 0 0 3px; transform: rotate(45deg); }
+  .up::after { content: ""; position: absolute; left: 20.5px; top: 15px; width: 3px; height: 19px; background: currentColor; }
   .social { gap: 6px; }
   .social a { color: #ffdf94; }
 
@@ -401,7 +442,7 @@
     body { --side: 16px; padding-bottom: calc(46px + env(safe-area-inset-bottom)); }
     body > header { top: -105px; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 44px 44px auto; row-gap: 4px; column-gap: 6px; padding-top: 5px; background-position: 0 105px; }
     .logo img { height: 32px; }
-    search { grid-area: 2 / 1 / 3 / -1; max-width: none; }
+    search { grid-area: 2 / 1 / 3 / -1; }
     search input { height: 44px; }
     search form::before { top: 13px; }
     search form::after { top: 28px; }
@@ -421,7 +462,7 @@
     #genres a { padding: 12px 9px 8px; font-size: 16px; }
     #genres a:not([aria-current]) { color: #ffdf94; }
 
-    body > footer { position: fixed; z-index: 30; inset: auto 0 0; flex-wrap: nowrap; gap: 8px; min-height: 46px; padding: 0 16px env(safe-area-inset-bottom); }
+    body > footer { position: fixed; z-index: 30; inset: auto 0 0; gap: 8px; height: auto; min-height: 46px; padding: 0 16px env(safe-area-inset-bottom); }
     body > footer nav { display: none; }
     body > footer p { font-size: 12px; line-height: 1.25; text-align: right; text-wrap: balance; }
     .social { gap: 0; margin-left: -10px; }
