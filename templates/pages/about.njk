@@ -1,0 +1,37 @@
+{% extends "layouts/page.njk" %}
+
+{% block facts %}data-page="notice"{% endblock %}
+
+{% block main %}
+<article>
+  <header>
+    <h1>About {{ site.name }}</h1>
+  </header>
+  <section aria-labelledby="what">
+    <h2 id="what">What this is</h2>
+    <p>{{ site.name }} is a home for old-time radio: the comedies, mysteries, westerns, soaps and serials that people once gathered around the set to hear. We bring together the history of each show, the episodes we can trace, the people who made them and the recordings we have.</p>
+    <p>You can look around without an account, and nothing here costs money.</p>
+  </section>
+  <section aria-labelledby="find">
+    <h2 id="find">What you’ll find</h2>
+    <ul>
+      <li><b><a href="/shows/">Shows</a>:</b> what each one was about, when it was on the air and which networks carried it.</li>
+      <li><b>Episodes:</b> titles, air dates and stories, for the shows whose episodes we have listed so far.</li>
+      <li><b><a href="/people/">People</a>:</b> the actors, announcers, writers, directors and composers, with the shows they worked on and the characters they played.</li>
+      <li><b><a href="/shows/?a=1">Recordings</a>:</b> the shows with recordings in the collection. Some episodes can be played here; many can’t yet.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="facts">
+    <h2 id="facts">Where the facts come from</h2>
+    <p>We gather dates, casts and episode lists from reference books, episode logs, museums, encyclopedias and other websites. Many pages name their sources near the end. Radio’s records are full of gaps, and sources sometimes disagree, so some pages are incomplete and some will be wrong. If you can fix something, <a href="/contact/">please tell us</a>.</p>
+  </section>
+  <section aria-labelledby="pictures">
+    <h2 id="pictures">About the pictures</h2>
+    <p>Many episode and character pictures on this site were made with AI tools. They are illustrations, not historical photographs.</p>
+  </section>
+  <section aria-labelledby="part">
+    <h2 id="part">Take part</h2>
+    <p>Do you know one show better than most? <a href="/curate/">Offer to help curate it</a>. Curators must be 18 or older.</p>
+  </section>
+</article>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "layouts/page.njk" %}
+
+{% block facts %}data-page="notice"{% endblock %}
+{# Draft for Walter and a lawyer. Left out because nobody has decided them: which law governs these terms and which
+   courts hear a dispute, and who or what stands legally behind the name "Classic Radio Vault". #}
+
+{% block main %}
+<article>
+  <header>
+    <h1>Terms of Service</h1>
+    <p>Last updated <time datetime="2026-12-29">December 29, 2026</time></p>
+  </header>
+  <section aria-labelledby="agree">
+    <h2 id="agree">Using this site</h2>
+    <p>These terms apply when you use {{ site.name }} (“we”). If you don’t agree with them, please don’t use the site. You can browse and listen without an account and without paying.</p>
+  </section>
+  <section aria-labelledby="may">
+    <h2 id="may">What you may do</h2>
+    <p>Read, listen and share links for your own enjoyment, study or research. Please don’t:</p>
+    <ul>
+      <li>copy, sell or republish recordings, pictures or large parts of the site, unless the law or the owner allows it;</li>
+      <li>try to break into the site, get around its limits or make it slow or unavailable for others;</li>
+      <li>use the site to break the law or someone else’s rights.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="owners">
+    <h2 id="owners">Who owns what</h2>
+    <p>Radio programs, recordings, names, logos and pictures may belong to other people or companies. Their appearance here doesn’t give you any right to use them. The text and design we made for this site are ours. If you believe something here uses your work without permission, the <a href="/contact/#copyright">Contact page</a> says how to tell us. We may remove material while we look into a complaint.</p>
+  </section>
+  <section aria-labelledby="curators">
+    <h2 id="curators">Curators and what you send us</h2>
+    <ul>
+      <li>You must be 18 or older to be a curator.</li>
+      <li>Offering to help doesn’t make you a curator. We decide whom to accept, and either of us can end the arrangement at any time.</li>
+      <li>Curators are volunteers and are not paid.</li>
+      <li>Send only what is accurate as far as you know, and only what you have the right to share.</li>
+      <li>What you send stays yours. You allow us to store, edit, publish and share it as part of {{ site.name }}, without payment. This doesn’t apply to your contact details or to what you tell us about yourself, which the <a href="/privacy/">Privacy Policy</a> covers.</li>
+      <li>We may change, decline or remove anything sent to us.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="api">
+    <h2 id="api">API keys</h2>
+    <p>If we give you a key to our data service (API), keep it private, stay within its limits and use it only for the purpose you gave us. We may limit or withdraw a key that is misused.</p>
+  </section>
+  <section aria-labelledby="promise">
+    <h2 id="promise">What we can’t promise</h2>
+    <p>We try to get the history right and keep the site running, but we offer it as it is. Pages may contain mistakes, recordings may come and go, and the site may sometimes be unavailable. As far as the law allows, we are not responsible for losses that come from using the site or relying on it. Nothing here takes away rights that the law says you can’t give up.</p>
+  </section>
+  <section aria-labelledby="links">
+    <h2 id="links">Other websites</h2>
+    <p>Some pages link to websites we don’t run. We aren’t responsible for what they contain.</p>
+  </section>
+  <section aria-labelledby="changes">
+    <h2 id="changes">Changes and questions</h2>
+    <p>If these terms change, we will update this page and its date. The new terms apply from that date. For questions, email <a href="mailto:support@crv.pro">support@crv.pro</a>.</p>
+  </section>
+</article>
+{% endblock %}
