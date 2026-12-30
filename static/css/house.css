@@ -95,7 +95,7 @@
     .listen .stock { flex: 1; }
     /* A genre scene has room for the name on its right. data-lettering: larger for shorter names. */
     .scene + h1 {
-      grid-area: 1 / 1 / 3 / 2; place-self: end stretch; z-index: 1; padding: 0 4% 3.3% 40%; text-align: right; line-height: .95; color: var(--sc, #fff); -webkit-text-stroke: 0; letter-spacing: normal; text-shadow: 0 3px 20px #000, 0 0 5px #000;
+      grid-area: 1 / 1 / 3 / 2; place-self: start stretch; display: grid; align-content: end; box-sizing: border-box; height: calc(var(--card-width) * 188 / 560); z-index: 1; padding: 0 4% 1.1% 40%; text-align: right; line-height: .95; color: var(--sc, #fff); -webkit-text-stroke: 0; letter-spacing: normal; text-shadow: 0 3px 20px #000, 0 0 5px #000;
       font-size: calc(var(--card-width) * var(--letters));
     }
     [data-lettering="20"] { --letters: .124; }
