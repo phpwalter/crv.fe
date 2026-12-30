@@ -108,6 +108,11 @@
     [data-page="show"] article > header { --card-width: calc(.44 * (100cqi - 2 * var(--side) - 30px)); column-gap: 18px; }
     .lead { font-size: 15.68px; line-height: 1.4; }
   }
+  /* An upright tablet: a taller card and closer lines, so about 230 characters fit beside it. */
+  @media (min-width: 761px) and (max-width: 900px) {
+    [data-page="show"] article > header { --card-width: calc(.52 * (100cqi - 2 * var(--side) - 30px)); }
+    .lead { font-size: 14.72px; line-height: 1.33; }
+  }
 
   /* ---------- Buttons and what can be heard ---------- */
   .action, #episodes .all a { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; background: var(--bbg); color: var(--bink); font-size: 19px; font-weight: 700; }

@@ -5,3 +5,7 @@ article { --bg: #0c0c0d; --ink: #ecebe8; --dim: #a8a6a1; --line: #3a3a3d; --go: 
 .shows img { filter: grayscale(1) contrast(1.12); }
 .shows a:hover img { filter: none; }
 #related { border-top: 1px solid #3a3a3d; }
+/* Courier is wide: smaller here, so the lead still fits beside the title card. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .lead { font-size: 13.92px; }
+}
