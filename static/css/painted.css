@@ -40,10 +40,9 @@ header:has(> dl) .lead { margin: 8px 0; }
   #featured .player:has(button:disabled) { font-size: 15px; line-height: 1.3; color: var(--dim); }
   #featured .player button { width: 44px; height: 44px; }
   #featured .player button:disabled { display: none; }
-  [data-page="show"] article > section { margin-inline: var(--side); padding: 0 0 16px; border-top: 1px solid var(--line); }
+  [data-page="show"] article > section { margin-inline: var(--side); padding: 0 0 16px; }
   [data-page="show"] article > section[data-folded] { padding-bottom: 0; }
   [data-page="show"] article > section h2 { margin: 0; }
-  .spotlight + section { border-top: 0; }
 }
 
 @media (min-width: 761px) {
