@@ -1,27 +1,26 @@
-{% extends "layouts/base.njk" %}
+{% extends "layouts/page.njk" %}
+
+{# /people/: everyone, A to Z. Complete without a script; listings.js adds the search box and, on phones, one letter at a time. #}
+{% block facts %}data-page="people"{% endblock %}
 
 {% block main %}
-{% include "partials/breadcrumb.njk" %}
-
-<header class="list-head">
-  <h1 class="page-title">Radio People</h1>
-  <p class="genre-intro">{{ intro }}</p>
-  {% if summary %}<p class="genre-summary">{{ summary }}</p>{% endif %}
-  <nav class="letters" aria-label="Jump to a letter">
-    <ul>{% for g in groups %}<li><a href="#letter-{{ g.letter | replace('#', 'other') }}">{{ g.letter }}</a></li>{% endfor %}</ul>
-  </nav>
-</header>
-
-{% for g in groups %}
-<section class="shelf letter-group" id="letter-{{ g.letter | replace('#', 'other') }}" aria-labelledby="letter-title-{{ loop.index }}">
-  <div class="shelf__head">
-    <h2 id="letter-title-{{ loop.index }}">{{ g.letter }}</h2>
-    <span class="shelf__rule" aria-hidden="true"></span>
-    <span class="shelf__count">{{ g.people.length }}</span>
+<article>
+  <header>
+    <h1>Radio people</h1>
+    <p class="intro">{{ intro }}</p>
+    <div class="filter" hidden><input type="search" aria-label="Find a person" placeholder="Find a person"></div>
+    <nav id="letters" aria-label="Jump to a letter">{% for g in groups %}<a href="#letter-{{ g.letter | replace('#', 'other') }}">{{ g.letter }}</a>{% endfor %}</nav>
+  </header>
+  <div id="all-people">
+    {% for g in groups %}
+    <section id="letter-{{ g.letter | replace('#', 'other') }}">
+      <h2>{{ g.letter }}</h2>
+      <ul>{% for p in g.people %}<li><a href="/people/{{ p.slug }}/">{{ p.sortName }}</a></li>{% endfor %}</ul>
+    </section>
+    {% endfor %}
   </div>
-  <ul class="people-index">
-    {% for p in g.people %}<li><a href="/people/{{ p.slug }}/">{{ p.sortName }}</a>{% if p.credits %} <span class="people-index__n">{{ p.credits }}</span>{% endif %}</li>{% endfor %}
-  </ul>
-</section>
-{% endfor %}
+  <p class="no-match" hidden>No one matches that.</p>
+</article>
 {% endblock %}
+
+{% block scripts %}<script src="{{ assets.js }}/listings.js" defer></script>{% endblock %}

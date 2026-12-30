@@ -1,0 +1,14 @@
+{% extends "layouts/page.njk" %}
+
+{% block facts %}data-page="search"{% endblock %}
+
+{% block main %}
+<article>
+  {# search.js puts the results here. #}
+  <div id="results" aria-live="polite">
+    <h1>Search</h1>
+    <p class="intro">Type part of a show or episode title in the box at the top of the page.</p>
+    <noscript><p>Search needs JavaScript. You can also <a href="/shows/">browse every show from A to Z</a>.</p></noscript>
+  </div>
+</article>
+{% endblock %}

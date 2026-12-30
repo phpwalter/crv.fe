@@ -1,0 +1,53 @@
+{% extends "layouts/page.njk" %}
+
+{% block facts %}data-page="notice"{% endblock %}
+
+{% block main %}
+<article>
+  <header>
+    <h1>Help</h1>
+  </header>
+  <section aria-labelledby="find">
+    <h2 id="find">Finding a show, an episode or a person</h2>
+    <ul>
+      <li><b>By name:</b> type part of a show or episode title in the search box at the top of any page.</li>
+      <li><b>By letter or kind:</b> <a href="/shows/">All shows</a> runs from A to Z. You can narrow it to one genre, or put the oldest shows first.</li>
+      <li><b>By genre:</b> pick one from <a href="/genre/">the list of genres</a>.</li>
+      <li><b>By person:</b> the search box doesn’t look for people. Use the box on the <a href="/people/">Radio people</a> page instead.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="play">
+    <h2 id="play">Playing an episode</h2>
+    <p>If an episode can be played, its page has a round Play button. Press it to start and press it again to pause. Drag the slider beside it to move through the episode. On a computer, a second slider changes the volume; on a phone, use the phone’s own volume buttons.</p>
+    <p>If there is no Play button, we can’t play that episode here yet.</p>
+  </section>
+  <section aria-labelledby="labels">
+    <h2 id="labels">What the labels mean</h2>
+    <ul>
+      <li><b>To play:</b> how many of a show’s episodes you can hear on this site.</li>
+      <li><b>In collection:</b> we have a recording, but that doesn’t always mean you can play it here.</li>
+      <li><b>No audio yet:</b> we have no recordings of the show or episode.</li>
+      <li><b>Logged:</b> how many of a show’s episodes we have listed.</li>
+      <li><b>Surviving:</b> how many of those are known to exist as recordings, whether or not we have them.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="trouble">
+    <h2 id="trouble">If an episode won’t play</h2>
+    <ul>
+      <li>Check the volume on your device and, on a computer, on the page.</li>
+      <li>Reload the page and press Play again.</li>
+      <li>If you see “Too many listeners right now”, wait a minute and try again.</li>
+      <li>Make sure JavaScript is on in your browser. The player and the search box need it.</li>
+    </ul>
+    <p>If it still won’t play, <a href="/contact/">tell us</a> which episode it is and what you see.</p>
+  </section>
+  <section aria-labelledby="wrong">
+    <h2 id="wrong">Something is wrong or missing</h2>
+    <p>Email <a href="mailto:support@crv.pro">support@crv.pro</a> with the address of the page, what should change and where you found it. If you know a show well, you can <a href="/curate/">offer to help curate it</a>.</p>
+  </section>
+  <section aria-labelledby="access">
+    <h2 id="access">If the site is hard to use</h2>
+    <p>If something here doesn’t work with your keyboard, screen reader or other aid, please email us and say which page it was. We want to fix it.</p>
+  </section>
+</article>
+{% endblock %}

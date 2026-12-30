@@ -1,26 +1,18 @@
-{# Episode player (featured show pages); needs static/js/player.js. #}
-{% macro player(p, title, variant = "") %}
-<div class="player{% if variant %} player--{{ variant }}{% endif %}" data-episode="{{ p.episodeId }}" data-api="{{ p.apiUrl }}" data-key="{{ p.key }}" data-title="{{ title }}">
-  <button class="player__toggle" type="button" aria-label="Play “{{ title }}”">
-    <svg class="player__icon player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-    <svg class="player__icon player__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
-  </button>
-  <span class="player__time" data-current>0:00</span>
-  <input class="player__seek" type="range" min="0" max="0" step="1" value="0" aria-label="Position" disabled>
-  <span class="player__time" data-duration>–:––</span>
-  <span class="player__rule" aria-hidden="true"></span>
-  <svg class="player__vol-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-  <input class="player__volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
-  <p class="player__msg" role="status" hidden></p>
+{# An episode's player: `p` has its stream (needs static/js/player.js); without one, the button is off and `off` says why. #}
+{% macro player(p, title, off) %}
+{% if p %}
+<div class="player" data-episode="{{ p.episodeId }}" data-api="{{ p.apiUrl }}" data-key="{{ p.key }}" data-title="{{ title }}">
+  <button type="button" aria-label="Play “{{ title }}”"></button>
+  <span data-current>0:00</span>
+  <input class="seek" type="range" min="0" max="0" step="1" value="0" aria-label="Position" disabled>
+  <span data-duration>–:––</span>
+  <input class="volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+  <p role="status" hidden></p>
 </div>
-{% endmacro %}
-
-{# A switched-off player: same shape, nothing to play; `note` says why. #}
-{% macro playerOff(title, note, variant = "") %}
-<div class="player{% if variant %} player--{{ variant }}{% endif %} is-off" role="group" aria-label="{{ note }}">
-  <button class="player__toggle" type="button" disabled aria-label="{{ note }}: “{{ title }}”">
-    <svg class="player__icon player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-  </button>
-  <p class="player__note">{{ note }}</p>
+{% else %}
+<div class="player" role="group" aria-label="{{ off }}">
+  <button type="button" disabled aria-label="{{ off }}: “{{ title }}”"></button>
+  <p>{{ off }}</p>
 </div>
+{% endif %}
 {% endmacro %}

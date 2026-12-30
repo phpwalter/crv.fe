@@ -1,0 +1,35 @@
+{% extends "layouts/page.njk" %}
+
+{% block facts %}data-page="notice"{% endblock %}
+
+{% block main %}
+<article>
+  <header>
+    <h1>Contact</h1>
+  </header>
+  <section aria-labelledby="email">
+    <h2 id="email">Email us</h2>
+    <p>Write to <a href="mailto:support@crv.pro">support@crv.pro</a>. For trouble with search or playing an episode, the <a href="/help/">Help page</a> may have a quicker answer.</p>
+  </section>
+  <section aria-labelledby="include">
+    <h2 id="include">What to tell us</h2>
+    <ul>
+      <li><b>A mistake on a page:</b> the page’s address, what should change and your source, if you have one.</li>
+      <li><b>Something that doesn’t work:</b> the page’s address, what you did, what happened, and your browser and device.</li>
+      <li><b>Your personal information:</b> what you would like to see, corrected or deleted. Write from the address you used with us. The <a href="/privacy/">Privacy Policy</a> explains your choices.</li>
+      <li><b>A page about you or a relative:</b> which page it is and what is wrong or should not be there.</li>
+    </ul>
+    <p>To help look after a show, please use the <a href="/curate/">curator form</a> instead.</p>
+  </section>
+  <section aria-labelledby="copyright">
+    <h2 id="copyright">Copyright concerns</h2>
+    <p>If you believe something on this site uses your work without permission, email <a href="mailto:support@crv.pro?subject=Copyright">support@crv.pro</a> with “Copyright” in the subject line. Please include:</p>
+    <ul>
+      <li>the work you mean, and the address of the page or recording;</li>
+      <li>your name and how to reach you;</li>
+      <li>whether you own the rights or act for the owner;</li>
+      <li>a statement that you believe in good faith the use isn’t allowed, and that what you tell us is accurate.</li>
+    </ul>
+  </section>
+</article>
+{% endblock %}

@@ -1,64 +1,37 @@
-{% extends "layouts/base.njk" %}
-{% from "partials/tiles.njk" import tiles as tileRow %}
-{% from "partials/episode-table.njk" import listenMark %}
-{% set listenShown = (episodes | selectattr("listen") | length) > 0 %}
+{% extends "pages/show-episodes.njk" %}
+{# One kind of episode of a show with its own feature.json, or all of them (crv.gen src/build/feature.js): the episode list
+   under a painted banner, with links to the other kinds. #}
+{% from "partials/show-parts.njk" import episodeFilter, sectionTile %}
 {% set c = category %}
 
 {% block preload %}
 {% if c.banner %}<link rel="preload" as="image" imagesrcset="{{ c.banner.srcset }}" imagesizes="{{ c.banner.sizes }}" fetchpriority="high">{% endif %}
 {% endblock %}
 
-{% block main %}
-{% include "partials/breadcrumb.njk" %}
+{% block facts %}{{ super() }} data-category="{{ c.slug }}"{% endblock %}
 
-<article class="show-category">
-  {% if c.banner %}
-  {# The banner's lettering names the category; the heading says which show. #}
-  <h1 class="category-banner">
-    <img src="{{ c.banner.src }}" srcset="{{ c.banner.srcset }}" sizes="{{ c.banner.sizes }}"
-         width="{{ c.banner.width }}" height="{{ c.banner.height }}" alt="{{ c.heading }}" fetchpriority="high">
-  </h1>
-  {% else %}
-  <h1 class="page-title">{{ c.heading }}</h1>
-  {% endif %}
+{% block opening %}
+  <header>
+    {% if c.banner %}
+    <figure class="banner"><img src="{{ c.banner.src }}" srcset="{{ c.banner.srcset }}" sizes="{{ c.banner.sizes }}" width="{{ c.banner.width }}" height="{{ c.banner.height }}" alt="" fetchpriority="high"></figure>
+    {% endif %}
+    <h1>{{ c.heading }}</h1>
+    {% if c.intro %}<p class="intro">{{ c.intro }}</p>{% endif %}
+  </header>
+{% endblock %}
 
-  <div class="category-about">
-    {% if c.intro %}<p class="category-intro">{{ c.intro }}</p>{% endif %}
-    <p class="category-count"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a> · {{ c.count }}</p>
-  </div>
+{% block listhead %}
+    <h2>Episodes</h2>
+    {{ episodeFilter(episodes | selectattr("on_hand") | length, episodes.length) }}
+{% endblock %}
 
-  <section class="shelf" aria-labelledby="episodes-title">
-    <div class="shelf__head">
-      <h2 id="episodes-title">Episodes</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-      <span class="shelf__count">{{ episodes.length }}</span>
-    </div>
-    <table class="episodes">
-      <thead>
-        <tr><th scope="col" class="episodes__no">No.</th><th scope="col">Title</th><th scope="col" class="episodes__cats">Categories</th><th scope="col" class="episodes__date">Aired</th>{% if listenShown %}<th scope="col" class="episodes__listen-col"><span class="visually-hidden">Listen</span></th>{% endif %}</tr>
-      </thead>
-      <tbody>
-        {% for e in episodes %}
-        <tr>
-          <td class="episodes__no">{{ e.number if e.number else '' }}</td>
-          <td><a href="{{ e.href }}">{% if e.title %}{{ e.title }}{% else %}<span class="episodes__untitled">Untitled</span>{% endif %}</a></td>
-          <td class="episodes__cats">{% for k in e.categories %}<a class="chip" href="{{ k.href }}">{{ k.name }}</a>{% endfor %}</td>
-          <td class="episodes__date">{{ e.date }}</td>
-          {% if listenShown %}<td class="episodes__listen-col">{{ listenMark(e) }}</td>{% endif %}
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </section>
-
+{% block after %}
   {% if tiles.length %}
-  <section class="browse" aria-labelledby="more-title">
-    <div class="shelf__head">
-      <h2 id="more-title">Browse the Archive</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-    </div>
-    {{ tileRow(tiles) }}
-  </section>
+  <nav id="sections" aria-labelledby="sections-title">
+    <h2 id="sections-title">Browse the Archive</h2>
+    <ul>
+      {% for t in tiles %}{{ sectionTile(t) }}{% endfor %}
+    </ul>
+  </nav>
   {% endif %}
-</article>
 {% endblock %}

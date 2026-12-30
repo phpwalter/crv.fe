@@ -1,0 +1,99 @@
+{#
+  Pages on the fixed structure. The HTML is the same whatever the page looks like: names say what a thing is, facts are
+  in data attributes, and nothing here is only for decoration. The look is the style sheets in assets.looks[look];
+  base.css holds the behavior. Do not add a style attribute, a look's name or an element that only decorates.
+#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:type" content="{{ page.ogType or 'website' }}">
+  <meta property="og:title" content="{{ page.ogTitle or page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:url" content="{{ page.canonical }}">
+  {% if page.ogImage %}<meta property="og:image" content="{{ page.ogImage }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0b0908">
+
+  {% block preload %}{% endblock %}
+  <link rel="stylesheet" href="{{ assets.fontFaces }}">
+  <link rel="stylesheet" href="{{ assets.base }}">
+  {% for sheet in assets.looks[look] %}
+  <link rel="stylesheet" href="{{ sheet }}">
+  {% endfor %}
+
+  {% for item in jsonld %}
+  <script type="application/ld+json">{{ item | jsonLd | safe }}</script>
+  {% endfor %}
+</head>
+<body {% block facts %}{% endblock %}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="logo" href="/"{% if page.isHome %} aria-current="page"{% endif %}><img src="{{ images.logo.src }}" srcset="{{ images.logo.srcset }}" sizes="220px" width="{{ images.logo.width }}" height="{{ images.logo.height }}" alt="{{ site.name }}"></a>
+    <search>
+      <form action="/search/" method="get">
+        <label for="q">Find a show or episode</label>
+        <input id="q" type="search" name="q" placeholder="Find a show or episode" autocomplete="off">
+        <div class="hits" hidden></div>
+      </form>
+    </search>
+    <button class="menu" type="button" popovertarget="menu">Menu</button>
+    {# A row of links on a wide screen; on a phone the button opens it, with the footer's links too. #}
+    <nav id="menu" aria-label="Main" popover>
+      <ul>
+        <li><a href="/shows/">All shows</a></li>
+        <li><a href="/shows/?a=1">Recordings</a></li>
+      </ul>
+      <ul class="more">
+        {% for item in footerNav %}
+        <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <nav id="genres" aria-label="Genres">
+      <ul>
+        {% for t in genreTabs %}
+        <li><a href="{{ t.href }}"{% if t.current %} aria-current="page"{% endif %}>{{ t.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    {% block main %}{% endblock %}
+  </main>
+  {% from "partials/icons.njk" import socialIcon %}
+  <footer>
+    <nav aria-label="Footer">
+      <ul>
+        {% for item in footerNav %}
+        <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% if social.length %}
+    <ul class="social">
+      {% for s in social %}
+      <li><a href="{{ s.url }}" rel="me noopener" aria-label="{{ site.name }} on {{ s.name }}">{{ socialIcon(s.key) }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <p>© {{ site.year }} {{ site.name }}. All rights reserved.</p>
+  </footer>
+  <script src="{{ assets.js }}/search.js" defer></script>
+  <script src="{{ assets.js }}/page.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

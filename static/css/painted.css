@@ -1,0 +1,138 @@
+/* What the four painted looks (jungle, parlor, harbor, mystery) share: lettering, frames, and the opening and section
+   pages of the shows that have a featured episode. Loaded between house.css and the look (crv.gen src/render/static.js).
+   The painted panels themselves are in each look: published art, with everything on it placed in percent of the art. */
+article { --track: #ffffff26; --bbg: var(--go); --bink: #14100a; --panel-ink: var(--title); --disp: 'Painted Garamond', Georgia, serif; --body: 'Painted Garamond', Georgia, serif; --cb: 1px solid var(--go); font-size: 19px; }
+h1, section h2, #sections h2 { font-weight: 600; color: var(--title); }
+section h2, #sections h2 { font-size: 28px; letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  article { font-size: 17px; }
+  section h2, section h2 > button, #sections h2 { font-size: 20px; letter-spacing: .06em; }
+}
+
+/* ---------- Opening: a framed title piece with the lead and the facts beside it ---------- */
+[data-page="show"] article > header:has(> dl) { display: block; margin: 12px var(--side) 0; padding: 0; overflow: visible; }
+[data-page="show"] header > dl { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; font-size: 16px; line-height: 1.45; padding-top: 6px; border-top: 1px solid var(--line); }
+[data-page="show"] header > dl :is(dt, dd) { display: inline; font-size: 15px; font-weight: 400; }
+[data-page="show"] header > dl dt { margin-right: 4px; }
+[data-page="show"] header > dl dd + dd::before { content: "\a0· "; }
+[data-page="show"] header > dl a { color: var(--title); text-decoration: none; }
+header:has(> dl) .banner { width: 100%; margin: 0; }
+header:has(> dl) .lead { margin: 8px 0; }
+
+/* ---------- The sections below ---------- */
+[data-page="show"] .people li > img { height: 84px; }
+[data-page="show"] #episodes .all { margin-top: 12px; }
+[data-page="show"] #episodes .all a { display: inline-block; min-height: 0; padding: 9px 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; }
+[data-page="show"] #episodes .all a::after { content: " \2192"; }
+#sources span { color: var(--dim); }
+
+/* ---------- The featured episode and the sections, on a phone: a picture, a title and plain buttons ---------- */
+.spotlight { margin: 10px var(--side) 0; padding: 0; gap: 8px; }
+#featured h2 { font: 600 21px/1.1 var(--body); letter-spacing: 0; text-transform: none; }
+#featured h2 a { text-decoration: underline; text-underline-offset: 4px; }
+#featured .kicker { font-size: 14px; font-weight: 700; color: var(--dim); }
+#featured .player span { display: none; }
+#featured .date { font-size: 15px; line-height: 1.3; color: var(--dim); }
+#featured .player { gap: 10px; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); }
+#sections b { font-weight: 600; }
+@media (max-width: 760px) {
+  #featured figure { align-self: center; }
+  #featured .player:has(button:disabled) { font-size: 15px; line-height: 1.3; color: var(--dim); }
+  #featured .player button { width: 44px; height: 44px; }
+  #featured .player button:disabled { display: none; }
+  [data-page="show"] article > section { margin-inline: var(--side); padding: 0 0 16px; }
+  [data-page="show"] article > section[data-folded] { padding-bottom: 0; }
+  [data-page="show"] article > section h2 { margin: 0; }
+}
+
+@media (min-width: 761px) {
+  [data-page="show"] article > header:has(> dl) { display: grid; grid-template: auto 1fr auto / minmax(0, 560px) minmax(0, 1fr); column-gap: 26px; margin-top: 58px; padding: 12px; border: 3px solid var(--go); background: var(--card); }
+  header:has(> dl) .banner { grid-area: 1 / 1 / -1 / 2; }
+  /* Less the line's leading, so the first line's capitals meet the top of the title piece. */
+  header:has(> dl) .lead { grid-area: 1 / 2; max-width: none; margin: -.3em 0 0; font-size: 17.28px; line-height: 1.5; }
+  [data-page="show"] header > dl { grid-area: 3 / 2; gap: 6px 22px; margin: 12px 0 -4px; padding-top: 10px; }
+  [data-page="show"] header > dl dt { margin-right: 6px; font-size: 11.84px; letter-spacing: .14em; text-transform: uppercase; color: var(--go); }
+  [data-page="show"] header > dl dd { font-size: 16px; }
+  .spotlight { margin-top: 12px; padding: 12px; gap: 14px; border: 3px solid var(--go); background: var(--card); }
+  [data-page="show"] article > section { padding-top: 26px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  [data-page="show"] article > header:has(> dl) { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: 18px; }
+  header:has(> dl) .lead { font-size: 15.68px; }
+}
+
+/* ---------- The section pages: Stories, a serial, Characters, a character, Cast, Writers, Crew ---------- */
+header:has(> .show-link) { margin-top: 0; }
+header:has(> .show-link) > figure { margin: 0; }
+header:has(> .show-link) figure img { border: 1.5px solid var(--go); border-radius: 0; }
+header:has(> .show-link) .portrait img { height: auto; max-height: none; aspect-ratio: 1; }
+header > .show-link { font-size: 14px; }
+header > .show-link a { display: inline-block; padding: 6px 0; color: var(--go); text-decoration: underline; text-underline-offset: 4px; }
+article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-height: 1.1; }
+.show-link ~ .intro { margin: 4px 0 0; font-size: 16px; line-height: 1.35; }
+#in-this-show a { color: var(--title); font-weight: 400; }
+#in-this-show [aria-current] { color: var(--ink); }
+#in-this-show ~ section { padding-top: 12px; }
+:is(#story-list, #parts) h2 { margin: 0; font-size: 20px; font-style: italic; letter-spacing: 0; text-transform: none; }
+:is(#story-list, #parts) h2 a { display: inline-block; padding: 3px 0; color: var(--ink); text-decoration: none; }
+:is(#story-list, #parts) h2 a:hover { color: var(--title); }
+#story-list ol { display: grid; gap: 8px; }
+#story-list li { padding: 9px 12px; border: 1.5px solid var(--line); background: var(--card); }
+#story-list .count, #parts .number { font-size: 14px; color: var(--go); }
+:is(#story-list, #parts) .teaser { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 16px; }
+#parts .teaser { -webkit-line-clamp: 3; line-clamp: 3; line-height: 1.35; }
+#parts li { border-top: 0; border-bottom: 1px solid var(--line); }
+[data-page="serial"] #characters dt { font-weight: 700; }
+[data-page="serial"] #characters dd { color: inherit; }
+[data-page="serial"] .neighbors { margin-top: 0; border-top: 0; }
+[data-page="serial"] .neighbors a { color: var(--title); font-size: 18px; font-style: italic; font-weight: 400; text-decoration: none; }
+@media (max-width: 760px) { [data-page="serial"] .neighbors a { font-size: 16px; } }
+[data-page="serial"] .neighbors small { font-size: 13px; font-style: normal; letter-spacing: .14em; text-transform: uppercase; }
+.first-heard h3 { font-weight: 700; }
+.first-heard .credit { font-size: 15px; }
+.first-heard h2 a:not(:hover) { text-decoration: none; }
+#in-this-show ~ section:not(#characters) .people { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+#in-this-show ~ section:not(#characters) .people li { padding: 7px 10px; border: 1.5px solid var(--line); background: var(--card); }
+#in-this-show ~ section:not(#characters) .people li > img { height: auto; aspect-ratio: 1; border: 2px solid var(--go); border-radius: 50%; }
+#in-this-show ~ section:not(#characters) .people h3 { font-size: 18px; }
+#in-this-show ~ section:not(#characters) .people a { text-decoration: none; }
+#in-this-show ~ section:not(#characters) .people .credit { font-size: 14px; color: var(--go); }
+#in-this-show ~ section:not(#characters) .people .credit + p { font-size: 14px; font-style: italic; }
+#in-this-show ~ .back { margin-top: 6px; }
+#in-this-show ~ .back a::before { content: "\2190  "; }
+
+@media (min-width: 761px) {
+  header:has(> .show-link) { padding: 12px; border: 3px solid var(--go); background: var(--card); }
+  header:has(> .show-link):not(:has(figure)) { padding: 18px 22px; }
+  header > .show-link { font-size: 13.6px; letter-spacing: .16em; text-transform: uppercase; }
+  header > .show-link a { padding: 0; text-decoration: none; }
+  article .show-link ~ h1 { margin-top: 4px; font-size: clamp(46px, 5.6vw, 84px); line-height: 1; }
+  .show-link ~ .intro { margin-top: 10px; font-size: 17.92px; line-height: 1.45; }
+  #in-this-show { margin-bottom: 4px; }
+  #in-this-show ul { gap: 6px 22px; padding-block: 8px; }
+  #in-this-show a { padding: 0; font-size: 14.4px; letter-spacing: .12em; text-transform: uppercase; }
+  #in-this-show ~ section { padding-top: 26px; }
+  :is(#story-list, #parts):is(#story-list, #parts) { padding-top: 14px; }
+  #story-list ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  #story-list li { padding: 14px 18px; }
+  :is(#story-list, #parts) h2 { font-size: 27px; line-height: 1.1; }
+  :is(#story-list, #parts) h2 a { display: inline; }
+  #story-list .count { display: block; margin: 2px 0 6px; font-size: 12.8px; letter-spacing: .14em; line-height: 1.45; text-transform: uppercase; }
+  :is(#story-list, #parts) .teaser { display: block; font-size: inherit; line-height: 1.45; }
+  #parts li { padding: 14px 0; }
+  #parts .number { margin-top: 2px; font-size: 13.6px; letter-spacing: .14em; text-transform: uppercase; }
+  #parts .teaser { margin-top: 6px; line-height: 1.5; }
+  #parts .episode { margin-top: 4px; font-size: 12.8px; letter-spacing: .1em; text-transform: uppercase; }
+  [data-page="serial"] #characters dl div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; }
+  [data-page="characters"] #in-this-show ~ #characters li > img { grid-row: 1; width: 112px; height: 112px; }
+  [data-page="characters"] #in-this-show ~ #characters li > h3 { grid-area: 2 / 1 / auto / -1; }
+  #in-this-show ~ section:not(#characters) .people { gap: 14px; }
+  #in-this-show ~ section:not(#characters) .people li { grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; padding: 12px; }
+  #in-this-show ~ section:not(#characters) .people li > img { width: 96px; }
+  #in-this-show ~ section:not(#characters) .people h3 { font-size: 20px; }
+  #in-this-show ~ section:not(#characters) .people .credit { font-size: 13.6px; letter-spacing: .08em; text-transform: uppercase; }
+  #in-this-show ~ section:not(#characters) .people .credit + p { margin-top: 4px; font-size: inherit; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  header:has(> .show-link) { grid-template-columns: 200px minmax(0, 1fr); }
+}

@@ -1,0 +1,75 @@
+/* Black and gold, for the pages that belong to no show. */
+article { --bg: #100d0b; --ink: #f8ecd2; --dim: #bfae91; --line: #c9973a55; --go: #f0bd58; --track: #c9973a40; --bbg: #f0bd58; --bink: #1a120a; --panel: #221a13; --title: #ffe6a6; --disp: 'Josefin Sans', sans-serif; --body: 'Josefin Sans', system-ui, sans-serif; --cb: 2px solid #c9973a; }
+h1, section h2 { font-weight: 700; text-transform: uppercase; }
+h1 { line-height: .98; letter-spacing: .02em; }
+section h2, :where(#all-shows, #sent) h2 { font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: .05em; text-transform: uppercase; color: #ffdf94; }
+#all-shows h2 { font-size: 34px; }
+.portrait img { outline: 2px solid #c9973a; outline-offset: 3px; }
+#letters a { border: 1px solid #c9973a; padding-top: 4px; }
+:is(.more-rows, .action) { padding-top: 3px; background: var(--gold); text-transform: uppercase; letter-spacing: .04em; clip-path: polygon(10px 0, calc(100% - 10px) 0, calc(100% - 10px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 10px) calc(100% - 6px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 6px), 0 calc(100% - 6px), 0 6px, 10px 6px); }
+@media (max-width: 760px) {
+  section h2, :where(#all-shows, #sent) h2 { font-size: 26px; }
+  .portrait img { border-width: 1px; outline: 0; }
+}
+/* ---------- Show covers: a double frame with stepped corners ---------- */
+.shows li { container-type: inline-size; }
+.shows img { width: calc(100% - 10px); margin: 5px; }
+.shows a::after { inset: 5px 5px auto; outline: 2px solid #c9973a; outline-offset: 3px; }
+.shows a::before { content: ""; position: absolute; z-index: 1; inset: 7px 7px auto; height: calc(80cqi - 12px); border: 0 solid; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cdefs%3E%3Cg id='c'%3E%3Cpath d='M0 0H15V5H10V10H5V15H0Z' fill='%230b0908'/%3E%3Cpath d='M15 0V5H10V10H5V15H0' fill='none' stroke='%23dcae52' stroke-width='1.6'/%3E%3Cpath d='M0 0H5V5H0Z' fill='%23dcae52'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23c' transform='rotate(0 24 24)'/%3E%3Cuse href='%23c' transform='rotate(90 24 24)'/%3E%3Cuse href='%23c' transform='rotate(180 24 24)'/%3E%3Cuse href='%23c' transform='rotate(270 24 24)'/%3E%3C/svg%3E") 16 / 12px; }
+.shows .stock { margin-top: 21px; }
+/* A show without art: its name and years over the genre's scene. */
+.shows cite { position: absolute; inset: 7px 7px auto; height: calc(80cqi - 12px); display: grid; grid-template-rows: 61.5%; place-items: center; padding: 7% 6% 0; text-align: center; text-transform: uppercase; text-shadow: 0 0 10px #000, 0 2px 4px #000; line-height: 1.02; font-weight: 700; font-size: calc(var(--letters) * (100cqi - 14px)); color: #ffe6a6; }
+.shows cite, #all-shows [data-art="none"]::after { background: repeating-conic-gradient(from -90deg at 50% 112%, #f0bd5840 0 5deg, #0000 5deg 10deg), radial-gradient(circle at 50% 112%, #0b0908 34%, #0000 34.5%), linear-gradient(#0b090870, #0b090899); }
+.shows small { position: absolute; inset: calc(74.4cqi - 4px) 7px auto; transform: translateY(-100%); text-align: center; font-size: max(6cqi, 9px); color: #ffdf94; }
+.shows [data-lettering="20"] { --letters: .152; }
+.shows [data-lettering="16"] { --letters: .1216; }
+.shows [data-lettering="13"] { --letters: .0988; }
+.shows [data-lettering="11"] { --letters: .0836; }
+.shows [data-lettering="9"] { --letters: .0684; }
+@media (max-width: 760px) {
+  .shows img { width: 100%; margin: 0; }
+  .shows a::after { inset: 0 0 auto; border-width: 1px; outline: 0; }
+  .shows a::before { inset: 1px 1px auto; height: calc(80cqi - 2px); border-image-width: 8px; }
+  .shows cite { inset: 1px 1px auto; height: calc(80cqi - 2px); font-size: calc(var(--letters) * (100cqi - 2px)); }
+  .shows small { inset: 74.4cqi 1px auto; }
+  .shows .stock { margin: 11px 0 2px; }
+}
+/* ---------- Genre pages ---------- */
+[data-page="genre"] figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 30%, #100d0b); }
+[data-page="genre"] h1 { text-shadow: 0 2px 14px #000; }
+/* A triple gold rule runs from a heading to the end of its line. */
+:is([data-page="genre"], [data-page="home"]) section h2 { display: flex; align-items: center; gap: 22px; }
+:is([data-page="genre"], [data-page="home"]) section h2::after { content: ""; flex: 1; height: 13px; background: linear-gradient(#c9973a 0 2px, #0000 2px 5px, #c9973a 5px 8px, #0000 8px 11px, #c9973a 11px); }
+.kinds a { outline: 2px solid #c9973a; outline-offset: 4px; background: #0b0908; }
+.kinds a:hover, .kinds a:hover b { background: #3a2b18; }
+.kinds b { background: #0b0908; text-transform: uppercase; letter-spacing: .05em; color: #ffdf94; }
+[data-page="genres"] article, #stories { background: repeating-conic-gradient(from -90deg at 50% 100%, #2a1e10 0 4deg, #100d0b 4deg 8deg); border-block: 2px solid #c9973a; }
+@media (max-width: 760px) {
+  :is([data-page="genre"], [data-page="home"]) section h2 { gap: 10px; font-size: min(19px, 4.8vw); letter-spacing: .01em; }
+  .kinds a { outline: 0; }
+  .kinds b { background: none; letter-spacing: 0; }
+}
+/* ---------- Home ---------- */
+[data-page="home"] article > header { background: repeating-conic-gradient(from -90deg at 50% 100%, #2a1e10 0 4deg, #100d0b 4deg 8deg); border-bottom: 2px solid #c9973a; }
+[data-page="home"] header figure { --steps: polygon(34px 0, calc(100% - 34px) 0, calc(100% - 34px) 12px, calc(100% - 17px) 12px, calc(100% - 17px) 24px, 100% 24px, 100% calc(100% - 24px), calc(100% - 17px) calc(100% - 24px), calc(100% - 17px) calc(100% - 12px), calc(100% - 34px) calc(100% - 12px), calc(100% - 34px) 100%, 34px 100%, 34px calc(100% - 12px), 17px calc(100% - 12px), 17px calc(100% - 24px), 0 calc(100% - 24px), 0 24px, 17px 24px, 17px 12px, 34px 12px); padding: 9px; background: var(--gold); clip-path: var(--steps); }
+[data-page="home"] header figure img { clip-path: var(--steps); }
+#stories h2 { padding: 8px 0 4px 12px; background: #100d0b; }
+#a-to-z { border-top: 2px solid #c9973a; }
+#voices b { color: #ffdf94; }
+/* Portraits in arches: gold, black and gold, one inside the other. */
+#voices figure { --arch: polygon(50% 0, 66% 5%, 66% 9%, 82% 14%, 82% 18%, 100% 24%, 100% 100%, 0 100%, 0 24%, 18% 18%, 18% 14%, 34% 9%, 34% 5%); --gilt: linear-gradient(135deg, #f6dc92, #c9973a 45%, #f3d684 70%, #a87422); position: relative; isolation: isolate; padding: 11px; background: var(--gilt); }
+#voices figure::before, #voices figure::after { content: ""; position: absolute; z-index: -1; inset: 4px; background: #0b0908; }
+#voices figure::after { inset: 8px; background: var(--gilt); }
+#voices :is(figure, img), #voices figure::before, #voices figure::after { clip-path: var(--arch); }
+#voices img { filter: sepia(.5) contrast(1.08); }
+@media (max-width: 760px) {
+  [data-page="home"] header figure { --steps: none; padding: 4px; }
+  [data-page="home"] section:has(.all) h2::after { content: none; }
+  #stories h2 { padding-left: 0; }
+  #voices figure { --arch: none; padding: 6px; }
+  #voices figure::before { inset: 2px; }
+  #voices figure::after { inset: 4px; }
+}
+/* ---------- The curator form ---------- */
+#apply :is(p > label, legend) { color: #ffdf94; }
+[data-page="apply"] figure img { border: 2px solid #c9973a; outline: 2px solid #c9973a; outline-offset: 3px; }

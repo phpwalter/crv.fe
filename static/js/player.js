@@ -17,12 +17,12 @@
   }
 
   function init(el) {
-    var toggle = el.querySelector('.player__toggle');
-    var seek = el.querySelector('.player__seek');
-    var volume = el.querySelector('.player__volume');
+    var toggle = el.querySelector('button');
+    var seek = el.querySelector('.seek');
+    var volume = el.querySelector('.volume');
     var current = el.querySelector('[data-current]');
     var total = el.querySelector('[data-duration]');
-    var msg = el.querySelector('.player__msg');
+    var msg = el.querySelector('[role="status"]');
     var title = el.dataset.title || 'this episode';
     var audio = new Audio();
     audio.preload = 'none';

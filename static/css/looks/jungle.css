@@ -1,0 +1,39 @@
+/* Painted board, jungle green: Adventures by Morse. */
+article { --bg: #10261a; --card: #173420; --panel: #1d4429; --ink: #f4ecd6; --dim: #bfb594; --line: #d9b25f66; --go: #d9b25f; --title: #f2d78f; }
+
+/* The featured serial, and a picture card for each section. */
+#featured { padding: 10px; border: 1.5px solid var(--go); }
+#featured figure { align-self: start; border: 2px solid var(--go); }
+#featured .kicker { margin-bottom: 4px; padding-bottom: 2px; border-bottom: 1.5px solid var(--go); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+#featured h2 { font-style: italic; font-weight: 700; color: var(--ink); }
+#featured h2 a { text-decoration: none; }
+#featured h2 a:hover { color: var(--title); }
+#featured .parts { margin-top: 4px; font-size: 14px; letter-spacing: .04em; color: var(--dim); }
+#featured .parts a { color: var(--title); text-decoration: none; }
+#featured .player { grid-column: 1 / -1; margin-top: 12px; }
+#featured .player:has(button:disabled) { display: none; }
+#sections ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#sections a { display: flex; flex-direction: column; min-height: 0; padding: 0; border: 1.5px solid var(--go); color: var(--ink); text-align: center; }
+#sections a:is(:hover, :focus-visible) { border-color: var(--title); background: var(--panel); }
+#sections a:hover b { color: var(--title); }
+#sections img { width: 100%; height: auto; aspect-ratio: 1.7; }
+#sections b { margin: 4px 4px 0; font-size: 16px; font-weight: 700; line-height: 1.45; text-transform: uppercase; }
+#sections small { margin-bottom: 5px; }
+@media (min-width: 761px) {
+  .spotlight { grid-template-columns: calc((100% - 42px) * .43) minmax(0, 1fr); }
+  #featured { padding: 12px; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: 16px; }
+  #featured h2 a::after { inset: 12px auto auto 12px; width: calc((100% - 40px) * .46); aspect-ratio: 317 / 214; }
+  #featured .kicker { margin-bottom: 6px; padding-bottom: 6px; font-size: 15.68px; }
+  #featured h2 { margin: 0; font-size: clamp(1.35rem, 2.1vw, 2rem); }
+  #featured .teaser { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; margin-top: 8px; font-size: 17.28px; font-style: italic; line-height: 1.35; }
+  #featured .parts { margin-top: 10px; font-size: 14.4px; }
+  #sections ul { gap: 14px; height: 100%; }
+  #sections img { aspect-ratio: 284 / 226; }
+  #sections b { margin: 8px 12px 0; padding-bottom: 6px; border-bottom: 1.5px solid var(--go); font-size: clamp(1.15rem, 1.9vw, 1.75rem); letter-spacing: .05em; }
+  #sections small { margin: 4px 0 8px; font-size: 12.8px; letter-spacing: .12em; text-transform: uppercase; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .spotlight { grid-template-columns: minmax(0, 1fr); }
+  #featured { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); }
+  #featured h2 a::after { width: 260px; }
+}

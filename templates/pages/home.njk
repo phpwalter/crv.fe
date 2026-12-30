@@ -1,49 +1,52 @@
-{% extends "layouts/base.njk" %}
-{% from "partials/cards.njk" import showCard, genreCard %}
+{% extends "layouts/page.njk" %}
+{% from "partials/show-parts.njk" import showCard, genreTile %}
 
 {% block preload %}
-  <link rel="preload" as="image" imagesrcset="{{ home.hero.srcset }}" imagesizes="{{ home.hero.sizes }}" fetchpriority="high">
+  <link rel="preload" as="image" href="{{ assets.img }}/onair-gold.webp" fetchpriority="high">
 {% endblock %}
 
+{% block facts %}data-page="home"{% endblock %}
+
 {% block main %}
-<section class="hero" aria-labelledby="hero-title">
-  {# The title lettering is part of the art: the image is the heading. #}
-  <h1 id="hero-title" class="hero__title">
-    <img src="{{ home.hero.src }}" srcset="{{ home.hero.srcset }}" sizes="{{ home.hero.sizes }}"
-         width="{{ home.hero.width }}" height="{{ home.hero.height }}" alt="{{ home.hero.alt }}" fetchpriority="high">
-  </h1>
-  <div class="hero__text">
-    <p class="hero__subtitle">{{ home.subtitle }}</p>
-    <p class="hero__intro">{{ home.intro }}</p>
-  </div>
-  <a class="hero__cta" href="/shows/">Explore the Archive <span aria-hidden="true">→</span></a>
-</section>
+<article>
+  <header>
+    <h1>Great stories live on</h1>
+    <p>Step into {{ home.showCount }} radio shows from the golden age. {{ home.collectionCount }} of them have recordings in the collection.</p>
+    <a class="action" href="/shows/">Choose a show</a>
+    <figure><img src="{{ assets.img }}/onair-gold.webp" width="788" height="444" alt="An actress reads her script at the microphone while the On Air sign glows" fetchpriority="high"></figure>
+  </header>
 
-<ul class="stats" aria-label="The collection">
-  {% for s in home.stats %}
-  <li{% if s.wide %} class="stats__wide"{% endif %}><strong>{{ s.value }}</strong> <span>{{ s.label }}</span></li>
-  {% endfor %}
-</ul>
+  <section id="collection" aria-labelledby="collection-title">
+    <h2 id="collection-title">In the collection</h2>
+    <ul class="shows">
+      {% for s in home.shows %}{{ showCard(s) }}{% endfor %}
+    </ul>
+    <p class="all"><a href="/shows/?a=1">See all {{ home.collectionCount }}</a></p>
+  </section>
 
-<section class="shelf" aria-labelledby="featured-title">
-  <div class="shelf__head">
-    <h2 id="featured-title">Featured Radio Programs</h2>
-    <span class="shelf__rule" aria-hidden="true"></span>
-    <a class="shelf__more" href="/shows/">Browse all shows <span aria-hidden="true">→</span></a>
-  </div>
-  <ul class="grid grid--shows">
-    {% for show in home.shows %}{{ showCard(show) }}{% endfor %}
-  </ul>
-</section>
+  <section id="stories" aria-labelledby="stories-title">
+    <h2 id="stories-title">Pick a kind of story</h2>
+    <ul class="kinds">
+      {% for g in home.genres %}{{ genreTile(g) }}{% endfor %}
+    </ul>
+    <p class="all"><a href="/genre/">See all {{ home.genreCount }}</a></p>
+  </section>
 
-<section class="shelf" aria-labelledby="genres-title">
-  <div class="shelf__head">
-    <h2 id="genres-title">Explore by Genre</h2>
-    <span class="shelf__rule" aria-hidden="true"></span>
-    <a class="shelf__more" href="/genre/">View all genres <span aria-hidden="true">→</span></a>
-  </div>
-  <ul class="grid grid--genres">
-    {% for genre in home.genres %}{{ genreCard(genre) }}{% endfor %}
-  </ul>
-</section>
+  {% if home.voices.length %}
+  <section id="voices" aria-labelledby="voices-title">
+    <h2 id="voices-title">Voices you will know</h2>
+    <ul>
+      {% for v in home.voices %}
+      <li><a href="/people/{{ v.slug }}/"><figure><img src="{{ v.portrait.src }}" srcset="{{ v.portrait.srcset }}" sizes="160px" width="{{ v.portrait.width }}" height="{{ v.portrait.height }}" alt="" loading="lazy" decoding="async"></figure><b>{{ v.name }}</b> <small>{{ v.shows }} shows</small></a></li>
+      {% endfor %}
+    </ul>
+    <p class="all"><a href="/people/">See all {{ home.peopleCount.toLocaleString('en-US') }}</a></p>
+  </section>
+  {% endif %}
+
+  <section id="a-to-z" aria-labelledby="a-to-z-title">
+    <h2 id="a-to-z-title">All {{ home.showCount }} shows, A to Z</h2>
+    <nav id="letters" aria-label="Shows by letter">{% for l in home.letters %}<a href="/shows/#{{ l.id }}">{{ l.label }}</a>{% endfor %}</nav>
+  </section>
+</article>
 {% endblock %}

@@ -1,15 +1,16 @@
-{% extends "layouts/base.njk" %}
-{% from "partials/cards.njk" import genreCard %}
+{% extends "layouts/page.njk" %}
+{% from "partials/show-parts.njk" import genreTile %}
+
+{% block facts %}data-page="genres"{% endblock %}
 
 {% block main %}
-{% include "partials/breadcrumb.njk" %}
-
-<header class="list-head">
-  <h1 class="page-title">Radio Genres</h1>
-  <p class="genre-intro">{{ intro }}</p>
-</header>
-
-<ul class="grid grid--genre-index">
-  {% for g in genres %}{{ genreCard(g, 'eager' if loop.index <= 6 else 'lazy') }}{% endfor %}
-</ul>
+<article>
+  <header>
+    <h1>Pick a kind of story</h1>
+    <p class="intro">{{ intro }}</p>
+  </header>
+  <ul class="kinds">
+    {% for g in genres %}{{ genreTile(g) }}{% endfor %}
+  </ul>
+</article>
 {% endblock %}

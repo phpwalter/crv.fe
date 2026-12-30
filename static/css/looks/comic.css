@@ -1,0 +1,41 @@
+/* Comic book: Adventure and Children's shows. */
+article { --bg: #fff7dc; --ink: #14110f; --dim: #4d443c; --line: #14110f; --go: #d3201f; --track: #14110f30; --bbg: #d3201f; --bink: #fff; --panel: #fff; --disp: 'Bangers', Impact, sans-serif; --body: 'Comic Neue', 'Comic Sans MS', sans-serif; --cb: 3px solid #14110f; --title: #d3201f; --title-shadow: 5px 5px 0 #14110f; --title-stroke: 3px #14110f; }
+[data-page="show"] article > header { --frame: 6px; background: radial-gradient(circle, #ef8d1a 26%, #0000 28%) 0 0 / 15px 15px, linear-gradient(#ffd93b, #ffc21f); border-bottom: 5px solid #14110f; }
+:is(.banner, .scene) { border: var(--frame) solid #14110f; box-shadow: 12px 12px 0 #14110f; }
+.scene img { filter: contrast(1.35) saturate(1.4); }
+.lead { border: 4px solid #14110f; padding: 14px 18px; background: #fff; font-weight: 700; }
+.kind > * { padding: 6px 14px; background: #14110f; color: #ffd93b; }
+body:not([data-page="show"]) h1 { letter-spacing: .02em; }
+.listen { border: 5px solid #14110f; background: #19a3dd; box-shadow: 8px 8px 0 #14110f; }
+.listen .stock { color: #14110f; }
+.listen meter { height: 10px; border: 2px solid #14110f; --track: #fff; }
+.note { border: 3px solid #14110f; padding: 14px 18px; background: #fff; }
+.listen .action, #episodes .all a { border: 4px solid #14110f; font-size: 21px; }
+section h2 { letter-spacing: .03em; }
+#episodes ol { gap: 12px 44px; }
+#episodes li { border: 3px solid #14110f; padding: 4px 14px 4px 8px; background: #fff; }
+#episodes li:is(:nth-child(8n+1), :nth-child(8n+4)) { background: #ffe47a; }
+#episodes li:is(:nth-child(8n+6), :nth-child(8n+7)) { background: #bfe8f8; }
+#episodes :is(cite, .serial, small) { font-weight: 700; }
+#related { background: #d3201f; color: #fff; }
+#related .stock { --fill: #ffd93b; --track: #0004; color: #fff; }
+@media (min-width: 761px) {
+  section h2 { font-size: 54px; }
+}
+@media (max-width: 760px) {
+  :is(.banner, .scene) { --frame: 4px; box-shadow: 6px 6px 0 #14110f; }
+  .scene + h1 { line-height: .92; letter-spacing: .02em; }
+  body:not([data-page="show"]) article { --title-stroke: 2px #14110f; --title-shadow: 2px 2px 0 #14110f; }
+  body:not([data-page="show"]) h1 { font-size: 36px; }
+  [data-page="episodes"] h1 { font-size: 40px; }
+  .lead { border-width: 3px; padding: 9px 12px; }
+  .note { border: 0; padding: 0; background: none; }
+  section h2 { font-size: 32px; }
+  .listen .action, #episodes .all a { font-size: 16px; }
+  #episodes ol { gap: 5px; }
+  #episodes li { border-width: 2px; padding: 0 10px; }
+}
+@media (min-width: 761px) {
+  [data-page="episodes"] h1 { font-size: clamp(66px, 8vw, 118px); line-height: .92; }
+}
+.filter :is([role="group"], input) { border: 3px solid #14110f; }
