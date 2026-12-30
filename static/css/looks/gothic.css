@@ -1,7 +1,6 @@
 /* Gothic horror: Horror shows. */
 article { --bg: #0d1210; --ink: #e6e3d1; --dim: #a3a994; --line: #39443a; --go: #b9d36a; --track: #e6e3d126; --bbg: #7f1416; --bink: #f3ecd8; --panel: #1e2822; --disp: 'Pirata One', Georgia, serif; --body: 'Spectral', Georgia, serif; --cb: 2px solid #4c5a4a; --sc: #d9e79a; --title: #e9e5cf; --title-shadow: 0 0 34px #b9d36a77; }
 .scene img { filter: sepia(1) hue-rotate(48deg) saturate(.95) contrast(1.15) brightness(.95); }
-.listen { border: 2px solid #4c5a4a; background: #0d1210d9; }
 @media (min-width: 761px) {
   section h2 { font-size: 52px; }
 }

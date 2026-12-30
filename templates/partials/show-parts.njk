@@ -56,13 +56,26 @@
 </li>
 {% endmacro %}
 
-{# The facts strip: years, genre, episodes, plays, rank. #}
+{# The facts strip: years, genre, plays, rank. #}
 {% macro facts(list) %}
 <dl>
   {% for f in list %}
   <div><dt>{{ f.label }}</dt>{% if f.lines %}{% for ln in f.lines %}<dd>{{ ln.label }}: {{ ln.value }}</dd>{% endfor %}{% elif f.href %}<dd><a href="{{ f.href }}">{{ f.value }}</a></dd>{% else %}<dd>{{ f.value }}</dd>{% endif %}</div>
   {% endfor %}
 </dl>
+{% endmacro %}
+
+{# How many episodes are known and what became of them: a bar in parts, each named with its count beneath. #}
+{% macro survival(s) %}
+<div class="survival">
+  {% if s.total %}
+  <p><b>{{ s.total | number }} Known {{ 'Episode' if s.total == 1 else 'Episodes' }}</b> and what became of {{ 'it' if s.total == 1 else 'them' }}</p>
+  <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">{% for p in s.parts %}<rect data-part="{{ p.kind }}" x="{{ p.x }}" width="{{ p.width }}" height="1"/>{% endfor %}</svg>
+  <ul>{% for p in s.parts %}<li data-part="{{ p.kind }}"><b>{{ p.count | number }}</b> {{ p.label }}</li>{% endfor %}</ul>
+  {% else %}
+  <p>No episode list yet</p>
+  {% endif %}
+</div>
 {% endmacro %}
 
 {# A section of a show (its stories, its cast, a kind of episode) in a grid: a picture, its name and how much is in it. #}

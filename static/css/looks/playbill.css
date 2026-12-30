@@ -1,6 +1,5 @@
 /* Theater program: Drama, Soaps and every genre without a look of its own. */
 article { --bg: #fbf0d9; --ink: #2a0d0c; --dim: #6d4b3c; --line: #b8741d66; --go: #9a1518; --track: #b8741d44; --bbg: #8c1416; --bink: #fff3d2; --panel: #fffaf0; --disp: 'Limelight', Georgia, serif; --body: 'EB Garamond', Georgia, serif; --cb: 4px solid #c98a2b; font-size: 20px;  }
-.listen { border: 2px solid #c98a2b; background: #fbf0d9; color: #2a0d0c; }
 @media (max-width: 760px) {
   .scene + h1 { color: #ffe2a0; }
 }

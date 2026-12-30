@@ -1,6 +1,5 @@
 /* Western: Westerns. */
 article { --bg: #ecd2a0; --ink: #2e1608; --dim: #69462a; --line: #2e160855; --go: #a3300f; --track: #2e160830; --bbg: #a3300f; --bink: #fff0d2; --panel: #f8e7c4; --disp: 'Rye', Georgia, serif; --body: 'Spectral', Georgia, serif; --cb: 3px solid #2e1608; --title-shadow: 0 4px 0 #1d0c04; }
-.listen { border: 3px double #2e1608; background: #ecd2a0; color: #2e1608; }
 @media (min-width: 761px) {
   [data-page="episodes"] h1 { font-size: clamp(44px, 5vw, 72px); }
 }
