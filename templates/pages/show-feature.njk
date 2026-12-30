@@ -1,7 +1,7 @@
 {% extends "pages/show.njk" %}
 {# A show with a feature.json in its art folder: a show page that opens with a featured episode (it changes daily) and
    links to the show's own sections. A painted panel around them is the look's: static/css/looks. #}
-{% from "partials/show-parts.njk" import facts, sectionTile, serials %}
+{% from "partials/show-parts.njk" import facts, survival, sectionTile, serials %}
 {% from "partials/player.njk" import player %}
 {% set f = feature %}
 
@@ -17,6 +17,7 @@
     <h1>{{ show.title }}</h1>
     {% if show.lead %}<p class="lead">{{ show.lead }}</p>{% endif %}
     {{ facts(show.facts) }}
+    {{ survival(show.survival) }}
   </header>
   {% if f.host %}
   <figure class="host">

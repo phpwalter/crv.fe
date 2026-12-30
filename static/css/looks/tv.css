@@ -1,8 +1,7 @@
 /* Early color television: Comedy, Variety and Science Fiction shows. */
 article { --bg: #d9f0ea; --ink: #1d2b3a; --dim: #4a5a66; --line: #1d2b3a30; --go: #d1421f; --track: #1d2b3a26; --bbg: #d1421f; --bink: #fff; --panel: #fff; --disp: 'Shrikhand', Georgia, serif; --body: 'Outfit', system-ui, sans-serif; --cb: 4px solid #1d2b3a; --corner: 22px / 28px; --title-shadow: 4px 4px 0 #0e5b61; --r: 22px; }
 :is(.banner, .scene) img { filter: saturate(1.45) contrast(1.05); }
-.listen { border-radius: 28px; background: #fff; color: #1d2b3a; }
-.listen .action, #episodes .all a { border-radius: 30px; }
+#episodes .all a { border-radius: 30px; }
 #related { background: #f7b63c; }
 #related .stock { --fill: #1d2b3a; color: #1d2b3a; }
 @media (min-width: 761px) {

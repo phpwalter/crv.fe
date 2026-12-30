@@ -126,8 +126,17 @@
   :is(.banner, .scene) img { width: 100%; }
   .scene img { aspect-ratio: 560 / 188; object-fit: cover; object-position: 0 40%; }
   .lead { margin: 8px 0; }
-  .listen { margin: 12px var(--side) 0; padding: 11px 14px; }
-  .listen > * + * { margin-top: 10px; }
+  /* What became of the episodes: a line, a thin bar in parts and the count of each part. Striped: not known. */
+  .survival { --known: color-mix(in srgb, var(--ink) 34%, var(--card, var(--panel))); margin: 10px 0 4px; font-size: 13px; line-height: 1.35; }
+  .survival svg { display: block; width: 100%; height: 6px; margin: 3px 0; }
+  .survival ul { display: flex; flex-wrap: wrap; gap: 0 12px; white-space: nowrap; }
+  .survival li::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 4px; background: var(--part); }
+  .survival rect { fill: var(--part); }
+  .survival [data-part="have"] { --part: var(--go); }
+  .survival [data-part="elsewhere"] { --part: color-mix(in srgb, var(--go) 48%, var(--card, var(--panel))); }
+  .survival [data-part="lost"] { --part: var(--known); }
+  .survival rect[data-part="unknown"] { fill: none; }
+  .survival svg:has([data-part="unknown"]), .survival li[data-part="unknown"]::before { background: repeating-linear-gradient(135deg, var(--known) 0 1.5px, #0000 1.5px 4px); }
   /* A banner is painted with the show's name, so the heading is for screen readers. */
   .banner + h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   @media (min-width: 761px) {
@@ -140,12 +149,16 @@
     :is(.banner, .scene) { grid-area: 1 / 1 / 3 / 2; }
     /* Less the line's leading, so the first line's capitals meet the top of the title card. */
     .lead { grid-area: 1 / 2; margin: -.3em 0 0; font-size: 17.28px; line-height: 1.5; }
-    [data-page="show"] header > dl { grid-area: 3 / 1 / auto / -1; gap: 6px 22px; padding-top: 8px; border-top: 0; }
+    /* One line under the title card, spread evenly over its width. */
+    [data-page="show"] header > dl { grid-area: 3 / 1; flex-wrap: nowrap; justify-content: space-evenly; gap: 10px; padding-top: 8px; border-top: 0; white-space: nowrap; }
     [data-page="show"] header > dl dt { margin-right: 6px; font-size: 11.84px; letter-spacing: .14em; text-transform: uppercase; color: var(--go); }
     [data-page="show"] header > dl dd { font-size: 16px; }
-    .listen { display: flex; align-items: center; gap: 22px; padding: 12px 18px; }
-    .listen > * + * { margin-top: 0; }
-    .listen .stock { flex: 1; }
+    /* Under the lead, in the row of the facts: small enough to leave that row its height. */
+    .survival { grid-area: 3 / 2; place-self: center; width: max-content; max-width: 100%; margin: 0 0 -5px; padding-top: 4px; font-size: 12px; line-height: 13px; }
+    /* min-width: --card-width holds a percentage, which as a width would stretch the block to its column. */
+    .survival svg { width: 0; min-width: calc(var(--card-width) * .57); height: 5px; margin: 2px 0; }
+    /* In the room under the lead, above the line. */
+    article > header > .action { grid-area: 2 / 2; place-self: end start; margin-bottom: 8px; }
     /* A genre scene has room for the name on its right. data-lettering: larger for shorter names. */
     .scene + h1 {
       grid-area: 1 / 1 / 3 / 2; place-self: start stretch; display: grid; align-content: end; box-sizing: border-box; height: calc(var(--card-width) * 188 / 560); z-index: 1; padding: 0 4% 1.1% 40%; text-align: right; line-height: .95; color: var(--sc, #fff); -webkit-text-stroke: 0; letter-spacing: normal; text-shadow: 0 3px 20px #000, 0 0 5px #000;
@@ -158,19 +171,23 @@
     [data-lettering="9"] { --letters: .056; }
   }
   @media (min-width: 761px) and (max-width: 1100px) {
+    /* The card is narrower: the facts in two lines of two. */
+    [data-page="show"] header > dl { display: grid; grid-template-columns: auto auto; align-content: center; gap: 0 10px; margin-bottom: -5px; padding-top: 4px; line-height: 19px; }
     [data-page="show"] article > header { --card-width: calc(.44 * (100cqi - 2 * var(--side) - 30px)); column-gap: 18px; }
     .lead { font-size: 15.68px; line-height: 1.4; }
   }
   /* An upright tablet: a taller card and closer lines, so about 230 characters fit beside it. */
   @media (min-width: 761px) and (max-width: 900px) {
     [data-page="show"] article > header { --card-width: calc(.52 * (100cqi - 2 * var(--side) - 30px)); }
+    [data-page="show"] header > dl { margin-bottom: 0; padding-top: 7px; line-height: 24px; }
     .lead { font-size: 14.72px; line-height: 1.33; }
   }
 
   /* ---------- Buttons and what can be heard ---------- */
   .action, #episodes .all a { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; background: var(--bbg); color: var(--bink); font-size: 19px; font-weight: 700; }
   :is(.action, #episodes .all a):hover { filter: brightness(1.1); }
-  .listen .action::before { content: ""; width: 32px; height: 32px; background: currentColor; mask: var(--play); }
+  article > header > .action { min-height: 38px; padding: 0 16px; gap: 8px; font-size: 16px; }
+  article > header > .action::before { content: ""; width: 20px; height: 20px; background: currentColor; mask: var(--play); }
   .stock { --fill: var(--go); display: block; font-weight: 700; line-height: 1.2; color: var(--go); }
   .stock[data-audio="none"] { font-weight: 400; color: var(--dim); }
   .stock[data-audio="play"] b::before { content: ""; display: inline-block; width: 20px; height: 20px; margin-right: 7px; vertical-align: -4px; background: currentColor; mask: var(--play); }
@@ -499,7 +516,6 @@
 
     h1 { font-size: 38px; }
     .lead { font-size: 16px; line-height: 1.38; }
-    .listen .stock { font-size: 15px; }
 
     section { padding-block: 14px 4px; }
     section h2 { margin-bottom: 6px; font-size: 28px; }

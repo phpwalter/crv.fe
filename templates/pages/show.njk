@@ -1,5 +1,5 @@
 {% extends "layouts/page.njk" %}
-{% from "partials/show-parts.njk" import stock, episode, topEpisode, character, people, facts %}
+{% from "partials/show-parts.njk" import stock, episode, topEpisode, character, people, facts, survival %}
 
 {# Every show has these sections in this order. Where a genre shows them in another order
    (Adventure and Detective, Walter, 2026-12-28), base.css moves them by data-genre. #}
@@ -17,17 +17,10 @@
     {% endif %}
     <h1 data-lettering="{{ show.title | coverSize }}">{{ show.title }}</h1>
     {% if show.lead %}<p class="lead">{{ show.lead }}</p>{% endif %}
-    {{ facts(show.facts) }}
-  </header>
-  <div class="listen">
     {% if listen %}<a class="action" href="{{ listen.href }}">Play an episode</a>{% endif %}
-    {% if show.stock.kind != 'none' %}
-    {{ stock(show.stock) }}
-    {% if not listen %}<p class="note">These recordings can’t be played here yet.</p>{% endif %}
-    {% else %}
-    <p class="note"><b>No audio yet.</b> {% if episodes.length %}We have the list of episodes, but no recordings.{% else %}We have the history of this show, but no episode list or recordings.{% endif %}</p>
-    {% endif %}
-  </div>
+    {{ facts(show.facts) }}
+    {{ survival(show.survival) }}
+  </header>
   {% endblock %}
 
   {% if episodes.length %}
