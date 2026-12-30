@@ -13,21 +13,21 @@
     {% if show.banner %}
     <figure class="banner"><img src="{{ show.banner.src }}" srcset="{{ show.banner.srcset }}" sizes="{{ show.banner.sizes }}" width="{{ show.banner.width }}" height="{{ show.banner.height }}" alt="" fetchpriority="high"></figure>
     {% elif show.scene %}
-    <figure class="scene"><img src="{{ show.scene.src }}" srcset="{{ show.scene.srcset }}" sizes="100vw" width="{{ show.scene.width }}" height="{{ show.scene.height }}" alt="" fetchpriority="high"></figure>
+    <figure class="scene"><img src="{{ show.scene.src }}" srcset="{{ show.scene.srcset }}" sizes="(max-width: 760px) 100vw, 560px" width="{{ show.scene.width }}" height="{{ show.scene.height }}" alt="" fetchpriority="high"></figure>
     {% endif %}
     <h1 data-lettering="{{ show.title | coverSize }}">{{ show.title }}</h1>
-    <p class="kind">{% if genre %}<a href="/genre/{{ genre.slug }}/">{{ genre.name }}</a>{% endif %}{% if show.years and not show.banner %} <span>{{ show.years }}</span>{% endif %}</p>
     {% if show.lead %}<p class="lead">{{ show.lead }}</p>{% endif %}
-    <div class="listen">
-      {% if listen %}<a class="action" href="{{ listen.href }}">Play an episode</a>{% endif %}
-      {% if show.stock.kind != 'none' %}
-      {{ stock(show.stock) }}
-      {% if not listen %}<p class="note">These recordings can’t be played here yet.</p>{% endif %}
-      {% else %}
-      <p class="note"><b>No audio yet.</b> {% if episodes.length %}We have the list of episodes, but no recordings.{% else %}We have the history of this show, but no episode list or recordings.{% endif %}</p>
-      {% endif %}
-    </div>
+    {{ facts(show.facts) }}
   </header>
+  <div class="listen">
+    {% if listen %}<a class="action" href="{{ listen.href }}">Play an episode</a>{% endif %}
+    {% if show.stock.kind != 'none' %}
+    {{ stock(show.stock) }}
+    {% if not listen %}<p class="note">These recordings can’t be played here yet.</p>{% endif %}
+    {% else %}
+    <p class="note"><b>No audio yet.</b> {% if episodes.length %}We have the list of episodes, but no recordings.{% else %}We have the history of this show, but no episode list or recordings.{% endif %}</p>
+    {% endif %}
+  </div>
   {% endblock %}
 
   {% if episodes.length %}
@@ -57,7 +57,6 @@
 
   <section id="about" aria-labelledby="about-title">
     <h2 id="about-title">About the show</h2>
-    {% if not feature.factsInHeader %}{{ facts(show.facts) }}{% endif %}
     {% for para in show.paragraphs %}
     <p>{{ para }}</p>
     {% endfor %}

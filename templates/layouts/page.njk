@@ -43,8 +43,16 @@
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <a class="logo" href="/"{% if page.isHome %} aria-current="page"{% endif %}><img src="{{ images.logo.src }}" srcset="{{ images.logo.srcset }}" sizes="220px" width="{{ images.logo.width }}" height="{{ images.logo.height }}" alt="{{ site.name }}"></a>
-    <search>
+    {# On a wide screen the button opens it; on a phone it is always there, without the choice (js/search.js). #}
+    <button class="find" type="button" aria-expanded="false" aria-controls="search">Search</button>
+    <search id="search">
       <form action="/search/" method="get">
+        <fieldset disabled>
+          <legend>Search by</legend>
+          {% for by in ['show', 'episode', 'year', 'actor', 'character'] %}
+          <label><input type="radio" name="by" value="{{ by }}"{% if loop.first %} checked{% endif %}> {{ by | capitalize }}</label>
+          {% endfor %}
+        </fieldset>
         <label for="q">Find a show or episode</label>
         <input id="q" type="search" name="q" placeholder="Find a show or episode" autocomplete="off">
         <div class="hits" hidden></div>
@@ -91,6 +99,7 @@
     </ul>
     {% endif %}
     <p>© {{ site.year }} {{ site.name }}. All rights reserved.</p>
+    <a class="up" href="#" hidden>Back to top</a>
   </footer>
   <script src="{{ assets.js }}/search.js" defer></script>
   <script src="{{ assets.js }}/page.js" defer></script>

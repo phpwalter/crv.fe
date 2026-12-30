@@ -1,6 +1,10 @@
-// Pages on the fixed structure (layouts/page.njk), phones only: fold the longer sections under their headings
+// Pages on the fixed structure (layouts/page.njk): the way back to the top. On phones only: fold the longer sections under their headings
 // and shorten long lists and texts. It finds sections by id and marks them with data attributes, so it works with any look.
 (() => {
+  // On a wide screen, the arrow in the footer shows once the top of the page header is out of sight.
+  const up = document.querySelector('.up');
+  new IntersectionObserver(([e]) => { up.hidden = e.isIntersecting; }).observe(document.querySelector('.logo'));
+
   if (!matchMedia('(max-width: 760px)').matches) return;
 
   // The genres scroll sideways: bring the current one into view.

@@ -1,17 +1,11 @@
 /* Gothic horror: Horror shows. */
 article { --bg: #0d1210; --ink: #e6e3d1; --dim: #a3a994; --line: #39443a; --go: #b9d36a; --track: #e6e3d126; --bbg: #7f1416; --bink: #f3ecd8; --panel: #1e2822; --disp: 'Pirata One', Georgia, serif; --body: 'Spectral', Georgia, serif; --cb: 2px solid #4c5a4a; --sc: #d9e79a; --title: #e9e5cf; --title-shadow: 0 0 34px #b9d36a77; }
-[data-page="show"] article > header { --art: 100cqi; --gap: -24px; padding-top: 0; background: radial-gradient(ellipse at 20% 100%, #4a5f4888, #0000 55%), radial-gradient(ellipse at 85% 88%, #3a4f5088, #0000 50%), linear-gradient(#0a0e0d, #16201b 70%, #0d1210); }
-/* The picture fades into the page. */
-:is(.banner, .scene) img { max-height: 560px; object-fit: cover; mask: linear-gradient(#000 62%, #0000); }
 .scene img { filter: sepia(1) hue-rotate(48deg) saturate(.95) contrast(1.15) brightness(.95); }
-.listen { border: 2px solid #4c5a4a; outline: 1px solid #4c5a4a; outline-offset: 5px; background: #0d1210d9; }
+.listen { border: 2px solid #4c5a4a; background: #0d1210d9; }
 @media (min-width: 761px) {
-  .scene + h1 { --in: 7%; margin-bottom: calc(-24px + min(.27 * 560px, .098 * 100cqi)); font-size: calc(1.15 * var(--wide) * var(--letters)); }
-  .lead, .kind { font-size: 21px; }
   section h2 { font-size: 52px; }
 }
 @media (max-width: 760px) {
-  [data-page="show"] article > header { --gap: 12px; }
   section h2 { font-size: 32px; }
 }
 @media (min-width: 761px) {

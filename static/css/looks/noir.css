@@ -1,14 +1,11 @@
 /* Film noir: Detective and Mystery shows. */
 article { --bg: #0c0c0d; --ink: #ecebe8; --dim: #a8a6a1; --line: #3a3a3d; --go: #ecebe8; --track: #ffffff2b; --bbg: #ecebe8; --bink: #0c0c0d; --panel: #232326; --disp: 'Abril Fatface', Georgia, serif; --body: 'Courier Prime', Courier, monospace; --cb: 1px solid #6a6a6e; --title-shadow: 0 4px 22px #000; }
-[data-page="show"] article > header { background: repeating-linear-gradient(174deg, #0000 0 17px, #ffffff12 19px 37px, #0000 39px 44px), radial-gradient(ellipse at 74% 20%, #5c5c61, #1a1a1c 52%, #0a0a0b); }
-:is(.banner, .scene) { box-shadow: 0 26px 60px #000; }
 :is(.banner, .scene) img { filter: grayscale(1) contrast(1.18); }
-/* The shadow of a window blind. */
-:is(.banner, .scene)::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(176deg, #0000 0 30px, #0006 33px 42px, #0000 45px 48px); opacity: .75; mask: linear-gradient(90deg, #000, #0000 42%, #0000 62%, #000); }
 .listen { border-block: 1px solid #ecebe8; background: #000b; }
 .shows img { filter: grayscale(1) contrast(1.12); }
 .shows a:hover img { filter: none; }
 #related { border-top: 1px solid #3a3a3d; }
-@media (min-width: 761px) {
-  .lead, .kind { font-size: 19px; }
+/* Courier is wide: smaller here, so the lead still fits beside the title card. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .lead { font-size: 13.92px; }
 }

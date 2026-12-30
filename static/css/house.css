@@ -15,10 +15,9 @@
   }
   a { text-decoration: none; }
 
-  /* ---------- Header: scrolls away up to the genres, which stay ---------- */
+  /* ---------- Header: scrolls away up to the genres and the magnifying glass, which stay ---------- */
   body > header { position: sticky; z-index: 40; top: -78px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 78px auto; align-items: center; column-gap: 26px; padding-inline: var(--side); background: linear-gradient(#c9973a 0 0) 0 78px / 100% 2px no-repeat, #0b0908; border-bottom: 2px solid #c9973a; box-shadow: 0 5px 0 #0b0908, 0 7px 0 #c9973a; }
   .logo img { width: auto; height: 56px; }
-  search { width: 100%; max-width: 620px; justify-self: center; }
   search input { width: 100%; height: 48px; padding: 0 14px 0 46px; border: 0; border-radius: 0; background: #f8ecd2; color: #1a120a; }
   search input::placeholder { color: inherit; opacity: .75; }
   search form::before { content: ""; position: absolute; left: 16px; top: 15px; width: 19px; height: 19px; border: 2.5px solid #1a120a; border-radius: 50%; }
@@ -40,11 +39,53 @@
   #genres a:hover { color: #ffdf94; }
   #genres [aria-current] { background: var(--gold); color: #1a120a; }
 
-  /* ---------- Footer ---------- */
-  body > footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 30px; padding: 30px var(--side); border-top: 2px solid #c9973a; background: #0b0908; }
-  body > footer nav ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
-  body > footer nav a { display: block; padding: 11px 0; }
+  /* The magnifying glass is 50px from the right of the page, and so is the arrow in the footer. */
+  @media (min-width: 761px) {
+    body { --clear: max(108px, (100vw - 1320px) / 2); }
+    #menu { grid-column: 3; }
+    #genres { margin-right: calc(var(--clear) - max(40px, (100vw - 1320px) / 2) - 10px); }
+    button.find { position: absolute; right: 40px; bottom: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; font-size: 0; color: #ffdf94; }
+    button.find:hover, button.find[aria-expanded="true"] { color: #fff; }
+    button.find::before { content: ""; position: absolute; left: 10px; top: 10px; width: 19px; height: 19px; border: 3px solid; border-radius: 50%; }
+    button.find::after { content: ""; position: absolute; left: 24px; top: 28px; width: 11px; height: 3px; background: currentColor; transform: rotate(45deg); }
+    search { position: absolute; right: 40px; top: calc(100% + 7px); width: min(620px, 100% - 80px); padding: 18px 20px 20px; border: 2px solid #c9973a; background: #1d1712; box-shadow: 0 14px 44px #000c; }
+    search legend { padding: 0; font-size: 15px; font-weight: 600; color: #ffdf94; }
+    search fieldset { display: flex; flex-wrap: wrap; margin-bottom: 14px; }
+    search fieldset label { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-right: 24px; cursor: pointer; }
+    search input[type="radio"] { width: 18px; height: 18px; margin: -3px 0 0; accent-color: #f0bd58; }
+    search form::before, search form::after { display: none; }
+    search #q { padding-left: 14px; }
+    /* What it finds pushes the panel longer instead of covering the page under a second box. */
+    .hits { position: static; max-height: calc(100vh - 400px); min-height: 120px; margin: 14px -20px -20px; border-top: 1px solid #c9973a55; box-shadow: none; }
+  }
+  @media (min-width: 761px) and (max-width: 1240px) {
+    #genres a { padding-inline: 6px; font-size: 16px; }
+  }
+  /* Tablets: the genres take two rows, so none is out of sight. */
+  @media (min-width: 761px) and (max-width: 1080px) {
+    #genres ul { flex-wrap: wrap; justify-content: start; column-gap: 8px; padding-block: 5px 2px; }
+    #genres a { padding: 9px 8px 5px; }
+    section, #all-shows [id] { scroll-margin-top: 92px; }
+  }
+
+  /* ---------- Footer: one row at the bottom of the window ---------- */
+  body { padding-bottom: 53px; }
+  body > footer { position: fixed; z-index: 30; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 53px; padding: 0 var(--clear) 0 var(--side); border-top: 2px solid #c9973a; background: #0b0908; font-size: 16px; }
+  body > footer nav ul { display: flex; gap: 0 20px; }
+  body > footer nav a { display: block; padding: 13px 0 11px; }
   body > footer nav a:hover { text-decoration: underline; }
+  body > footer p { font-size: 14px; line-height: 1.25; text-wrap: balance; }
+  @media (min-width: 761px) and (max-width: 1080px) {
+    body > footer { gap: 14px; font-size: 15px; }
+    body > footer nav ul { gap: 0 12px; }
+    body > footer p { font-size: 12px; }
+    body > footer .social { gap: 0; }
+    body > footer .social a { width: 36px; }
+  }
+  .up { position: absolute; right: 40px; top: 3px; width: 44px; height: 44px; font-size: 0; color: #ffdf94; }
+  .up:hover { color: #fff; }
+  .up::before { content: ""; position: absolute; left: 14px; top: 17px; width: 13px; height: 13px; border: solid; border-width: 3px 0 0 3px; transform: rotate(45deg); }
+  .up::after { content: ""; position: absolute; left: 20.5px; top: 15px; width: 3px; height: 19px; background: currentColor; }
   .social { gap: 6px; }
   .social a { color: #ffdf94; }
 
@@ -63,32 +104,40 @@
   h3 { font-size: inherit; }
   small { font-size: 15px; }
 
-  /* ---------- Opening: picture, name, a few words, what can be heard ---------- */
-  :where([data-page="show"]) article > header {
-    --art: min(1320px, 100cqi - 80px); --frame: 0px; --foot: var(--frame); --gap: 30px;
-    position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); grid-template-rows: auto 1fr auto auto 1fr; column-gap: 60px; padding: 36px var(--side) 44px;
-  }
-  :where([data-page="show"]) article > header > * { position: relative; }
-  .banner, .scene { grid-area: 1 / 1 / 2 / -1; justify-self: center; width: var(--art); margin-bottom: var(--gap); }
+  /* ---------- Opening: a framed panel, the same on every show: the title card, the lead beside it, the facts below ---------- */
+  [data-page="show"] article > header { margin: 12px var(--side) 0; }
+  [data-page="show"] header > dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin: 0; padding-top: 6px; border-top: 1px solid var(--line); line-height: 1.45; }
+  [data-page="show"] header > dl :is(dt, dd) { display: inline; font-size: 15px; font-weight: 400; }
+  [data-page="show"] header > dl dt { margin-right: 4px; }
+  [data-page="show"] header > dl dd + dd::before { content: "\a0· "; }
+  [data-page="show"] header > dl a { color: inherit; }
   :is(.banner, .scene) img { width: 100%; }
-  .scene img { aspect-ratio: 2.75; object-fit: cover; object-position: 0 40%; }
-  .kind, .lead { grid-column: 1; }
-  .kind { grid-row: 3; display: flex; gap: 18px; margin: 10px 0; font-size: 20px; line-height: 1.42; font-weight: 700; }
-  .kind > * { padding: 6px 0; }
-  .kind a { text-decoration: underline; text-underline-offset: 4px; }
-  .lead { grid-row: 4; max-width: 34em; font-size: 20px; line-height: 1.42; }
-  .listen { grid-area: 2 / 2 / -1; align-self: center; padding: 22px; font-size: 19px; }
-  .listen > * + .stock { margin-top: 14px; }
-  .listen > * + .note { margin-top: 10px; }
+  .scene img { aspect-ratio: 560 / 188; object-fit: cover; object-position: 0 40%; }
+  .lead { margin: 8px 0; }
+  .listen { margin: 12px var(--side) 0; padding: 11px 14px; }
+  .listen > * + * { margin-top: 10px; }
   /* A banner is painted with the show's name, so the heading is for screen readers. */
   .banner + h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  /* A genre scene has room for the name on its right. data-lettering: larger for shorter names. */
   @media (min-width: 761px) {
+    [data-page="show"] article > header {
+      --card-width: 560px; display: grid; grid-template: auto 1fr auto / var(--card-width) minmax(0, 1fr); column-gap: 26px; margin-top: 58px; padding: 12px 12px 9px;
+      border: 3px solid var(--go); background: var(--card, var(--panel));
+    }
+    /* The line under the lead, level with the bottom of the title card. */
+    [data-page="show"] article > header::after { content: ""; grid-area: 2 / 2; align-self: end; height: 1px; margin-top: 8px; background: var(--line); }
+    :is(.banner, .scene) { grid-area: 1 / 1 / 3 / 2; }
+    /* Less the line's leading, so the first line's capitals meet the top of the title card. */
+    .lead { grid-area: 1 / 2; margin: -.3em 0 0; font-size: 17.28px; line-height: 1.5; }
+    [data-page="show"] header > dl { grid-area: 3 / 1 / auto / -1; gap: 6px 22px; padding-top: 8px; border-top: 0; }
+    [data-page="show"] header > dl dt { margin-right: 6px; font-size: 11.84px; letter-spacing: .14em; text-transform: uppercase; color: var(--go); }
+    [data-page="show"] header > dl dd { font-size: 16px; }
+    .listen { display: flex; align-items: center; gap: 22px; padding: 12px 18px; }
+    .listen > * + * { margin-top: 0; }
+    .listen .stock { flex: 1; }
+    /* A genre scene has room for the name on its right. data-lettering: larger for shorter names. */
     .scene + h1 {
-      --wide: calc(var(--art) - 2 * var(--frame)); --up: 9%; --in: 4%;
-      grid-area: 1 / 1 / 2 / -1; place-self: end center; z-index: 1; width: var(--wide); padding: 0 var(--in) 0 calc(44% - var(--in));
-      margin-bottom: calc(var(--gap) + var(--foot) + var(--rise, .033) * var(--wide)); text-align: right; line-height: .95; color: var(--sc, #fff); -webkit-text-stroke: 0; letter-spacing: normal; text-shadow: 0 3px 20px #000, 0 0 5px #000;
-      font-size: calc(var(--wide) * var(--letters));
+      grid-area: 1 / 1 / 3 / 2; place-self: start stretch; display: grid; align-content: end; box-sizing: border-box; height: calc(var(--card-width) * 188 / 560); z-index: 1; padding: 0 4% 1.1% 40%; text-align: right; line-height: .95; color: var(--sc, #fff); -webkit-text-stroke: 0; letter-spacing: normal; text-shadow: 0 3px 20px #000, 0 0 5px #000;
+      font-size: calc(var(--card-width) * var(--letters));
     }
     [data-lettering="20"] { --letters: .124; }
     [data-lettering="16"] { --letters: .099; }
@@ -96,11 +145,19 @@
     [data-lettering="11"] { --letters: .068; }
     [data-lettering="9"] { --letters: .056; }
   }
+  @media (min-width: 761px) and (max-width: 1100px) {
+    [data-page="show"] article > header { --card-width: calc(.44 * (100cqi - 2 * var(--side) - 30px)); column-gap: 18px; }
+    .lead { font-size: 15.68px; line-height: 1.4; }
+  }
+  /* An upright tablet: a taller card and closer lines, so about 230 characters fit beside it. */
+  @media (min-width: 761px) and (max-width: 900px) {
+    [data-page="show"] article > header { --card-width: calc(.52 * (100cqi - 2 * var(--side) - 30px)); }
+    .lead { font-size: 14.72px; line-height: 1.33; }
+  }
 
   /* ---------- Buttons and what can be heard ---------- */
   .action, #episodes .all a { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; background: var(--bbg); color: var(--bink); font-size: 19px; font-weight: 700; }
   :is(.action, #episodes .all a):hover { filter: brightness(1.1); }
-  .listen .action { width: 100%; }
   .listen .action::before { content: ""; width: 32px; height: 32px; background: currentColor; mask: var(--play); }
   .stock { --fill: var(--go); display: block; font-weight: 700; line-height: 1.2; color: var(--go); }
   .stock[data-audio="none"] { font-weight: 400; color: var(--dim); }
@@ -141,9 +198,9 @@
   #most-played cite a { display: inline-block; padding: 5px 0; }
   #most-played small { font-size: inherit; }
 
-  :is(#about, article > header) dl { display: flex; flex-wrap: wrap; gap: 14px 44px; margin-bottom: 22px; }
-  :is(#about, article > header) dt { font-size: 15px; color: var(--dim); }
-  :is(#about, article > header) dd { font-weight: 700; }
+  article > header dl { display: flex; flex-wrap: wrap; gap: 14px 44px; margin-bottom: 22px; }
+  article > header dt { font-size: 15px; color: var(--dim); }
+  article > header dd { font-weight: 700; }
   #about p { max-width: 46em; margin-bottom: 14px; }
 
   .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 40px; }
@@ -401,7 +458,7 @@
     body { --side: 16px; padding-bottom: calc(46px + env(safe-area-inset-bottom)); }
     body > header { top: -105px; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 44px 44px auto; row-gap: 4px; column-gap: 6px; padding-top: 5px; background-position: 0 105px; }
     .logo img { height: 32px; }
-    search { grid-area: 2 / 1 / 3 / -1; max-width: none; }
+    search { grid-area: 2 / 1 / 3 / -1; }
     search input { height: 44px; }
     search form::before { top: 13px; }
     search form::after { top: 28px; }
@@ -421,22 +478,15 @@
     #genres a { padding: 12px 9px 8px; font-size: 16px; }
     #genres a:not([aria-current]) { color: #ffdf94; }
 
-    body > footer { position: fixed; z-index: 30; inset: auto 0 0; flex-wrap: nowrap; gap: 8px; min-height: 46px; padding: 0 16px env(safe-area-inset-bottom); }
+    body > footer { position: fixed; z-index: 30; inset: auto 0 0; gap: 8px; height: auto; min-height: 46px; padding: 0 16px env(safe-area-inset-bottom); }
     body > footer nav { display: none; }
     body > footer p { font-size: 12px; line-height: 1.25; text-align: right; text-wrap: balance; }
     .social { gap: 0; margin-left: -10px; }
     .social a { width: 40px; }
     .social svg { width: 21px; height: 21px; }
 
-    :where([data-page="show"]) article > header { --art: calc(100cqi - 28px); --gap: 12px; display: flex; flex-direction: column; padding-block: 10px 14px; }
-    :is(.banner, .scene) { align-self: center; }
-    .scene img { aspect-ratio: 2.3; }
     h1 { font-size: 38px; }
-    .kind { margin: 0 0 4px; font-size: 16px; line-height: 1.38; }
-    .kind > * { padding: 9px 0; }
     .lead { font-size: 16px; line-height: 1.38; }
-    .listen { align-self: stretch; margin-top: 10px; padding: 11px 14px; font-size: 16px; }
-    .listen > * + .note { margin-top: 6px; }
     .listen .stock { font-size: 15px; }
 
     section { padding-block: 14px 4px; }
@@ -463,7 +513,7 @@
     #most-played li { grid-template-columns: 1.6em minmax(0, 1fr) auto; gap: 0 10px; }
     #most-played cite { grid-column: 2 / 4; }
     #most-played small { grid-column: 2; }
-    :is(#about, article > header) dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+    article > header dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
     .people { grid-template-columns: minmax(0, 1fr); }
     [data-page="show"] #characters { display: block; }
     #characters .all { margin: 12px 0 0; }

@@ -9,15 +9,7 @@ section h2, #sections h2 { font-size: 28px; letter-spacing: .1em; text-transform
   section h2, section h2 > button, #sections h2 { font-size: 20px; letter-spacing: .06em; }
 }
 
-/* ---------- Opening: a framed title piece with the lead and the facts beside it ---------- */
-[data-page="show"] article > header:has(> dl) { display: block; margin: 12px var(--side) 0; padding: 0; overflow: visible; }
-[data-page="show"] header > dl { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; font-size: 16px; line-height: 1.45; padding-top: 6px; border-top: 1px solid var(--line); }
-[data-page="show"] header > dl :is(dt, dd) { display: inline; font-size: 15px; font-weight: 400; }
-[data-page="show"] header > dl dt { margin-right: 4px; }
-[data-page="show"] header > dl dd + dd::before { content: "\a0· "; }
 [data-page="show"] header > dl a { color: var(--title); text-decoration: none; }
-header:has(> dl) .banner { width: 100%; margin: 0; }
-header:has(> dl) .lead { margin: 8px 0; }
 
 /* ---------- The sections below ---------- */
 [data-page="show"] .people li > img { height: 84px; }
@@ -46,21 +38,9 @@ header:has(> dl) .lead { margin: 8px 0; }
 }
 
 @media (min-width: 761px) {
-  [data-page="show"] article > header:has(> dl) { display: grid; grid-template: auto 1fr auto / minmax(0, 560px) minmax(0, 1fr); column-gap: 26px; margin-top: 58px; padding: 12px; border: 3px solid var(--go); background: var(--card); }
-  header:has(> dl) .banner { grid-area: 1 / 1 / -1 / 2; }
-  /* Less the line's leading, so the first line's capitals meet the top of the title piece. */
-  header:has(> dl) .lead { grid-area: 1 / 2; max-width: none; margin: -.3em 0 0; font-size: 17.28px; line-height: 1.5; }
-  [data-page="show"] header > dl { grid-area: 3 / 2; gap: 6px 22px; margin: 12px 0 -4px; padding-top: 10px; }
-  [data-page="show"] header > dl dt { margin-right: 6px; font-size: 11.84px; letter-spacing: .14em; text-transform: uppercase; color: var(--go); }
-  [data-page="show"] header > dl dd { font-size: 16px; }
   .spotlight { margin-top: 12px; padding: 12px; gap: 14px; border: 3px solid var(--go); background: var(--card); }
   [data-page="show"] article > section { padding-top: 26px; }
 }
-@media (min-width: 761px) and (max-width: 1100px) {
-  [data-page="show"] article > header:has(> dl) { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: 18px; }
-  header:has(> dl) .lead { font-size: 15.68px; }
-}
-
 /* ---------- The section pages: Stories, a serial, Characters, a character, Cast, Writers, Crew ---------- */
 header:has(> .show-link) { margin-top: 0; }
 header:has(> .show-link) > figure { margin: 0; }
