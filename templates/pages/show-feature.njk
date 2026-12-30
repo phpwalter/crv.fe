@@ -16,15 +16,15 @@
     {% endif %}
     <h1>{{ show.title }}</h1>
     {% if show.lead %}<p class="lead">{{ show.lead }}</p>{% endif %}
-    {% if f.factsInHeader %}{{ facts(show.facts) }}{% endif %}
-    {% if f.host %}
-    <figure class="host">
-      <blockquote>{% if f.host.greeting %}<p class="greeting">{{ f.host.greeting }}</p>{% endif %}<p>{{ f.host.text }}</p></blockquote>
-      {% if f.host.src %}<img src="{{ f.host.src }}" srcset="{{ f.host.srcset }}" sizes="{{ f.host.sizes }}" width="{{ f.host.width }}" height="{{ f.host.height }}" alt="{{ f.host.alt }}">{% endif %}
-      <figcaption>{% if f.host.href %}<a href="{{ f.host.href }}">{{ f.host.name }}</a>{% else %}{{ f.host.name }}{% endif %}</figcaption>
-    </figure>
-    {% endif %}
+    {{ facts(show.facts) }}
   </header>
+  {% if f.host %}
+  <figure class="host">
+    <blockquote>{% if f.host.greeting %}<p class="greeting">{{ f.host.greeting }}</p>{% endif %}<p>{{ f.host.text }}</p></blockquote>
+    {% if f.host.src %}<img src="{{ f.host.src }}" srcset="{{ f.host.srcset }}" sizes="{{ f.host.sizes }}" width="{{ f.host.width }}" height="{{ f.host.height }}" alt="{{ f.host.alt }}">{% endif %}
+    <figcaption>{% if f.host.href %}<a href="{{ f.host.href }}">{{ f.host.name }}</a>{% else %}{{ f.host.name }}{% endif %}</figcaption>
+  </figure>
+  {% endif %}
 
   <div class="spotlight">
     {% set ft = f.featured %}

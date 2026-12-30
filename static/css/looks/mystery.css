@@ -2,11 +2,8 @@
 article { --bg: #060606; --card: #0d0d0d; --panel: #1b1814; --ink: #ece4d4; --dim: #a89e8c; --line: #c9a36a66; --go: #c9a36a; --title: #e6c88f; }
 
 /* The host's welcome beside a microphone, today's anniversary, and every kind of episode. */
-[data-page="show"] article > header:has(.host) { display: grid; grid-template: 1fr auto / minmax(0, 1fr) 104px; column-gap: 0; margin: 12px var(--side) 0; padding: 0; background: #000; }
-header:has(.host) .banner { grid-area: 1 / 1; justify-self: start; width: 100%; max-width: 220px; margin: 0; }
-header:has(.host) .lead { grid-area: 2 / 1; margin: 8px 0 10px; line-height: 1.35; }
-.host { grid-area: 1 / 2 / 3; align-self: end; display: block; margin: 0; }
-.host img { width: 100%; mask: linear-gradient(90deg, #0000, #000 22%); }
+.host { margin: 12px var(--side) 0; background: #000; }
+.host img { width: 104px; }
 .host figcaption { color: var(--go); }
 .spotlight { display: block; margin-top: 8px; padding: 0; border: 0; background: none; }
 #featured { border: 1.5px solid var(--go); border-radius: 4px; background: var(--card); overflow: hidden; }
@@ -33,19 +30,15 @@ header:has(.host) .lead { grid-area: 2 / 1; margin: 8px 0 10px; line-height: 1.3
 
 }
 @media (min-width: 761px) {
-  [data-page="show"] article > header:has(.host) { grid-template: 1fr auto auto 1fr / minmax(0, 27fr) minmax(0, 37fr) minmax(0, 36fr); min-height: 420px; margin-top: 58px; border-bottom: 1px solid var(--line); }
-  header:has(.host)::before { content: ""; grid-area: 1 / 1 / -1; align-self: end; aspect-ratio: 602 / 705; background: image-set(url("/shows/cbs-radio-mystery-theater/feature/mic-300.webp") 1x, url("/shows/cbs-radio-mystery-theater/feature/mic-602.webp") 2x) 50% 100% / contain no-repeat; }
-  header:has(.host) .banner { grid-area: 2 / 2; width: auto; max-width: none; margin: 28px 26px 0; }
-  header:has(.host) .banner img { width: min(100%, 420px); }
-  header:has(.host) .lead { grid-area: 3 / 2; max-width: 30em; margin: 18px 26px 30px; font-size: 17.92px; line-height: 1.5; }
-  .host { grid-area: 1 / 3 / -1; align-self: stretch; display: grid; grid-template: auto 1fr auto auto / repeat(2, minmax(0, 1fr)); padding-top: 26px; }
-  .host blockquote { display: contents; }
-  .greeting { grid-area: 1 / 1 / 2 / -1; justify-self: end; width: min(84%, 380px); aspect-ratio: 703 / 196; margin-right: 22px; background: image-set(url("/shows/cbs-radio-mystery-theater/feature/welcome-352.webp") 1x, url("/shows/cbs-radio-mystery-theater/feature/welcome-703.webp") 2x) 0 0 / contain no-repeat; font-size: 0; }
-  .greeting + p { grid-area: 3 / 1; z-index: 1; margin-right: -24px; padding: 10px 12px 6px; background: #000000b8; font-size: 16.32px; font-style: italic; line-height: 1.45; }
-  .host figcaption { grid-area: 4 / 1; z-index: 1; margin: 0 -24px 22px 0; padding: 0 12px 10px; background: #000000b8; font-size: 13.6px; letter-spacing: .12em; text-transform: uppercase; }
+  /* The host's welcome, between a microphone and the host. */
+  .host { display: grid; grid-template: 1fr auto auto 1fr / 200px minmax(0, 1fr) 200px; column-gap: 24px; height: 236px; overflow: hidden; border: 1px solid var(--line); }
+  .host::before { content: ""; grid-area: 1 / 1 / -1; background: image-set(url("/shows/cbs-radio-mystery-theater/feature/mic-300.webp") 1x, url("/shows/cbs-radio-mystery-theater/feature/mic-602.webp") 2x) 50% 100% / contain no-repeat; }
+  .host blockquote { grid-area: 2 / 2; margin: 0; font-size: 17.28px; font-style: italic; line-height: 1.5; }
+  .host img { grid-area: 1 / 3 / -1; align-self: end; width: 100%; mask: linear-gradient(90deg, #0000, #000 22%); }
+  .greeting { width: min(100%, 300px); aspect-ratio: 703 / 196; background: image-set(url("/shows/cbs-radio-mystery-theater/feature/welcome-352.webp") 1x, url("/shows/cbs-radio-mystery-theater/feature/welcome-703.webp") 2x) 0 0 / contain no-repeat; font-size: 0; }
+  .host figcaption { grid-area: 3 / 2; margin-top: 6px; font-size: 13.6px; letter-spacing: .12em; text-transform: uppercase; }
   .host figcaption::before { content: "\2014  "; }
   .host figcaption a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .host img { grid-area: 2 / 2 / 5; align-self: end; }
 
   .spotlight { margin-top: 26px; }
   #featured { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); column-gap: 18px; padding-bottom: 26px; outline: 1px solid var(--line); outline-offset: -8px; }
@@ -70,10 +63,6 @@ header:has(.host) .lead { grid-area: 2 / 1; margin: 8px 0 10px; line-height: 1.3
   #sections small { margin-top: 2px; font-size: 11.84px; letter-spacing: .12em; text-transform: uppercase; }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
-  [data-page="show"] article > header:has(.host) { min-height: 360px; }
-  header:has(.host) :is(.banner, .lead) { margin-inline: 16px; }
-  header:has(.host) .lead { font-size: 16px; }
-  .greeting + p { margin-right: -16px; font-size: 14.4px; }
   #featured .kicker { margin-top: 18px; }
   #featured .teaser { font-size: 16.32px; }
 }
