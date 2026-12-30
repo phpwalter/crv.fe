@@ -52,10 +52,18 @@
     search legend { padding: 0; font-size: 15px; font-weight: 600; color: #ffdf94; }
     search fieldset { display: flex; flex-wrap: wrap; margin-bottom: 14px; }
     search fieldset label { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-right: 24px; cursor: pointer; }
-    search input[type="radio"] { width: 18px; height: 18px; margin: -3px 0 0; accent-color: #f0bd58; }
+    /* A long show name is cut off rather than pushing "All shows" to a second line. */
+    search .scope { flex-wrap: nowrap; }
+    search .scope label { min-width: 0; white-space: nowrap; }
+    search .scope span { overflow: hidden; text-overflow: ellipsis; }
+    search .scope label:has(:disabled) { opacity: .45; cursor: default; }
+    search input[type="radio"] { flex: none; width: 18px; height: 18px; margin: -3px 0 0; accent-color: #f0bd58; }
     search form::before, search form::after { display: none; }
     search #q { padding-left: 14px; }
     /* What it finds pushes the panel longer instead of covering the page under a second box. */
+    search:has(.scope:not([hidden])) .hits { max-height: calc(100vh - 480px); }
+    .hits button { margin: 0 16px 16px; padding: 10px 16px 8px; border: 1px solid #c9973a; background: none; font-weight: 700; color: #ffdf94; }
+    .hits button:hover { background: #3a2b18; }
     .hits { position: static; max-height: calc(100vh - 400px); min-height: 120px; margin: 14px -20px -20px; border-top: 1px solid #c9973a55; box-shadow: none; }
   }
   @media (min-width: 761px) and (max-width: 1240px) {
@@ -751,6 +759,7 @@
 
   /* ---------- Search results ---------- */
   #results section { padding: 0; }
+  #results .scope a { font-weight: 700; color: var(--go); text-decoration: underline; text-underline-offset: 4px; }
   #results h2 { margin: 36px 0 12px; }
   #results section a { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 56px; padding: 8px 0; border-top: 1px solid var(--line); text-decoration: none; }
   #results a:hover b { text-decoration: underline; }

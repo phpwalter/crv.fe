@@ -1,5 +1,6 @@
 // Search: suggestions under the header's search box, and the results on /search/.
 // On a wide screen the box is in a panel under the magnifying glass, with a choice of what to search by.
+// On a show's pages it also asks where: in that show (the first choice) or in all shows.
 // The indexes (/assets/search.json and search-people.json, made by crv.gen) load the first time they are needed.
 (() => {
   const input = document.getElementById('q');
@@ -48,21 +49,25 @@
   const byTitle = ({ episodes }, q) => (q.length < 2 ? [] : episodes.filter((e) => e.key.includes(q))
     .sort((a, b) => b.have - a.have || b.key.startsWith(q) - a.key.startsWith(q)));
 
-  /** What the text finds: lists of { one, rows, row }. `by` is the choice in the search panel; without it, shows and episodes. */
-  async function find(text, by) {
+  /** What the text finds: lists of { one, rows, row }. `by` is the choice in the search panel; without it, shows and episodes.
+      `slug` keeps it to one show. */
+  async function find(text, by, slug) {
     const q = norm(text);
-    const i = await load();
+    let i = await load();
+    const n = slug ? i.shows.findIndex((s) => s.slug === slug) : -1;
+    const inShow = (list, test) => (slug ? list.filter(test) : list);
+    if (slug) i = { ...i, episodes: i.episodes.filter((e) => e.show === n) };
     const shows = (rows) => ({ one: 'show', rows, row: showRow });
     const episodes = (rows) => ({ one: 'episode', rows, row: (e) => episodeRow(e, i.shows) });
     if (!q) return [];
     if (by === 'year') {
       const y = Number(q);
       const onAir = (s) => { const [first, last = first] = s.years.split('\u2013').map(Number); return first <= y && y <= last; };
-      return [{ ...shows(i.shows.filter((s) => s.years && onAir(s)).sort((a, b) => heard(a, b) || a.key.localeCompare(b.key))), of: ' on the air' },
+      return [...(slug ? [] : [{ ...shows(i.shows.filter((s) => s.years && onAir(s)).sort((a, b) => heard(a, b) || a.key.localeCompare(b.key))), of: ' on the air' }]),
         episodes(i.episodes.filter((e) => e.year === y).sort((a, b) => b.have - a.have))];
     }
-    if (by === 'actor') return [{ one: 'actor', rows: match((await loadPeople()).actors, q, (a, b) => b.shows.length - a.shows.length), row: (a) => actorRow(a, i.shows) }];
-    if (by === 'character') return [{ one: 'character', rows: match((await loadPeople()).characters, q, () => 0), row: (c) => characterRow(c, i.shows) }];
+    if (by === 'actor') return [{ one: 'actor', rows: match(inShow((await loadPeople()).actors, (a) => a.shows.includes(n)), q, (a, b) => b.shows.length - a.shows.length), row: (a) => actorRow(a, i.shows) }];
+    if (by === 'character') return [{ one: 'character', rows: match(inShow((await loadPeople()).characters, (c) => c.show === n), q, () => 0), row: (c) => characterRow(c, i.shows) }];
     return [...(by === 'episode' ? [] : [shows(match(i.shows, q, heard))]), ...(by === 'show' ? [] : [episodes(byTitle(i, q))])];
   }
 
@@ -78,37 +83,59 @@
     actor: ['Actor\u2019s name', 'Try only the first or last name.'],
     character: ['Character\u2019s name', 'Try part of the name.'],
   };
-  const nothing = (q, by) => `<p>Nothing found for “${esc(q)}”. ${BY[by || 'show'][1]}</p>`;
+  const nothing = (q, by, slug) => `<p>Nothing found for “${esc(q)}”${slug ? ` in ${esc(title())}` : ''}. ${BY[by || 'show'][1]}</p>`;
+  const title = () => where.querySelector('span').textContent;
+  const total = (lists) => lists.reduce((n, l) => n + l.rows.length, 0);
+  const allShows = (n) => `Search all shows (${n.toLocaleString('en-US')} found)`;
   const failed = '<p>Search can’t be reached right now. Please try again.</p>';
 
   // The panel is for wide screens. On a phone the box is always there, and its choice is disabled, so it is not sent.
   const button = document.querySelector('button.find');
   const panel = document.getElementById('search');
-  const choice = form.querySelector('fieldset');
+  const choice = form.querySelector('.by');
+  const where = form.querySelector('.scope');
   const phone = matchMedia('(max-width: 760px)');
   const plain = input.placeholder;
   const kind = () => (choice.disabled ? null : form.elements.by.value);
+  /** The show the search is kept to, or null for all shows. */
+  const only = () => (!where.disabled && form.elements.in.value === 'show' ? form.elements.show.value : null);
+  const url = (q, by, scope) => {
+    const show = by && by !== 'show' && form.elements.show.value;
+    return `/search/?${show ? `show=${encodeURIComponent(show)}&in=${scope ? 'show' : 'all'}&` : ''}${by ? `by=${by}&` : ''}q=${encodeURIComponent(q)}`;
+  };
   const isOpen = () => button.getAttribute('aria-expanded') === 'true';
   const open = (on) => { button.setAttribute('aria-expanded', String(on)); if (on) input.focus(); else hits.hidden = true; };
   const label = () => { input.placeholder = kind() ? BY[kind()][0] : plain; };
-  const fit = () => { choice.disabled = phone.matches; label(); };
+  // Looking for a show by its title means all shows; the other choices go back to what was picked before.
+  let picked = 'show';
+  const scope = () => {
+    const [here, all] = form.elements.in;
+    here.disabled = kind() === 'show';
+    (here.disabled || picked === 'all' ? all : here).checked = true;
+  };
+  const fit = () => { choice.disabled = phone.matches; where.disabled = where.hidden || phone.matches; scope(); label(); };
+  if (!where.hidden) form.elements.by.value = 'episode';
   phone.addEventListener('change', fit);
   fit();
   button.addEventListener('click', () => open(!isOpen()));
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { open(false); button.focus(); } });
-  choice.addEventListener('change', () => { label(); suggest(); });
+  choice.addEventListener('change', () => { scope(); label(); suggest(); });
+  where.addEventListener('change', () => { picked = form.elements.in.value; suggest(); });
+  hits.addEventListener('click', (e) => { if (e.target.closest('button')) { picked = 'all'; scope(); suggest(); input.focus(); } });
 
   let at = -1;
   async function suggest() {
-    const q = input.value.trim(), by = kind();
+    const q = input.value.trim(), by = kind(), slug = only();
     at = -1;
     if (!q || (by === 'year' && q.length < 4)) { hits.hidden = true; return; }
     let html;
     try {
-      const lists = (await find(q, by)).filter((l) => l.rows.length);
-      if (q !== input.value.trim() || by !== kind()) return;
+      const lists = (await find(q, by, slug)).filter((l) => l.rows.length);
+      const elsewhere = slug && !lists.length ? total(await find(q, by)) : 0;
+      if (q !== input.value.trim() || by !== kind() || slug !== only()) return;
       html = lists.map((l) => `<h3>${plural(l.rows.length, l.one)}${l.of || ''}</h3>${l.rows.slice(0, 6).map(l.row).join('')}`).join('');
-      html = html ? `${html}<a href="/search/?${by ? `by=${by}&` : ''}q=${encodeURIComponent(q)}"><b>See everything for “${esc(q)}”</b></a>` : nothing(q, by);
+      html = html ? `${html}<a href="${esc(url(q, by, slug))}"><b>See everything for “${esc(q)}”</b></a>`
+        : nothing(q, by, slug) + (elsewhere ? `<button type="button">${allShows(elsewhere)}</button>` : '');
     } catch { html = failed; }
     hits.innerHTML = html;
     hits.hidden = false;
@@ -126,20 +153,34 @@
       links[at].scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'Enter' && at >= 0) { e.preventDefault(); links[at].click(); }
   });
-  document.addEventListener('click', (e) => { if (!panel.contains(e.target) && !button.contains(e.target)) open(false); });
+  document.addEventListener('click', (e) => { const path = e.composedPath(); if (!path.includes(panel) && !path.includes(button)) open(false); });   // the path also holds a button that has just been replaced
 
   const results = document.getElementById('results');
   const query = new URLSearchParams(location.search);
   const q = query.get('q')?.trim();
   const by = Object.hasOwn(BY, query.get('by') || '') ? query.get('by') : null;
-  if (results && by) { form.elements.by.value = by; label(); }
+  if (results && by) form.elements.by.value = by;
+  if (results) fit();
   if (results && !q && !phone.matches) open(true);
   if (results && q) {
     input.value = q;
-    find(q, by).then((lists) => {
-      const MAX = by === 'year' ? Infinity : phone.matches ? 25 : 100;   // no word could narrow a year down
-      const list = ({ one, of = '', rows, row }) => (rows.length ? `<section><h2>${plural(rows.length, one)}${of}</h2><ul>${rows.slice(0, MAX).map((r) => `<li>${row(r)}</li>`).join('')}</ul>${rows.length > MAX ? `<p>The first ${MAX} are shown. Add a word to narrow it down.</p>` : ''}</section>` : '');
-      results.innerHTML = `<h1>Results for “${esc(q)}”</h1>${lists.map(list).join('') || nothing(q, by)}`;
-    }, () => { results.innerHTML = `<h1>Search</h1>${failed}`; });
+    showResults().catch(() => { results.innerHTML = `<h1>Search</h1>${failed}`; });
+  }
+  async function showResults() {
+    // A search that began on a show's page names it, so the results can switch between that show and all shows.
+    const own = by && by !== 'show' && (await load()).shows.find((s) => s.slug === query.get('show'));
+    if (own) {
+      form.elements.show.value = own.slug;
+      where.querySelector('span').textContent = own.title;
+      where.hidden = false;
+      picked = query.get('in') === 'all' ? 'all' : 'show';
+      fit();
+    }
+    const slug = own && picked === 'show' ? own.slug : null;
+    const lists = await find(q, by, slug);
+    const MAX = by === 'year' ? Infinity : phone.matches ? 25 : 100;   // no word could narrow a year down
+    const list = ({ one, of = '', rows, row }) => (rows.length ? `<section><h2>${plural(rows.length, one)}${of}</h2><ul>${rows.slice(0, MAX).map((r) => `<li>${row(r)}</li>`).join('')}</ul>${rows.length > MAX ? `<p>The first ${MAX} are shown. Add a word to narrow it down.</p>` : ''}</section>` : '');
+    const other = own ? `<a href="${esc(url(q, by, !slug))}">${slug ? allShows(total(await find(q, by))) : `Search only ${esc(own.title)}`}</a>` : '';
+    results.innerHTML = `<h1>Results for “${esc(q)}”</h1>${own ? `<p class="scope">Searched in ${slug ? esc(own.title) : 'all shows'}. ${other}</p>` : ''}${lists.map(list).join('') || nothing(q, by, slug)}`;
   }
 })();
