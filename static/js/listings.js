@@ -112,17 +112,16 @@
 
   const episodes = document.getElementById('all-episodes');
   if (episodes) {
-    // Also the category pages of CBS Radio Mystery Theater, which are not on the fixed structure yet: .epb, .ti, .nil.
-    const bar = document.querySelector('.filter, .epb');
+    const bar = document.querySelector('.filter');
     const box = bar.querySelector('input');
     const buttons = [...bar.querySelectorAll('[data-have]')];
-    const rows = [...episodes.children].map((el) => ({ el, text: norm([...el.querySelectorAll('cite, .serial, .ti')].map((t) => t.textContent).join(' ')), have: el.dataset.have || (el.dataset.audio === 'none' ? '0' : '1') }));
+    const rows = [...episodes.children].map((el) => ({ el, text: norm([...el.querySelectorAll('cite, .serial')].map((t) => t.textContent).join(' ')), have: el.dataset.audio === 'none' ? '0' : '1' }));
     let only = '';
     const PAGE = phone ? 25 : Infinity;
     let limit = PAGE;
     const more = document.createElement('button');
     more.type = 'button';
-    more.className = bar.className === 'epb' ? 'btn mo' : 'more-rows';
+    more.className = 'more-rows';
     more.addEventListener('click', () => { limit += PAGE; draw(); });
     episodes.after(more);
     const draw = () => {
@@ -133,7 +132,7 @@
         if (!r.el.hidden) n += 1;
         if (n > limit) r.el.hidden = true;
       }
-      document.querySelector('.no-match, .nil').hidden = n > 0;
+      document.querySelector('.no-match').hidden = n > 0;
       more.hidden = n <= limit;
       more.textContent = `Show ${Math.min(PAGE, n - limit)} more`;
     };

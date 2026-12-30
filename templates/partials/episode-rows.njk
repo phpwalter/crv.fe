@@ -1,7 +1,0 @@
-{# Episode rows on show pages: play mark (only where it plays), number, title and serial, plays, air date. #}
-{% from "partials/cards.njk" import playIcon %}
-{% macro episodeRows(rows) %}
-{% for e in rows %}
-<li data-have="{{ 1 if e.on_hand or e.listen else 0 }}"{% if not (e.on_hand or e.listen) %} class="off"{% endif %}><a href="{{ e.href }}"><span class="mk">{% if e.listen %}{{ playIcon() }}<span class="vis">Plays here.</span>{% endif %}</span><span class="no">{{ e.episode_number or '' }}</span><span class="ti"><b>{{ e.title or 'Untitled' }}</b>{% if e.arc_title and not e.partInTitle %}<small>{{ e.arc_title }}{% if e.arc_part %}, part {{ e.arc_part }}{% endif %}</small>{% endif %}</span><span class="da"><time>{{ e.date }}</time>{% if e.status or e.plays %}<small>{{ e.status }}{% if e.status and e.plays %}<span class="pl">, </span>{% endif %}{% if e.plays %}<span class="pl">{{ e.plays }} plays</span>{% endif %}</small>{% endif %}</span></a></li>
-{% endfor %}
-{% endmacro %}

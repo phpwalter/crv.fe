@@ -18,8 +18,8 @@
 
   function init(el) {
     var toggle = el.querySelector('button');
-    var seek = el.querySelector('.seek, .player__seek');
-    var volume = el.querySelector('.volume, .player__volume');
+    var seek = el.querySelector('.seek');
+    var volume = el.querySelector('.volume');
     var current = el.querySelector('[data-current]');
     var total = el.querySelector('[data-duration]');
     var msg = el.querySelector('[role="status"]');

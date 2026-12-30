@@ -34,6 +34,15 @@
     document.querySelector('#curate, article > nav').before(p);
   }
 
+  // The episodes of each character on a full list of them open on a tap.
+  document.querySelectorAll('[data-page="characters"] .serials').forEach((list) => {
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Episodes';
+    list.replaceWith(details);
+    details.append(summary, list);
+  });
+
   // A long list shows its first rows and a button: for the next ones, or for all the rest.
   const shorten = (list, first, step, label) => {
     const rows = [...list.children];

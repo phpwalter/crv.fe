@@ -1,8 +1,97 @@
-/* Painted board, black and gold: CBS Radio Mystery Theater. The show page itself is not on the fixed structure yet. */
-article { --bg: #060606; --ink: #ece4d4; --dim: #a89e8c; --line: #c9a36a66; --go: #c9a36a; --title: #e6c88f; --panel: #1b1814; --track: #ffffff26; --bbg: var(--go); --bink: #14100a; --panel-ink: var(--title); --disp: 'Painted Garamond', Georgia, serif; --body: 'Painted Garamond', Georgia, serif; --cb: 1px solid var(--go); font-size: 19px; }
-h1, section h2 { font-weight: 600; color: var(--title); }
-section h2 { font-size: 28px; letter-spacing: .1em; text-transform: uppercase; }
+/* Painted board, black and gold: CBS Radio Mystery Theater. */
+article { --bg: #060606; --card: #0d0d0d; --panel: #1b1814; --ink: #ece4d4; --dim: #a89e8c; --line: #c9a36a66; --go: #c9a36a; --title: #e6c88f; }
+
+/* The host's welcome beside a microphone, today's anniversary, and every kind of episode. */
+[data-page="show"] article > header:has(.host) { display: grid; grid-template: 1fr auto / minmax(0, 1fr) 104px; column-gap: 0; margin: 12px var(--side) 0; padding: 0; background: #000; }
+header:has(.host) .banner { grid-area: 1 / 1; justify-self: start; width: 100%; max-width: 220px; margin: 0; }
+header:has(.host) .lead { grid-area: 2 / 1; margin: 8px 0 10px; line-height: 1.35; }
+.host { grid-area: 1 / 2 / 3; align-self: end; display: block; margin: 0; }
+.host img { width: 100%; mask: linear-gradient(90deg, #0000, #000 22%); }
+.host figcaption { color: var(--go); }
+.spotlight { display: block; margin-top: 8px; padding: 0; border: 0; background: none; }
+#featured { border: 1.5px solid var(--go); border-radius: 4px; background: var(--card); overflow: hidden; }
+#featured img { height: 100%; object-fit: cover; }
+#featured .kicker { font-size: 20px; font-style: italic; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--title); }
+#featured .date { grid-row: 3; font-size: 14px; color: var(--ink); }
+#featured h2 { grid-row: 4; margin: 4px 0; font-size: 22px; font-style: italic; letter-spacing: .04em; color: var(--ink); }
+#featured h2 a:hover { color: var(--title); }
+#featured .player:has(button:disabled) { display: none; }
+#featured .player [data-current] { display: inline; }
+#sections { margin-top: 14px; }
+#sections a { color: var(--ink); }
+#sections a:is(:hover, :focus-visible) { background: #161513; }
+#sections img { mask: linear-gradient(90deg, #000 70%, #0000); }
+#sections b { text-transform: uppercase; }
 @media (max-width: 760px) {
-  article { font-size: 17px; }
-  section h2, section h2 > button { font-size: 20px; letter-spacing: .06em; }
+  .host > :not(img) { display: none; }
+  #featured { grid-template-columns: 108px minmax(0, 1fr); }
+  #featured figure { align-self: stretch; }
+  #featured h2 a::after { width: 108px; }
+  #featured .kicker { margin-top: 10px; }
+  #featured .player { gap: 8px 10px; margin: 0 12px 10px 0; }
+  #featured .player button { width: 46px; height: 46px; }
+
+}
+@media (min-width: 761px) {
+  [data-page="show"] article > header:has(.host) { grid-template: 1fr auto auto 1fr / minmax(0, 27fr) minmax(0, 37fr) minmax(0, 36fr); min-height: 420px; margin-top: 58px; border-bottom: 1px solid var(--line); }
+  header:has(.host)::before { content: ""; grid-area: 1 / 1 / -1; align-self: end; aspect-ratio: 602 / 705; background: image-set(url("/shows/cbs-radio-mystery-theater/feature/mic-300.webp") 1x, url("/shows/cbs-radio-mystery-theater/feature/mic-602.webp") 2x) 50% 100% / contain no-repeat; }
+  header:has(.host) .banner { grid-area: 2 / 2; width: auto; max-width: none; margin: 28px 26px 0; }
+  header:has(.host) .banner img { width: min(100%, 420px); }
+  header:has(.host) .lead { grid-area: 3 / 2; max-width: 30em; margin: 18px 26px 30px; font-size: 17.92px; line-height: 1.5; }
+  .host { grid-area: 1 / 3 / -1; align-self: stretch; display: grid; grid-template: auto 1fr auto auto / repeat(2, minmax(0, 1fr)); padding-top: 26px; }
+  .host blockquote { display: contents; }
+  .greeting { grid-area: 1 / 1 / 2 / -1; justify-self: end; width: min(84%, 380px); aspect-ratio: 703 / 196; margin-right: 22px; background: image-set(url("/shows/cbs-radio-mystery-theater/feature/welcome-352.webp") 1x, url("/shows/cbs-radio-mystery-theater/feature/welcome-703.webp") 2x) 0 0 / contain no-repeat; font-size: 0; }
+  .greeting + p { grid-area: 3 / 1; z-index: 1; margin-right: -24px; padding: 10px 12px 6px; background: #000000b8; font-size: 16.32px; font-style: italic; line-height: 1.45; }
+  .host figcaption { grid-area: 4 / 1; z-index: 1; margin: 0 -24px 22px 0; padding: 0 12px 10px; background: #000000b8; font-size: 13.6px; letter-spacing: .12em; text-transform: uppercase; }
+  .host figcaption::before { content: "\2014  "; }
+  .host figcaption a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .host img { grid-area: 2 / 2 / 5; align-self: end; }
+
+  .spotlight { margin-top: 26px; }
+  #featured { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); column-gap: 18px; padding-bottom: 26px; outline: 1px solid var(--line); outline-offset: -8px; }
+  #featured > :not(figure) { margin-right: 34px; }
+  #featured figure { margin-bottom: -26px; mask: linear-gradient(90deg, #000 70%, #0000); }
+  #featured h2 a::after { inset: 0 62% 0 0; }
+  #featured :is(.kicker, .date) { display: flex; align-items: center; gap: 18px; }
+  #featured :is(.kicker, .date)::before, #featured :is(.kicker, .date)::after { content: ""; flex: 1; height: 1px; background: var(--go); }
+  #featured .kicker { margin-top: 22px; font-size: clamp(1.8rem, 3.1vw, 2.75rem); line-height: 1.12; white-space: nowrap; }
+  #featured .date { justify-content: center; margin-top: 4px; font-size: 15.2px; line-height: 1.45; letter-spacing: .4em; text-transform: uppercase; }
+  #featured .date::before, #featured .date::after { flex: 0 1 70px; }
+  #featured h2 { margin: 12px 0 6px; font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.45; text-align: center; }
+  #featured h2 a { text-decoration: none; }
+  #featured .teaser { margin-bottom: 18px; font-size: 18.4px; line-height: 1.5; }
+  #featured .player { max-width: none; margin-right: 34px; padding: 12px 16px; border: var(--cb); background: var(--panel); color: var(--title); }
+  #featured .player [data-duration] { display: inline; }
+  #sections { margin-top: 26px; }
+  #sections p { margin-top: -2px; font-size: 17.92px; }
+  #sections a::after { content: "\2192"; grid-area: 1 / 3 / -1; align-self: center; font-size: 17.6px; color: var(--go); }
+  #sections a:hover::after { transform: translateX(3px); }
+  #sections b { font-size: 13.76px; letter-spacing: .04em; }
+  #sections small { margin-top: 2px; font-size: 11.84px; letter-spacing: .12em; text-transform: uppercase; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  [data-page="show"] article > header:has(.host) { min-height: 360px; }
+  header:has(.host) :is(.banner, .lead) { margin-inline: 16px; }
+  header:has(.host) .lead { font-size: 16px; }
+  .greeting + p { margin-right: -16px; font-size: 14.4px; }
+  #featured .kicker { margin-top: 18px; }
+  #featured .teaser { font-size: 16.32px; }
+}
+
+/* ---------- One kind of episode, under its painted banner ---------- */
+[data-page="episodes"] article > header:has(.banner) { display: block; margin-bottom: 0; }
+[data-page="episodes"] .banner { width: 100%; margin: 0; }
+[data-page="episodes"] .banner img { border: 1px solid var(--line); }
+[data-page="episodes"] .intro { display: block; max-width: 52em; margin-bottom: 0; margin-top: 8px; font-size: 16px; }
+[data-page="episodes"] #episodes:has(h2) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-top: 14px; }
+[data-page="episodes"] #episodes:has(h2) > * { grid-column: 1 / -1; }
+[data-page="episodes"] #episodes:has(h2) > h2 { grid-area: 1 / 1; margin: 0; }
+[data-page="episodes"] #episodes > .filter { grid-area: 1 / 2; margin: 0; }
+[data-page="episodes"] #episodes > ol { margin-top: 14px; }
+article > #sections { margin: 26px var(--side) 0; }
+@media (min-width: 761px) {
+  [data-page="episodes"] .intro { margin-top: 12px; font-size: 18.4px; line-height: 1.5; }
+}
+@media (max-width: 760px) {
+  [data-page="episodes"] #episodes > .filter { grid-area: 2 / 1 / auto / -1; margin-top: 8px; }
 }

@@ -1,0 +1,138 @@
+{% extends "layouts/page.njk" %}
+{# The section pages of a show with its own feature.json (crv.gen src/build/feature-adventure.js): Stories, one serial,
+   Characters, one character, and Cast, Writers and Crew. All open the same way and link to each other. #}
+{% from "partials/characters.njk" import playedByLine, player %}
+{% from "partials/show-parts.njk" import character, serials %}
+{% set s = section %}
+
+{% macro episodeCount(n) %}<small>{{ n }} {{ 'episode' if n == 1 else 'episodes' }}</small>{% endmacro %}
+
+{% block facts %}data-page="{{ 'cast' if s.kind == 'people' else s.kind }}" data-show="{{ show.slug }}"{% endblock %}
+
+{% block main %}
+<article>
+  <header>
+    {% if s.image %}
+    <figure{% if s.kind == 'character' %} class="portrait"{% endif %}><img src="{{ s.image.src }}" srcset="{{ s.image.srcset }}" sizes="{{ s.image.sizes }}" width="{{ s.image.width }}" height="{{ s.image.height }}" alt="{{ s.image.alt or '' }}"></figure>
+    {% endif %}
+    <p class="show-link"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a></p>
+    <h1>{{ s.heading }}</h1>
+    {% if s.intro %}<p class="intro">{{ s.intro }}</p>{% endif %}
+  </header>
+
+  <nav id="in-this-show" aria-label="{{ show.title }}">
+    <ul>
+      <li><a href="/shows/{{ show.slug }}/">Overview</a></li>
+      {% for n in sections %}<li><a href="{{ n.href }}"{% if n.current %} aria-current="page"{% endif %}>{{ n.label }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+
+  {% if s.kind == 'stories' %}
+  <section id="story-list" aria-label="Stories">
+    <ol>
+      {% for x in s.serials %}
+      <li>
+        <h2><a href="{{ x.href }}">{{ x.title }}</a></h2>
+        {% if x.count %}<p class="count">{{ x.count }}</p>{% endif %}
+        {% if x.teaser %}<p class="teaser">{{ x.teaser }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  {% elif s.kind == 'serial' %}
+  <section id="parts" aria-label="Parts">
+    <ol>
+      {% for p in s.parts %}
+      <li>
+        <p class="number">Part {{ p.part }}</p>
+        <h2><a href="{{ p.href }}">{{ p.chapter or p.title }}</a></h2>
+        {% if p.synopsis %}<p class="teaser">{{ p.synopsis }}</p>{% endif %}
+        <p class="episode">Episode {{ p.number }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% if s.characters.length %}
+  <section id="characters" aria-labelledby="characters-title">
+    <h2 id="characters-title">Characters in this Story</h2>
+    {% if s.charactersHref %}<p class="all"><a href="{{ s.charactersHref }}">All characters →</a></p>{% endif %}
+    <dl>
+      {% for c in s.characters %}
+      <div>
+        <dt>{{ c.name }}{% if c.mentionedOnly %} <small>mentioned</small>{% endif %}</dt>
+        <dd>
+          {% if c.note %}<p>{{ c.note }}</p>{% endif %}
+          {% if c.playedBy.length %}<p class="credit">Played by {% for p in c.playedBy %}{{ player(p) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        </dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+  {% if s.prev or s.next %}
+  <nav class="neighbors" aria-label="Other serials">
+    {% if s.prev %}<a rel="prev" href="{{ s.prev.href }}"><small>Previous serial</small> {{ s.prev.title }}</a>{% endif %}
+    {% if s.next %}<a rel="next" href="{{ s.next.href }}"><small>Next serial</small> {{ s.next.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
+
+  {% elif s.kind == 'characters' %}
+  {% if s.main.length %}
+  <section id="characters" aria-labelledby="characters-title">
+    <h2 id="characters-title">Main Characters</h2>
+    <ul class="people">
+      {% for c in s.main %}{% call character(c, c.anchor) %}{{ serials(c.episodeGroups, 'h4') }}{% endcall %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {# Everyone else, under the serial they first appear in. #}
+  {% for g in s.groups %}
+  <section class="first-heard" aria-labelledby="group-{{ loop.index }}">
+    <h2 id="group-{{ loop.index }}">{% if g.href %}<a href="{{ g.href }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %}</h2>
+    <p class="count">{{ g.characters.length }}</p>
+    <ul data-rows="12">
+      {% for c in g.characters %}{% call character(c, c.anchor, '') %}{{ serials(c.episodeGroups, 'h4') }}{% endcall %}{% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+
+  {% elif s.kind == 'character' %}
+  {% set c = s.character %}
+  <section id="played-by" aria-labelledby="played-by-title">
+    <h2 id="played-by-title">Played By</h2>
+    <ul>
+      {% for p in c.playedBy %}<li>{{ player(p) }} {{ episodeCount(p.count) }}</li>{% endfor %}
+      {% if c.uncredited %}<li>Uncredited {{ episodeCount(c.uncredited) }}</li>{% endif %}
+      {% if c.mentioned %}<li>Mentioned only {{ episodeCount(c.mentioned) }}</li>{% endif %}
+    </ul>
+  </section>
+  <section id="appearances" aria-labelledby="appearances-title">
+    <h2 id="appearances-title">Episodes</h2>
+    <p class="count">{{ c.episodes.length }}</p>
+    {{ serials(s.groups, 'h3') }}
+  </section>
+  {% if s.credit %}<p class="credit">Portrait: {{ s.credit }}</p>{% endif %}
+  {% if s.charactersHref %}<p class="back"><a href="{{ s.charactersHref }}">All characters</a></p>{% endif %}
+
+  {% elif s.kind == 'people' %}
+  {% for g in s.groups %}
+  <section {% if g.role %}aria-labelledby="role-{{ loop.index }}"{% else %}aria-label="{{ s.heading }}"{% endif %}>
+    {% if g.role %}<h2 id="role-{{ loop.index }}">{{ g.role }}</h2>{% endif %}
+    <ul class="people" data-rows="24">
+      {% for p in g.people %}
+      <li>
+        {% if p.thumb %}<img src="{{ p.thumb.src }}" srcset="{{ p.thumb.srcset }}" sizes="{{ p.thumb.sizes }}" width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="" loading="lazy" decoding="async">{% endif %}
+        <h3><a href="/people/{{ p.slug }}/">{{ p.name }}</a></h3>
+        {% if p.line %}<p class="credit">{{ p.line }}</p>{% endif %}
+        {% if p.as %}<p>as {{ p.as }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% else %}
+  <p class="none">No one is credited yet.</p>
+  {% endfor %}
+  {% endif %}
+</article>
+{% endblock %}

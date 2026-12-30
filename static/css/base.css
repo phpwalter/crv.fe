@@ -48,7 +48,7 @@
 
   /* Phones: js/page.js folds the long sections under their headings. */
   @media (max-width: 760px) {
-    [data-page="show"] #episodes li:nth-child(n+6) { display: none !important; }
+    [data-page="show"] #episodes > ol > li:nth-child(n+6) { display: none !important; }
     [data-folded] > :not(h2) { display: none !important; }
     [data-clamped] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
     h2 > button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 50px; padding: 0; border: 0; background: none; text-align: left; letter-spacing: inherit; text-transform: inherit; }

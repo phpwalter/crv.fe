@@ -27,13 +27,23 @@
 </li>
 {% endmacro %}
 
-{% macro character(c, id) %}
+{# The controls over a list of episodes; static/js/listings.js shows them. `have` of the `total` have a recording. #}
+{% macro episodeFilter(have, total) %}
+<div class="filter" hidden>
+  {% if have and have < total %}<div role="group" aria-label="Recordings"><button type="button" data-have="" aria-pressed="true">All {{ total | number }}</button><button type="button" data-have="1" aria-pressed="false">Recordings {{ have | number }}</button></div>{% endif %}
+  <input type="search" aria-label="Find an episode" placeholder="Find an episode">
+</div>
+{% endmacro %}
+
+{# `prefix` goes before the actors. What a call block holds follows the character's text. #}
+{% macro character(c, id, prefix = 'Played by ') %}
 <li{% if id %} id="{{ id }}"{% endif %}>
   {% if c.portrait %}<img src="{{ c.portrait.small.src }}" srcset="{{ c.portrait.small.srcset }}" sizes="56px" width="56" height="56" alt="" loading="lazy" decoding="async">{% endif %}
   <h3>{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</h3>
   {% if c.text %}<p>{{ c.text }}</p>{% endif %}
-  {% set line = playedByLine(c) | trim %}
+  {% set line = playedByLine(c, prefix) | trim %}
   {% if line %}<p class="credit">{{ line | safe }}</p>{% endif %}
+  {% if caller %}{{ caller() }}{% endif %}
 </li>
 {% endmacro %}
 
@@ -44,6 +54,20 @@
   {% if p.as.length %}<p>as {{ castCharacters(p.as, p.asMore) }}</p>{% elif p.role.code != 'actor' %}<p>{{ p.role.name }}</p>{% endif %}
   {% if p.line %}<p class="credit">{{ p.line }}</p>{% endif %}
 </li>
+{% endmacro %}
+
+{# The facts strip: years, genre, episodes, plays, rank. #}
+{% macro facts(list) %}
+<dl>
+  {% for f in list %}
+  <div><dt>{{ f.label }}</dt>{% if f.lines %}{% for ln in f.lines %}<dd>{{ ln.label }}: {{ ln.value }}</dd>{% endfor %}{% elif f.href %}<dd><a href="{{ f.href }}">{{ f.value }}</a></dd>{% else %}<dd>{{ f.value }}</dd>{% endif %}</div>
+  {% endfor %}
+</dl>
+{% endmacro %}
+
+{# A section of a show (its stories, its cast, a kind of episode) in a grid: a picture, its name and how much is in it. #}
+{% macro sectionTile(t) %}
+<li><a href="{{ t.href }}">{% if t.image %}<img src="{{ t.image.src }}" srcset="{{ t.image.srcset }}" sizes="{{ t.image.sizes }}" width="{{ t.image.width }}" height="{{ t.image.height }}" alt="" loading="lazy" decoding="async">{% endif %}<b>{{ t.name }}</b> <small>{{ t.count }}</small></a></li>
 {% endmacro %}
 
 {# Cast, writers and crew: up to six each, always shown, with a link to the full list. #}

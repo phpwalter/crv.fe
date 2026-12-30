@@ -1,5 +1,6 @@
 {% extends "layouts/page.njk" %}
 {% from "partials/characters.njk" import castCharacters %}
+{% from "partials/player.njk" import player %}
 
 {# Every episode has these sections in this order; an empty one says so. On phones they fold. #}
 
@@ -28,21 +29,7 @@
     {% if episode.arc %}<p class="part">Part {{ episode.arc.part }}{% if episode.arc.of %} of {{ episode.arc.of }}{% endif %} of <cite>{{ episode.arc.title }}</cite></p>{% endif %}
 
     {# The player plays where a working stream exists (js/player.js) and says why where not. #}
-    {% if episode.player %}
-    <div class="player" data-episode="{{ episode.player.episodeId }}" data-api="{{ episode.player.apiUrl }}" data-key="{{ episode.player.key }}" data-title="{{ episode.label }}">
-      <button type="button" aria-label="Play “{{ episode.label }}”"></button>
-      <span data-current>0:00</span>
-      <input class="seek" type="range" min="0" max="0" step="1" value="0" aria-label="Position" disabled>
-      <span data-duration>–:––</span>
-      <input class="volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
-      <p role="status" hidden></p>
-    </div>
-    {% else %}
-    <div class="player" role="group" aria-label="{{ episode.off }}">
-      <button type="button" disabled aria-label="{{ episode.off }}: “{{ episode.label }}”"></button>
-      <p>{{ episode.off }}</p>
-    </div>
-    {% endif %}
+    {{ player(episode.player, episode.label, episode.off) }}
 
     {% if episode.facts.length %}
     <dl>

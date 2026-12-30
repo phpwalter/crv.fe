@@ -1,54 +1,37 @@
-{% extends "layouts/deco.njk" %}
-{% from "partials/tiles.njk" import tiles as tileRow %}
-{% from "partials/episode-rows.njk" import episodeRows %}
+{% extends "pages/show-episodes.njk" %}
+{# One kind of episode of a show with its own feature.json, or all of them (crv.gen src/build/feature.js): the episode list
+   under a painted banner, with links to the other kinds. #}
+{% from "partials/show-parts.njk" import episodeFilter, sectionTile %}
 {% set c = category %}
 
 {% block preload %}
 {% if c.banner %}<link rel="preload" as="image" imagesrcset="{{ c.banner.srcset }}" imagesizes="{{ c.banner.sizes }}" fetchpriority="high">{% endif %}
 {% endblock %}
 
-{% block styles %}<link rel="stylesheet" href="{{ assets.feature }}">{% endblock %}
+{% block facts %}{{ super() }} data-category="{{ c.slug }}"{% endblock %}
 
-{% block main %}
-{% set have = episodes | selectattr("on_hand") | length %}
-<article class="lk lk-{{ look }} feat show-category"><div class="sec"><div class="in">
-  <p class="back"><a href="/shows/{{ show.slug }}/">Back to {{ show.title }}</a></p>
-  {% if c.banner %}
-  {# The banner's lettering names the category; the heading says which show. #}
-  <h1 class="category-banner">
-    <img src="{{ c.banner.src }}" srcset="{{ c.banner.srcset }}" sizes="{{ c.banner.sizes }}"
-         width="{{ c.banner.width }}" height="{{ c.banner.height }}" alt="{{ c.heading }}" fetchpriority="high">
-  </h1>
-  {% else %}
-  <h1>{{ c.heading }}</h1>
-  {% endif %}
-
-  <div class="category-about">
-    {% if c.intro %}<p class="category-intro">{{ c.intro }}</p>{% endif %}
-  </div>
-
-  <section class="shelf" aria-labelledby="episodes-title">
-    <div class="shelf__head">
-      <h2 id="episodes-title">Episodes</h2>
-      <div class="epb" hidden>
-        {% if have and have < episodes.length %}<div class="seg" role="group" aria-label="Recordings"><button type="button" data-have="" aria-pressed="true">All {{ episodes.length | number }}</button><button type="button" data-have="1" aria-pressed="false">Recordings {{ have | number }}</button></div>{% endif %}
-        <input type="search" aria-label="Find an episode" placeholder="Find an episode">
-      </div>
-    </div>
-    <ol class="eps" id="all-episodes">{{ episodeRows(episodes) }}</ol>
-    <p class="nil" hidden>No episode matches that.</p>
-  </section>
-
-  {% if tiles.length %}
-  <section class="browse" aria-labelledby="more-title">
-    <div class="shelf__head">
-      <h2 id="more-title">Browse the Archive</h2>
-      <span class="shelf__rule" aria-hidden="true"></span>
-    </div>
-    {{ tileRow(tiles) }}
-  </section>
-  {% endif %}
-</div></div></article>
+{% block opening %}
+  <header>
+    {% if c.banner %}
+    <figure class="banner"><img src="{{ c.banner.src }}" srcset="{{ c.banner.srcset }}" sizes="{{ c.banner.sizes }}" width="{{ c.banner.width }}" height="{{ c.banner.height }}" alt="" fetchpriority="high"></figure>
+    {% endif %}
+    <h1>{{ c.heading }}</h1>
+    {% if c.intro %}<p class="intro">{{ c.intro }}</p>{% endif %}
+  </header>
 {% endblock %}
 
-{% block scripts %}<script src="{{ assets.js }}/listings.js" defer></script>{% endblock %}
+{% block listhead %}
+    <h2>Episodes</h2>
+    {{ episodeFilter(episodes | selectattr("on_hand") | length, episodes.length) }}
+{% endblock %}
+
+{% block after %}
+  {% if tiles.length %}
+  <nav id="sections" aria-labelledby="sections-title">
+    <h2 id="sections-title">Browse the Archive</h2>
+    <ul>
+      {% for t in tiles %}{{ sectionTile(t) }}{% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+{% endblock %}

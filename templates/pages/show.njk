@@ -1,5 +1,5 @@
 {% extends "layouts/page.njk" %}
-{% from "partials/show-parts.njk" import stock, episode, topEpisode, character, people %}
+{% from "partials/show-parts.njk" import stock, episode, topEpisode, character, people, facts %}
 
 {# Every show has these sections in this order. Where a genre shows them in another order
    (Adventure and Detective, Walter, 2026-12-28), base.css moves them by data-genre. #}
@@ -8,6 +8,7 @@
 
 {% block main %}
 <article>
+  {% block opening %}
   <header>
     {% if show.banner %}
     <figure class="banner"><img src="{{ show.banner.src }}" srcset="{{ show.banner.srcset }}" sizes="{{ show.banner.sizes }}" width="{{ show.banner.width }}" height="{{ show.banner.height }}" alt="" fetchpriority="high"></figure>
@@ -27,15 +28,20 @@
       {% endif %}
     </div>
   </header>
+  {% endblock %}
 
   {% if episodes.length %}
+  {% if not feature or feature.episodeGroups.length %}
   <section id="episodes" aria-labelledby="episodes-title">
     <h2 id="episodes-title">Episodes</h2>
+    {% block episodes %}
     <ol>
       {% for e in episodesPreview %}{{ episode(e) }}{% endfor %}
     </ol>
+    {% endblock %}
     <p class="all"><a href="{{ allEpisodes.href }}">{% if episodes.length == 1 %}See the episode{% else %}See all {{ allEpisodes.count }} episodes{% endif %}</a></p>
   </section>
+  {% endif %}
 
   <section id="most-played" aria-labelledby="most-played-title">
     <h2 id="most-played-title">Most played</h2>
@@ -51,11 +57,7 @@
 
   <section id="about" aria-labelledby="about-title">
     <h2 id="about-title">About the show</h2>
-    <dl>
-      {% for f in show.facts %}
-      <div><dt>{{ f.label }}</dt>{% if f.lines %}{% for ln in f.lines %}<dd>{{ ln.label }}: {{ ln.value }}</dd>{% endfor %}{% elif f.href %}<dd><a href="{{ f.href }}">{{ f.value }}</a></dd>{% else %}<dd>{{ f.value }}</dd>{% endif %}</div>
-      {% endfor %}
-    </dl>
+    {% if not feature.factsInHeader %}{{ facts(show.facts) }}{% endif %}
     {% for para in show.paragraphs %}
     <p>{{ para }}</p>
     {% endfor %}

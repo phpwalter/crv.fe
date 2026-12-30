@@ -1,5 +1,5 @@
 {% extends "layouts/page.njk" %}
-{% from "partials/show-parts.njk" import episode %}
+{% from "partials/show-parts.njk" import episode, episodeFilter %}
 
 {# /shows/<slug>/episodes/: every episode of one show, in the show's own look. #}
 {% block facts %}data-page="episodes" data-show="{{ show.slug }}"{% endblock %}
@@ -7,19 +7,20 @@
 {% block main %}
 <article>
   <p class="back"><a href="/shows/{{ show.slug }}/">Back to {{ show.title }}</a></p>
+  {% block opening %}
   <header>
     <h1>{{ show.title }} episodes</h1>
-    <div class="filter" hidden>
-      {% if show.stock.count and show.stock.count < episodes.length %}<div role="group" aria-label="Recordings"><button type="button" data-have="" aria-pressed="true">All {{ episodes.length | number }}</button><button type="button" data-have="1" aria-pressed="false">Recordings {{ show.stock.count | number }}</button></div>{% endif %}
-      <input type="search" aria-label="Find an episode" placeholder="Find an episode">
-    </div>
+    {{ episodeFilter(show.stock.count, episodes.length) }}
   </header>
+  {% endblock %}
   <section id="episodes" aria-label="Episodes">
+    {% block listhead %}{% endblock %}
     <ol id="all-episodes">
       {% for e in episodes %}{{ episode(e) }}{% endfor %}
     </ol>
     <p class="no-match" hidden>No episode matches that.</p>
   </section>
+  {% block after %}{% endblock %}
 </article>
 {% endblock %}
 

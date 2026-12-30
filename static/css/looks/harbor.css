@@ -1,8 +1,73 @@
-/* Painted board, harbor blue: Bold Venture. The show page itself is not on the fixed structure yet. */
-article { --bg: #0b2429; --ink: #f4ead6; --dim: #c3b79d; --line: #d8ac6266; --go: #d8ac62; --title: #f2d49a; --panel: #1a4850; --track: #ffffff26; --bbg: var(--go); --bink: #14100a; --panel-ink: var(--title); --disp: 'Painted Garamond', Georgia, serif; --body: 'Painted Garamond', Georgia, serif; --cb: 1px solid var(--go); font-size: 19px; }
-h1, section h2 { font-weight: 600; color: var(--title); }
-section h2 { font-size: 28px; letter-spacing: .1em; text-transform: uppercase; }
+/* Painted board, harbor blue: Bold Venture. */
+article { --bg: #0b2429; --card: #113238; --panel: #1a4850; --ink: #f4ead6; --dim: #c3b79d; --line: #d8ac6266; --go: #d8ac62; --title: #f2d49a; }
+
+/* The featured episode and the section cards on one painted board; sizes are in percent of the board's text area. */
 @media (max-width: 760px) {
-  article { font-size: 17px; }
-  section h2, section h2 > button { font-size: 20px; letter-spacing: .06em; }
+  #sections ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #sections a { display: block; align-content: center; padding: 0; border-color: var(--go); text-align: center; text-wrap: balance; font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+  #sections img { display: none; }
+  #sections :is(b, small) { font-size: inherit; color: inherit; }
+  #sections small::before { content: "("; }
+  #sections small::after { content: ")"; }
+}
+@media (min-width: 761px) {
+  /* The episode's picture lies behind the art, turned to its frame, and shows through the art's transparent window. */
+  #featured { display: flex; flex-direction: column; align-items: center; justify-content: space-between; aspect-ratio: 1607 / 337; padding: 6.845% 51.587% 3.547% 29.371%; isolation: isolate; text-align: center;  }
+  #featured::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/shows/bold-venture/feature/board-1607.webp") 0 0 / 100% 100%; }
+  #featured figure { position: absolute; z-index: -2; inset: 0; clip-path: var(--window); }
+  #featured img { left: 15.401%; top: 50.742%; width: 28.297%; aspect-ratio: 429 / 266; position: absolute; object-fit: cover; translate: -50% -50%; }
+  #featured h2 a::after { inset: 0; clip-path: var(--window); }
+  #featured { --window: polygon(2.054% 11.276%, 28.749% 11.276%, 28.749% 90.208%, 2.054% 90.208%); }
+  #featured .kicker { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* 1% of the text area's width. */
+  #featured > * { --u: 1cqw; }
+  #featured h2 { margin: 0; font-size: calc(8.6 * var(--u)); line-height: 1.05; }
+  #featured h2 a { text-decoration: none; }
+  #featured h2 a:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+  #featured .teaser { display: none; }
+  #featured .player { position: relative; flex-wrap: nowrap; width: 100%; max-width: none; color: inherit; }
+  #featured .player button { order: -1; opacity: 1; }
+  #featured .player button::before { margin-left: calc(1 * var(--u)); }
+  #featured .player.is-playing button::before { margin-left: 0; }
+  #featured .player :is(span, .volume) { display: none; }
+  #featured .player .seek { flex: 1 1 auto; }
+  #featured .player::after { content: ""; order: 1; flex: none; background: currentColor; mask: var(--speaker); }
+  #featured .player p { position: absolute; inset: 100% 0 auto; font-style: italic; line-height: 1; }
+  /* No recording: the same controls, faded, with a note. */
+  #featured .player:has(button:disabled) button { cursor: not-allowed; }
+  #featured .player:has(button:disabled)::before { content: ""; flex: 1; }
+  #featured .player:has(button:disabled)::before, #featured .player:has(button:disabled)::after, #featured .player button:disabled { opacity: .4; }
+  #featured { color: #f1e3c2; }
+  #featured h2 { color: inherit; text-shadow: 0 calc(.3 * var(--u)) calc(.8 * var(--u)) #00000073; }
+  #featured h2::after { content: ""; display: block; width: 70%; height: max(2px, .9 * var(--u)); margin: calc(2.2 * var(--u)) auto 0; border-radius: var(--u); background: #d9573f; }
+  #featured .date { font: italic 500 calc(5 * var(--u))/1 var(--body); color: inherit; opacity: .85; }
+  #featured .date::before { content: "\2014  "; }
+  #featured .date::after { content: "  \2014"; }
+  #featured .player { gap: calc(3.4 * var(--u)); padding: 0 calc(2 * var(--u)); }
+  #featured .player button { width: calc(13.5 * var(--u)); height: calc(13.5 * var(--u)); background: #f1e3c2; color: #15363c; }
+  #featured .player button:hover:not(:disabled) { background: #fff4dc; filter: none; }
+  #featured .player button::before { width: calc(7 * var(--u)); height: calc(7 * var(--u)); }
+  #featured .player .seek { height: calc(.9 * var(--u)); background: #f1e3c2; }
+  #featured .player .seek::-webkit-slider-thumb { width: calc(4.4 * var(--u)); height: calc(4.4 * var(--u)); background: #f1e3c2; border: calc(.5 * var(--u)) solid #15363c; }
+  #featured .player .seek::-moz-range-thumb { width: calc(4.4 * var(--u)); height: calc(4.4 * var(--u)); background: #f1e3c2; border: calc(.5 * var(--u)) solid #15363c; }
+  #featured .player::after { width: calc(7.5 * var(--u)); height: calc(7.5 * var(--u)); }
+  #featured .player:has(button:disabled)::before { height: calc(4.4 * var(--u)); background: radial-gradient(circle at 40%, #f1e3c2 calc(1.7 * var(--u)), #0000 calc(1.8 * var(--u))), linear-gradient(90deg, #f1e3c2 40%, #f1e3c259 40%) 0 50% / 100% calc(.9 * var(--u)) no-repeat; }
+  #featured .player p { margin-top: calc(1.2 * var(--u)); font-size: calc(3.8 * var(--u)); }
+
+  .spotlight { grid-template-columns: minmax(0, 1fr); }
+  .spotlight > * { grid-area: 1 / 1; }
+  #sections { position: relative; container-type: inline-size; pointer-events: none; }
+  /* Each card on the art is a link; its name is painted, and how much is in it shows on pointing. */
+  #sections ul { display: block; }
+  #sections a { position: absolute; display: block; height: auto; min-height: 0; padding: 0; overflow: visible; border: 0; background: none; }
+  #sections a:is(:hover, :focus-visible) { background: #fff4d624; }
+  #sections img { display: none; }
+  #sections b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #sections small { position: absolute; inset: auto 0 4%; width: fit-content; margin: auto; padding: 2px 9px; background: #0b0908e0; color: #f8ecd2; font-size: 14px; opacity: 0; }
+  #sections a:is(:hover, :focus-visible) small { opacity: 1; }
+  #sections a { pointer-events: auto; border-radius: .6cqw; }
+  #sections a:is(:hover, :focus-visible) { box-shadow: 0 0 0 .35cqw var(--title), 0 0 2.4cqw #f1d99a8c; }
+  #sections li:nth-child(1) a { left: 49.658%; top: 10.089%; width: 15.308%; height: 80.712%; }
+  #sections li:nth-child(2) a { left: 65.961%; top: 10.089%; width: 14.935%; height: 80.712%; }
+  #sections li:nth-child(3) a { left: 81.954%; top: 10.089%; width: 16.055%; height: 80.712%; }
 }
