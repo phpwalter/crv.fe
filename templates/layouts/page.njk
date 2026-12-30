@@ -47,7 +47,14 @@
     <button class="find" type="button" aria-expanded="false" aria-controls="search">Search</button>
     <search id="search">
       <form action="/search/" method="get">
-        <fieldset disabled>
+        {# On a show's pages: only this show, or all of them. The results page fills it in from its address. #}
+        <fieldset class="scope" disabled{% if not show %} hidden{% endif %}>
+          <legend>Search in</legend>
+          <input type="hidden" name="show" value="{{ show.slug if show }}">
+          <label><input type="radio" name="in" value="show" checked> <span>{{ show.title if show }}</span></label>
+          <label><input type="radio" name="in" value="all"> All shows</label>
+        </fieldset>
+        <fieldset class="by" disabled>
           <legend>Search by</legend>
           {% for by in ['show', 'episode', 'year', 'actor', 'character'] %}
           <label><input type="radio" name="by" value="{{ by }}"{% if loop.first %} checked{% endif %}> {{ by | capitalize }}</label>
