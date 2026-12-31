@@ -5,6 +5,18 @@
   const up = document.querySelector('.up');
   new IntersectionObserver(([e]) => { up.hidden = e.isIntersecting; }).observe(document.querySelector('.logo'));
 
+  // The spotlight on the home page's banner follows the mouse.
+  const banner = document.querySelector('[data-page="home"] article > header');
+  if (banner && matchMedia('(hover: hover)').matches) {
+    banner.addEventListener('pointermove', (e) => {
+      const box = banner.getBoundingClientRect();
+      banner.toggleAttribute('data-held', true);
+      banner.style.setProperty('--x', `${(e.clientX - box.left) / box.width * 100}%`);
+      banner.style.setProperty('--y', `${(e.clientY - box.top) / box.height * 100}%`);
+    });
+    banner.addEventListener('pointerleave', () => { banner.removeAttribute('data-held'); banner.removeAttribute('style'); });
+  }
+
   if (!matchMedia('(max-width: 760px)').matches) return;
 
   // The genres scroll sideways: bring the current one into view.

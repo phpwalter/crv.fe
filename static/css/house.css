@@ -11,7 +11,7 @@
     --play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M16 1a15 15 0 1 0 0 30 15 15 0 0 0 0-30zM12.5 9.5l10 6.5-10 6.5z'/%3E%3C/svg%3E") 50% / contain no-repeat;
     --speaker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 50% / contain no-repeat;
     --side: max(40px, (100% - 1320px) / 2);
-    background: #100d0b; color: #f8ecd2; font: 18px/1.45 'Josefin Sans', system-ui, sans-serif;
+    background: #12100e; color: #f8ecd2; font: 18px/1.45 'Josefin Sans', system-ui, sans-serif;
   }
   a { text-decoration: none; }
 
@@ -314,7 +314,7 @@
   #curate { margin-top: 58px; padding: 34px var(--side); background: #0b0908; }
   #curate a { --notch: polygon(24px 0, calc(100% - 24px) 0, calc(100% - 24px) 8px, calc(100% - 12px) 8px, calc(100% - 12px) 16px, 100% 16px, 100% calc(100% - 16px), calc(100% - 12px) calc(100% - 16px), calc(100% - 12px) calc(100% - 8px), calc(100% - 24px) calc(100% - 8px), calc(100% - 24px) 100%, 24px 100%, 24px calc(100% - 8px), 12px calc(100% - 8px), 12px calc(100% - 16px), 0 calc(100% - 16px), 0 16px, 12px 16px, 12px 8px, 24px 8px);
     position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: 34px; min-height: 176px; padding: 29px 51px 29px 287px; background: var(--gold); clip-path: var(--notch); color: #f8ecd2; font: 400 19px/1.35 'Josefin Sans', system-ui, sans-serif; }
-  #curate a::before { content: ""; position: absolute; inset: 3px; background: linear-gradient(90deg, #100d0bcc, #100d0b 45%, #100d0bcc), repeating-conic-gradient(from -90deg at 50% 100%, #3a2a15 0 4deg, #100d0b 4deg 8deg); clip-path: var(--notch); }
+  #curate a::before { content: ""; position: absolute; inset: 3px; background: linear-gradient(90deg, #12100ecc, #12100e 45%, #12100ecc), repeating-conic-gradient(from -90deg at 50% 100%, #3a2a15 0 4deg, #12100e 4deg 8deg); clip-path: var(--notch); }
   #curate img { position: absolute; left: 3px; top: 3px; width: 250px; height: calc(100% - 6px); object-fit: cover; object-position: 50% 28%; border-right: 3px solid #d79c37; clip-path: polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 24px calc(100% - 8px), 12px calc(100% - 8px), 12px calc(100% - 16px), 0 calc(100% - 16px), 0 16px, 12px 16px, 12px 8px, 24px 8px); }
   #curate :is(h2, p, .action) { position: relative; }
   #curate h2 { margin-bottom: 6px; font-size: 34px; line-height: 1.05; text-transform: uppercase; letter-spacing: .04em; color: #ffdf94; }

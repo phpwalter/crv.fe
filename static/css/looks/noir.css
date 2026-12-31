@@ -1,5 +1,5 @@
 /* Film noir: Detective and Mystery shows. */
-article { --bg: #0c0c0d; --ink: #ecebe8; --dim: #a8a6a1; --line: #3a3a3d; --go: #ecebe8; --track: #ffffff2b; --bbg: #ecebe8; --bink: #0c0c0d; --panel: #232326; --disp: 'Abril Fatface', Georgia, serif; --body: 'Courier Prime', Courier, monospace; --cb: 1px solid #6a6a6e; --title-shadow: 0 4px 22px #000; }
+article { --bg: #12100e; --ink: #ecebe8; --dim: #a8a6a1; --line: #3a3a3d; --go: #ecebe8; --track: #ffffff2b; --bbg: #ecebe8; --bink: #0c0c0d; --panel: #232326; --disp: 'Abril Fatface', Georgia, serif; --body: 'Courier Prime', Courier, monospace; --cb: 1px solid #6a6a6e; --title-shadow: 0 4px 22px #000; }
 :is(.banner, .scene) img { filter: grayscale(1) contrast(1.18); }
 .shows img { filter: grayscale(1) contrast(1.12); }
 .shows a:hover img { filter: none; }
