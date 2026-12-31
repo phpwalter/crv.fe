@@ -1,5 +1,5 @@
 /* Painted board, black and gold: CBS Radio Mystery Theater. */
-article { --bg: #060606; --card: #0d0d0d; --panel: #1b1814; --ink: #ece4d4; --dim: #a89e8c; --line: #c9a36a66; --go: #c9a36a; --title: #e6c88f; }
+article { --bg: #12100e; --card: #191613; --panel: #231e19; --ink: #ece4d4; --dim: #a89e8c; --line: #c9a36a66; --go: #c9a36a; --title: #e6c88f; }
 
 /* The host's welcome beside a microphone, today's anniversary, and every kind of episode. */
 .host { margin: 12px var(--side) 0; background: #000; }

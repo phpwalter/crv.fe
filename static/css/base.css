@@ -12,7 +12,7 @@
   cite { font-style: inherit; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  :focus-visible { outline: 3px solid #4aa3ff; outline-offset: 2px; }
+  :focus-visible { outline: 3px solid #f0bd58; outline-offset: 2px; box-shadow: 0 0 0 2px #1a120a, 0 0 0 7px #1a120a; }   /* gold between two dark lines: it shows on every color */
   [hidden] { display: none !important; }
   .skip:not(:focus), label[for="q"], .plays-here { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .trap { position: absolute !important; left: -9999px; }
