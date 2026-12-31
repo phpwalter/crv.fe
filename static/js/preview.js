@@ -35,7 +35,7 @@
   card.id = 'preview';
   card.hidden = true;
   document.body.append(card);
-  let link = null, timer, x = 0, y = 0;   // x, y: where the pointer is
+  let link = null, timer, x = -1, y = -1;   // x, y: where the pointer is
 
   function hide() {
     clearTimeout(timer);
@@ -61,7 +61,7 @@
     card.style.left = `${x + gap + w > document.documentElement.clientWidth ? x - gap - w : x + gap}px`;
     card.style.top = `${y - gap - h < top ? y + gap : y - gap - h}px`;
   }
-  const linkAt = (e) => e.target.closest?.('main a:not(nav a, .action, .all a)');
+  const linkAt = (e) => e.target?.closest?.('main a:not(nav a, .action, .all a)');
   document.addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; }, { passive: true });
   document.addEventListener('pointerover', (e) => {
     if (e.pointerType !== 'mouse') return;
@@ -72,8 +72,12 @@
     if (a) timer = setTimeout(show, 300, a);
     else if (link) timer = setTimeout(hide, 150);
   });
-  document.documentElement.addEventListener('pointerleave', hide);
+  document.documentElement.addEventListener('pointerleave', () => { hide(); x = y = -1; });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
-  document.addEventListener('scroll', hide, { passive: true });
+  // When the page stops moving, the pointer can be on another link without having moved itself.
+  document.addEventListener('scroll', () => {
+    hide();
+    timer = setTimeout(() => { const a = linkAt({ target: document.elementFromPoint(x, y) }); if (a) show(a); }, 300);
+  }, { passive: true });
   document.addEventListener('pointerdown', hide);
 })();
