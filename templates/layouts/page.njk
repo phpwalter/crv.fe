@@ -44,7 +44,7 @@
   <header>
     <a class="logo" href="/"{% if page.isHome %} aria-current="page"{% endif %}><img src="{{ images.logo.src }}" srcset="{{ images.logo.srcset }}" sizes="220px" width="{{ images.logo.width }}" height="{{ images.logo.height }}" alt="{{ site.name }}"></a>
     {# On a wide screen the button opens it; on a phone it is always there, without the choice (js/search.js). #}
-    <button class="find" type="button" aria-expanded="false" aria-controls="search">Search</button>
+    <button class="find" type="button" aria-expanded="false" aria-controls="search" aria-keyshortcuts="Control+K">Search</button>
     <search id="search">
       <form action="/search/" method="get">
         {# On a show's pages: only this show, or all of them. The results page fills it in from its address. #}
@@ -62,6 +62,7 @@
         </fieldset>
         <label for="q">Find a show or episode</label>
         <input id="q" type="search" name="q" placeholder="Find a show or episode" autocomplete="off">
+        <button class="clear" type="button">Clear</button>
         <div class="hits" hidden></div>
       </form>
     </search>

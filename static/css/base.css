@@ -29,6 +29,7 @@
   meter::-webkit-meter-bar { display: block; height: 100%; border: 0; border-radius: 0; background: var(--track, #8886); }
   meter::-webkit-meter-optimum-value { height: 100%; background: var(--fill, currentColor); }
   meter::-moz-meter-bar { background: var(--fill, currentColor); }
+  mark { background: none; color: inherit; }
   search fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   section { scroll-margin-top: 62px; }
 
@@ -51,7 +52,7 @@
 
   /* Phones: js/page.js folds the long sections under their headings. */
   @media (max-width: 760px) {
-    button.find, search fieldset, .up { display: none !important; }
+    button.find, search :is(fieldset, .clear), .up { display: none !important; }
     [data-page="show"] #episodes > ol > li:nth-child(n+6) { display: none !important; }
     [data-folded] > :not(h2) { display: none !important; }
     [data-clamped] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
