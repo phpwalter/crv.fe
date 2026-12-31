@@ -101,6 +101,20 @@
   @keyframes from-glass { from { opacity: 0; transform: scale(.3, .15); } }
   @keyframes appear { from { opacity: 0; } }
   @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+
+  /* ---------- Preview card of a link (js/preview.js) ---------- */
+  #preview { position: fixed; z-index: 35; width: 330px; overflow: hidden; border-radius: 8px; background: #2a211a; box-shadow: 0 18px 50px #000c; font: 16px/1.35 'Josefin Sans', system-ui, sans-serif; letter-spacing: 0; color: #d8c8aa; animation: arrive .16s ease-out; }
+  #preview > div { padding: 14px 16px; }
+  #preview b { display: block; margin-bottom: 4px; font-size: 19px; line-height: 1.2; color: #f8ecd2; }
+  #preview img { width: 100%; }
+  #preview[data-kind="show"] { width: 270px; }
+  #preview[data-kind="person"] { display: grid; grid-template-columns: 96px minmax(0, 1fr); }
+  #preview[data-kind="person"] :is(img, .initials) { width: 96px; height: 100%; min-height: 120px; object-fit: cover; object-position: 50% 15%; }
+  #preview[data-kind="show"] .initials { height: 150px; }
+  #preview .initials { font-size: 34px; }
+  @media (prefers-reduced-motion: reduce) {
+    #preview { animation: none; }
+  }
   @media (min-width: 761px) and (max-width: 1240px) {
     #genres a { padding-inline: 6px; font-size: 16px; }
   }
