@@ -123,7 +123,12 @@
     return `/search/?${show ? `show=${encodeURIComponent(show)}&in=${scope ? 'show' : 'all'}&` : ''}${by ? `by=${by}&` : ''}q=${encodeURIComponent(q)}`;
   };
   const isOpen = () => button.getAttribute('aria-expanded') === 'true';
-  const open = (on) => { button.setAttribute('aria-expanded', String(on)); if (on) input.focus(); else hits.hidden = true; };
+  // It always opens empty, without the last search.
+  const open = (on) => {
+    if (on && !isOpen()) { input.value = ''; label(); }
+    button.setAttribute('aria-expanded', String(on));
+    if (on) input.focus(); else hits.hidden = true;
+  };
   // The box says what it searches: "Search actors", or "Search Inner Sanctum episodes" on that show's pages.
   const label = () => {
     input.placeholder = kind() ? `Search ${only() ? `${title()} ` : ''}${BY[kind()][0]}` : plain;
