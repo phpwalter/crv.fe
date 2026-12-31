@@ -285,6 +285,12 @@
   .people p { color: var(--dim); }
   /* The photo is part of the name's link. */
   .people:not(#characters *) h3 a::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 84px; }
+  /* The frame of an actor or a show glows while the mouse is on it (the arches of the main page: see #voices). */
+  @media (hover: hover) {
+    .people li > :is(img, .initials), :is(.shows, #all-shows) a::after { transition: box-shadow .25s; }
+    .people li:has(h3 a[href^="/people/"]:hover) > :is(img, .initials), #all-shows a:hover::after { box-shadow: 0 0 22px 5px color-mix(in srgb, var(--go) 75%, transparent); }
+    .shows a:hover::after { box-shadow: 0 0 24px 9px color-mix(in srgb, var(--go) 75%, transparent); }
+  }
 
   [data-page="show"] #characters, #related { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
   #characters .people, #related .shows { grid-column: 1 / -1; }
@@ -814,11 +820,20 @@
   [data-page="home"] header figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   #voices ul { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px; }
   #voices ul a { display: block; text-align: center; text-decoration: none; }
+  /* The glow behind a frame. The frame is cut to shape, so the light is a blurred box in the same grid cell. */
+  @media (hover: hover) and (min-width: 761px) {
+    #voices ul a { display: grid; justify-items: center; isolation: isolate; }
+    #voices ul a::before { content: ""; z-index: -1; grid-area: 1 / 1; place-self: stretch; margin-top: 6%; border-radius: 50% 50% 0 0 / 24% 24% 0 0; background: #ffc955; filter: blur(15px); opacity: 0; transition: opacity .25s; }
+    #voices ul a:hover::before { opacity: .85; }
+    #voices figure { grid-area: 1 / 1; }
+  }
   /* One row of shows, moved sideways: part of the next card says there is more. */
   @media (min-width: 761px) {
     [data-page="home"] .shows, #voices ul { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #c9973a #0000; }
-    [data-page="home"] .shows { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc((100% - 5 * 20px) / 5.45); padding-bottom: 6px; }
+    [data-page="home"] .shows { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc((100% - 5 * 20px) / 5.45); }
     [data-page="home"] .shows li, #voices li { scroll-snap-align: start; }
+    /* A list that moves sideways cuts off what is outside it: room for the glow of a frame. */
+    [data-page="home"] .shows, #voices ul { margin: -30px; padding: 30px; scroll-padding-inline: 30px; }
     [data-page="home"] section { position: relative; }
     [data-page="home"] .kinds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     @supports selector(::scroll-button(right)) {
