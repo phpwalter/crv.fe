@@ -192,10 +192,11 @@
     .lead { grid-area: 1 / 2; margin: -.3em 0 0; font-size: 17.28px; line-height: 1.5; }
     /* One line under the title card, spread evenly over its width. */
     [data-page="show"] header > dl { grid-area: 3 / 1; flex-wrap: nowrap; justify-content: space-evenly; gap: 10px; padding-top: 8px; border-top: 0; white-space: nowrap; }
-    [data-page="show"] header > dl dt { margin-right: 6px; font-size: 11.84px; letter-spacing: .14em; text-transform: uppercase; color: var(--go); }
+    [data-page="show"] header > dl dt { margin-right: 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--go); }
     [data-page="show"] header > dl dd { font-size: 16px; }
     /* Under the lead, in the row of the facts: small enough to leave that row its height. */
-    .survival { grid-area: 3 / 2; place-self: center; width: max-content; max-width: 100%; margin: 0 0 -5px; padding-top: 4px; font-size: 12px; line-height: 13px; }
+    .survival { grid-area: 3 / 2; place-self: center; width: max-content; max-width: 100%; margin: 0 0 -5px; padding-top: 4px; font-size: 14px; line-height: 14px; }
+    .survival p:only-child { font-size: 16px; line-height: 20px; }
     /* min-width: --card-width holds a percentage, which as a width would stretch the block to its column. */
     .survival svg { width: 0; min-width: calc(var(--card-width) * .57); height: 5px; margin: 2px 0; }
     /* In the room under the lead, above the line. */
@@ -299,6 +300,7 @@
   #characters li { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: none; align-content: start; column-gap: 12px; line-height: inherit; }
   #characters li > * { grid-area: auto / 1 / auto / -1; }
   #characters li > img { grid-area: 1 / 1; width: 56px; height: 56px; border: 0; border-radius: 50%; }
+  [data-page="show"] #characters li > img { width: 72px; height: 72px; border: var(--cb); border-radius: 0; }
   #characters h3 { grid-row: 1; align-self: center; }
   #characters img + h3 { grid-column: 2; }
   #characters p { margin-top: 6px; color: inherit; }
@@ -326,10 +328,11 @@
   #related { padding-block: 58px; }
   #related h2 { margin-bottom: 24px; align-self: end; }
   .shows { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 20px; }
-  .shows a { position: relative; display: block; text-decoration: none; }
-  .shows img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; transform: scale(1.05); clip-path: inset(2.38% round var(--corner, 0)); transition: transform .25s, clip-path .25s; }
+  .shows a { position: relative; display: flow-root; text-decoration: none; }
+  /* The art is cut to its frame, just under the frame's line: larger under the mouse, but never past it. */
+  .shows img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; transform: scale(1.05); clip-path: inset(calc(2.38% + .7px) round var(--corner, 0)); transition: transform .25s, clip-path .25s; }
   .shows a::after { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 5 / 4; border: var(--cb); border-radius: var(--corner, 0); }
-  .shows a:hover img { transform: scale(1.09); clip-path: inset(4.13% round var(--corner, 0)); filter: brightness(1.12); }
+  .shows a:hover img { transform: scale(1.09); clip-path: inset(calc(4.13% + .7px) round var(--corner, 0)); filter: brightness(1.12); }
   .shows .stock { margin-top: 11px; }
 
   @media (max-width: 1100px) {
@@ -537,6 +540,14 @@
   .filter input { height: 46px; padding: 0 14px; border: 0; border-radius: var(--r, 0); background: var(--panel); color: var(--panel-ink, var(--ink)); }
   #letters { display: flex; flex-wrap: wrap; gap: 6px; }
   #letters a { text-decoration: none; display: grid; place-items: center; min-width: 44px; height: 46px; padding: 0 6px; border-radius: var(--r, 0); background: var(--panel); color: var(--panel-ink, var(--ink)); font-weight: 700; }
+  /* Always full rows: one, or two of the same length. */
+  @media (min-width: 761px) {
+    #letters { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); }
+    #letters a { min-width: 0; padding-inline: 0; }
+  }
+  @media (min-width: 1240px) {
+    [data-page="home"] #letters { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  }
   #letters a:hover { background: var(--bbg); color: var(--bink); }
   #all-people section { padding: 0; }
   #all-people h2 { margin: 30px 0 8px; }
@@ -721,7 +732,7 @@
   #all-shows a { display: grid; grid-template-columns: 86px minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 14px; height: 100%; padding: 13px 0; border-top: 1px solid var(--line); }
   #all-shows a > * { grid-column: 2; }
   #all-shows img, #all-shows a::after { grid-area: 1 / 1 / -1 / 2; align-self: center; width: 86px; aspect-ratio: 5 / 4; }
-  #all-shows img { object-fit: cover; transform: scale(1.05); clip-path: inset(2.38%); }
+  #all-shows img { object-fit: cover; transform: scale(1.05); clip-path: inset(calc(2.38% + .7px)); }
   #all-shows a::after { content: ""; z-index: 1; border: var(--cb); }
   #all-shows cite { grid-row: 2; font-weight: 700; line-height: 1.2; }
   #all-shows a:hover cite { text-decoration: underline; }
@@ -826,6 +837,7 @@
     #voices ul a::before { content: ""; z-index: -1; grid-area: 1 / 1; place-self: stretch; margin-top: 6%; border-radius: 50% 50% 0 0 / 24% 24% 0 0; background: #ffc955; filter: blur(15px); opacity: 0; transition: opacity .25s; }
     #voices ul a:hover::before { opacity: .85; }
     #voices figure { grid-area: 1 / 1; }
+    #voices img { transition: transform .25s, clip-path .25s; }
   }
   /* One row of shows, moved sideways: part of the next card says there is more. */
   @media (min-width: 761px) {
