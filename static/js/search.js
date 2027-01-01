@@ -64,7 +64,7 @@
       const y = Number(q);
       const onAir = (s) => { const [first, last = first] = s.years.split('\u2013').map(Number); return first <= y && y <= last; };
       return [...(slug ? [] : [{ ...shows(i.shows.filter((s) => s.years && onAir(s)).sort((a, b) => heard(a, b) || a.key.localeCompare(b.key))), of: ' on the air' }]),
-        episodes(i.episodes.filter((e) => e.aired.startsWith(y)).sort((a, b) => b.have - a.have))];
+        episodes(i.episodes.filter((e) => e.aired.slice(0, 4) === String(y)).sort((a, b) => b.have - a.have))];
     }
     if (by === 'actor') return [{ one: 'actor', rows: match(inShow((await loadPeople()).actors, (a) => a.shows.includes(n)), q, (a, b) => b.shows.length - a.shows.length), row: (a) => actorRow(a, i.shows, q) }];
     if (by === 'character') return [{ one: 'character', rows: match(inShow((await loadPeople()).characters, (c) => c.show === n), q, () => 0), row: (c) => characterRow(c, i.shows, q) }];

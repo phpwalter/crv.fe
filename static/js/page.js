@@ -7,7 +7,7 @@
 
   // The spotlight on the home page's banner follows the mouse.
   const banner = document.querySelector('[data-page="home"] article > header');
-  if (banner && matchMedia('(hover: hover)').matches) {
+  if (banner && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
     banner.addEventListener('pointermove', (e) => {
       const box = banner.getBoundingClientRect();
       banner.toggleAttribute('data-held', true);
