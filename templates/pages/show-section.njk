@@ -56,7 +56,7 @@
   {% if s.characters.length %}
   <section id="characters" aria-labelledby="characters-title">
     <h2 id="characters-title">Characters in this Story</h2>
-    {% if s.charactersHref %}<p class="all"><a href="{{ s.charactersHref }}">All characters →</a></p>{% endif %}
+    {% if s.charactersHref %}<p class="all"><a href="{{ s.charactersHref }}">See all</a></p>{% endif %}
     <dl>
       {% for c in s.characters %}
       <div>

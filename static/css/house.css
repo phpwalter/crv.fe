@@ -226,8 +226,8 @@
   }
 
   /* ---------- Buttons and what can be heard ---------- */
-  .action, #episodes .all a { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; background: var(--bbg); color: var(--bink); font-size: 19px; font-weight: 700; }
-  :is(.action, #episodes .all a):hover { filter: brightness(1.1); }
+  .action { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; background: var(--bbg); color: var(--bink); font-size: 19px; font-weight: 700; }
+  .action:hover { filter: brightness(1.1); }
   article > header > .action { min-height: 44px; padding: 0 16px; gap: 8px; font-size: 16px; }
   article > header > .action::before { content: ""; width: 20px; height: 20px; background: currentColor; mask: var(--play); }
   .stock { --fill: var(--go); display: block; font-weight: 700; line-height: 1.2; color: var(--go); }
@@ -240,6 +240,13 @@
   section a, .all a { text-decoration: underline; text-underline-offset: 4px; }
   .all { margin-top: 12px; font-weight: 700; }
   .all a { display: inline-block; padding: 9px 0; }
+  /* A show's sections: the way to the whole list is at the end of the heading's line. */
+  @media (min-width: 761px) {
+    :is([data-page="show"], [data-page="serial"]) section:has(> .all) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+    :is([data-page="show"], [data-page="serial"]) section:has(> .all) > * { grid-column: 1 / -1; }
+    :is([data-page="show"], [data-page="serial"]) section:has(> .all) > h2 { grid-area: 1 / 1; margin-bottom: 16px; }
+    :is([data-page="show"], [data-page="serial"]) section > .all { grid-area: 1 / 2; align-self: center; margin: 0 0 16px; }
+  }
   .none, .credit, #most-played small { color: var(--dim); }
 
   [data-page="show"]:not([data-genre="adventure"]) #episodes { padding-block: 58px; }
@@ -259,8 +266,6 @@
   #episodes > ol [data-audio="none"] cite { font-weight: 400; color: var(--dim); }
   #episodes > ol [data-audio="play"] a { position: relative; padding-left: 46px; }
   #episodes > ol [data-audio="play"] a::before { content: ""; position: absolute; left: 0; top: calc(50% - 17px); width: 34px; height: 34px; background: var(--go); mask: var(--play); }
-  #episodes .all { margin-top: 26px; }
-  #episodes .all a { padding: 0 26px; text-decoration: none; }
 
   :is(#most-played, #on-the-air, #based-on, #other-productions) li { padding: 9px 0; border-top: 1px solid var(--line); }
   :is([data-genre="adventure"], [data-genre="detective"]) :is(#most-played, #on-the-air) li { padding: 6px 0; border-top: 0; }
@@ -293,9 +298,9 @@
     .shows a:hover::after { box-shadow: 0 0 24px 9px color-mix(in srgb, var(--go) 75%, transparent); }
   }
 
-  [data-page="show"] #characters, #related { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
-  #characters .people, #related .shows { grid-column: 1 / -1; }
-  #characters .all, #related .all { grid-area: 1 / 2; margin: 0 0 16px; }
+  #related { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  #related .shows { grid-column: 1 / -1; }
+  #related .all { grid-area: 1 / 2; margin: 0 0 16px; }
   #characters .people { gap: 24px 40px; }
   #characters li { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: none; align-content: start; column-gap: 12px; line-height: inherit; }
   #characters li > * { grid-area: auto / 1 / auto / -1; }
@@ -612,14 +617,12 @@
     #episodes :is(time, small) { grid-column: 2; }
     #episodes :is(.serial, time, small) { font-size: 14px; }
     #episodes .all { margin-top: 12px; }
-    #episodes .all a { width: 100%; min-height: 46px; font-size: 16px; }
+    #episodes .all a { display: flex; justify-content: center; align-items: center; min-height: 46px; background: var(--bbg); color: var(--bink); font-size: 16px; text-decoration: none; }
     #most-played li { grid-template-columns: 1.6em minmax(0, 1fr) auto; gap: 0 10px; }
     #most-played cite { grid-column: 2 / 4; }
     #most-played small { grid-column: 2; }
     article > header dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
     .people { grid-template-columns: minmax(0, 1fr); }
-    [data-page="show"] #characters { display: block; }
-    #characters .all { margin: 12px 0 0; }
 
     #curate { margin-top: 20px; padding-block: 18px; }
     #curate a { min-height: 0; padding: 21px 23px 21px 139px; font-size: 16px; }
