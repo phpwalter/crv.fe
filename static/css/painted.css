@@ -82,7 +82,7 @@ article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-h
 #in-this-show ~ .back a::before { content: "\2190  "; }
 
 @media (min-width: 761px) {
-  header:has(> .show-link) { padding: 12px; border: 3px solid var(--go); background: var(--card); }
+  header:has(> .show-link):not(:has(> .banner)) { padding: 12px; border: 3px solid var(--go); background: var(--card); }
   header:has(> .show-link):not(:has(figure)) { padding: 18px 22px; }
   header > .show-link { font-size: 13.6px; letter-spacing: .16em; text-transform: uppercase; }
   header > .show-link a { padding: 0; text-decoration: none; }
