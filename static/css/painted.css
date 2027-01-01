@@ -44,7 +44,7 @@ section h2, #sections h2 { font-size: 28px; letter-spacing: .1em; text-transform
 /* ---------- The section pages: Stories, a serial, Characters, a character, Cast, Writers, Crew ---------- */
 header:has(> .show-link) { margin-top: 0; }
 header:has(> .show-link) > figure { margin: 0; }
-header:has(> .show-link) figure img { border: 1.5px solid var(--go); border-radius: 0; }
+header:has(> .show-link) figure:not(.banner) img { border: 1.5px solid var(--go); border-radius: 0; }
 header:has(> .show-link) .portrait img { height: auto; max-height: none; aspect-ratio: 1; }
 header > .show-link { font-size: 14px; }
 header > .show-link a { display: inline-block; padding: 6px 0; color: var(--go); text-decoration: underline; text-underline-offset: 4px; }
@@ -114,5 +114,5 @@ article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-h
   #in-this-show ~ section:not(#characters) .people .credit + p { margin-top: 4px; font-size: inherit; }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
-  header:has(> .show-link) { grid-template-columns: 200px minmax(0, 1fr); }
+  header:has(> .show-link):not(:has(> .banner)) { grid-template-columns: 200px minmax(0, 1fr); }
 }
