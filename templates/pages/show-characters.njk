@@ -1,16 +1,21 @@
 {% extends "layouts/page.njk" %}
 {# /shows/<slug>/characters/: every character of a show whose Main Characters panel can't hold them all. #}
 {% from "partials/show-parts.njk" import character %}
+{% from "partials/show-section-header.njk" import sectionHeader %}
 
 {% block facts %}data-page="characters" data-show="{{ show.slug }}" data-genre="{{ show.genre }}"{% endblock %}
 
 {% block main %}
 <article>
+  {% if section %}
+  {{ sectionHeader(show, section, sections) }}
+  {% else %}
   <p class="back"><a href="{{ show.href }}">Back to {{ show.title }}</a></p>
   <header>
     <h1>{{ show.title }} characters</h1>
     <p class="intro">{{ total }} characters, main characters first, with who played them.</p>
   </header>
+  {% endif %}
   <section id="characters" aria-labelledby="characters-title">
     <h2 id="characters-title">Characters</h2>
     <p class="count">{{ total }}</p>

@@ -986,23 +986,21 @@
     [data-page="serial"] #characters { display: block; }
     .show-link ~ .intro { display: block; }
   }
-  /* A painting across the page, softened, with the card or portrait, the name and the links of the show on it. */
+  /* A painting across the page, shaded evenly, with the card or portrait, the name and the links of the show on it. */
   @media (min-width: 761px) {
-    article:has(> header > .backdrop) { --shade: color-mix(in srgb, var(--bg) 55%, #000); padding-top: 0; }
+    article:has(> header > .backdrop) { --shade: color-mix(in srgb, var(--bg) 8%, #000); padding-top: 0; }
     [data-page] article > header:has(> .backdrop) { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: auto minmax(0, 1fr); column-gap: 36px; margin: 0; padding: 30px var(--side) 76px; }
     [data-page] article > header > .backdrop { position: absolute; z-index: -1; inset: -8px; margin: 0; }
-    [data-page] article > header > .backdrop img { width: 100%; height: 100%; object-fit: cover; filter: blur(3px) saturate(1.15); border: 0; }
-    /* Art painted for this place is shown sharp, and shaded only behind the words. */
-    [data-show="bold-venture"] article > header > .backdrop img { object-position: 50% 70%; filter: none; }
-    [data-show="bold-venture"] .backdrop::after { background: linear-gradient(90deg, #0000, color-mix(in srgb, var(--shade) 70%, #0000) 25% 55%, #0000 85%); }
-    [data-show="bold-venture"] .backdrop ~ .intro { --soft: color-mix(in srgb, var(--shade) 72%, #0000); width: fit-content; max-width: 30em; background: var(--soft); box-shadow: 0 0 12px 10px var(--soft); }
-    .backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--shade) 35%, #0000), color-mix(in srgb, var(--shade) 74%, #0000) 40%, color-mix(in srgb, var(--shade) 66%, #0000) 70%, color-mix(in srgb, var(--shade) 25%, #0000)); }
+    [data-page] article > header > .backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; border: 0; }
+    .backdrop::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--shade) 35%, #0000); }
     [data-page] article > header > .backdrop ~ .banner img { width: 500px; filter: drop-shadow(0 10px 22px #000a); }
     [data-page] article > header > .backdrop ~ .portrait img { box-sizing: border-box; width: 176px; border: 4px solid var(--go); border-radius: 50%; }
-    .backdrop ~ :is(h1, .intro, .show-link) { text-shadow: 0 2px 12px #000; }
-    .backdrop ~ .intro { color: #fff; }
+    .backdrop ~ :is(h1, .intro, .show-link) { text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 14px #000, 0 0 24px #000; }
+    .backdrop ~ :is(h1, .show-link, .intro), .backdrop ~ .show-link a { color: #fff; }
     header:has(> .backdrop) + #in-this-show { position: relative; margin: -48px 0 0; padding: 0 calc(var(--side) - 16px); background: color-mix(in srgb, var(--shade) 72%, #0000); border-bottom: 3px solid var(--go); }
-    header:has(> .backdrop) + #in-this-show [aria-current] { border: 0; background: var(--go); }
+    header:has(> .backdrop) + #in-this-show ul { gap: 0 6px; padding: 0; }
+    header:has(> .backdrop) + #in-this-show a { padding: 0 16px; line-height: 48px; color: #fff; }
+    header:has(> .backdrop) + #in-this-show [aria-current] { border: 0; background: var(--go); color: var(--bink); }
   }
   @media (min-width: 761px) and (max-width: 1100px) {
     [data-page] article > header:has(> .backdrop) { column-gap: 24px; }

@@ -91,6 +91,8 @@ article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-h
   #in-this-show { margin-bottom: 4px; }
   #in-this-show ul { gap: 6px 22px; padding-block: 8px; }
   #in-this-show a { padding: 0; font-size: 14.4px; letter-spacing: .12em; text-transform: uppercase; }
+  article:has(> header > .backdrop) { --shade: color-mix(in srgb, var(--bg) 55%, #000); }
+  .backdrop ~ .show-link a { color: #fff; }
   header:has(> .backdrop) + #in-this-show { margin-bottom: 0; }
   header:has(> .backdrop) + #in-this-show ul { gap: 0 6px; padding: 0; }
   header:has(> .backdrop) + #in-this-show a { padding: 0 16px; line-height: 48px; }
