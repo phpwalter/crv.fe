@@ -44,7 +44,7 @@ section h2, #sections h2 { font-size: 28px; letter-spacing: .1em; text-transform
 /* ---------- The section pages: Stories, a serial, Characters, a character, Cast, Writers, Crew ---------- */
 header:has(> .show-link) { margin-top: 0; }
 header:has(> .show-link) > figure { margin: 0; }
-header:has(> .show-link) figure:not(.title) img { border: 1.5px solid var(--go); border-radius: 0; }
+header:has(> .show-link) figure:not(.banner) img { border: 1.5px solid var(--go); border-radius: 0; }
 header:has(> .show-link) .portrait img { height: auto; max-height: none; aspect-ratio: 1; }
 header > .show-link { font-size: 14px; }
 header > .show-link a { display: inline-block; padding: 6px 0; color: var(--go); text-decoration: underline; text-underline-offset: 4px; }
@@ -83,7 +83,7 @@ article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-h
 
 @media (min-width: 761px) {
   header:has(> .show-link) { padding: 12px; border: 3px solid var(--go); background: var(--card); }
-  header:has(> .show-link):is(:not(:has(figure)), :has(> .title)) { padding: 18px 22px; }
+  header:has(> .show-link):not(:has(figure)) { padding: 18px 22px; }
   header > .show-link { font-size: 13.6px; letter-spacing: .16em; text-transform: uppercase; }
   header > .show-link a { padding: 0; text-decoration: none; }
   article .show-link ~ h1 { margin-top: 4px; font-size: clamp(46px, 5.6vw, 84px); line-height: 1; }
@@ -114,5 +114,5 @@ article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-h
   #in-this-show ~ section:not(#characters) .people .credit + p { margin-top: 4px; font-size: inherit; }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
-  header:has(> .show-link):not(:has(> .title)) { grid-template-columns: 200px minmax(0, 1fr); }
+  header:has(> .show-link):not(:has(> .banner)) { grid-template-columns: 200px minmax(0, 1fr); }
 }
