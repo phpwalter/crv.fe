@@ -1,4 +1,4 @@
-// A small card at the mouse pointer while it is on a link to an actor or a character. It only repeats what
+// A small card at the mouse pointer while it is on a link to an actor or a character, but not on an actor's picture. It only repeats what
 // their pages say, so the keyboard and touch do without it. The facts come from the search indexes (made by crv.gen), loaded once.
 (() => {
   if (!matchMedia('(hover: hover) and (min-width: 761px)').matches) return;
@@ -61,7 +61,7 @@
     card.style.left = `${x + gap + w > document.documentElement.clientWidth ? x - gap - w : x + gap}px`;
     card.style.top = `${y - gap - h < top ? y + gap : y - gap - h}px`;
   }
-  const linkAt = (e) => e.target?.closest?.('main a:not(nav a, .action, .all a)');
+  const linkAt = (e) => e.target?.closest?.('main a:not(nav a, .action, .all a, #voices a, .people h3 a[href^="/people/"])');
   document.addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; }, { passive: true });
   document.addEventListener('pointerover', (e) => {
     if (e.pointerType !== 'mouse') return;
