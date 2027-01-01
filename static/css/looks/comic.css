@@ -11,6 +11,7 @@ section h2 { letter-spacing: .03em; }
 #episodes :is(cite, .serial, small) { font-weight: 700; }
 #related { background: #d3201f; color: #fff; }
 #related .stock { --fill: #ffd93b; --track: #0004; color: #fff; }
+#related a::after { --go: #ffd93b; }
 @media (min-width: 761px) {
   section h2 { font-size: 54px; }
 }

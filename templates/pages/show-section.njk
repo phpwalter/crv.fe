@@ -122,7 +122,7 @@
     <ul class="people" data-rows="24">
       {% for p in g.people %}
       <li>
-        {% if p.thumb %}<img src="{{ p.thumb.src }}" srcset="{{ p.thumb.srcset }}" sizes="{{ p.thumb.sizes }}" width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="" loading="lazy" decoding="async">{% endif %}
+        {% if p.thumb and not p.thumb.placeholder %}<img src="{{ p.thumb.src }}" srcset="{{ p.thumb.srcset }}" sizes="{{ p.thumb.sizes }}" width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="" loading="lazy" decoding="async">{% else %}<span class="initials" aria-hidden="true">{{ p.name | initials }}</span>{% endif %}
         <h3><a href="/people/{{ p.slug }}/">{{ p.name }}</a></h3>
         {% if p.line %}<p class="credit">{{ p.line }}</p>{% endif %}
         {% if p.as %}<p>as {{ p.as }}</p>{% endif %}

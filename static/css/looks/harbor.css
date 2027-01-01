@@ -40,19 +40,19 @@ article { --bg: #0b2429; --card: #113238; --panel: #1a4850; --ink: #f4ead6; --di
   #featured { color: #f1e3c2; }
   #featured h2 { color: inherit; text-shadow: 0 calc(.3 * var(--u)) calc(.8 * var(--u)) #00000073; }
   #featured h2::after { content: ""; display: block; width: 70%; height: max(2px, .9 * var(--u)); margin: calc(2.2 * var(--u)) auto 0; border-radius: var(--u); background: #d9573f; }
-  #featured .date { font: italic 500 calc(5 * var(--u))/1 var(--body); color: inherit; opacity: .85; }
+  #featured .date { font: italic 500 max(13px, 5 * var(--u))/1 var(--body); color: inherit; opacity: .85; }
   #featured .date::before { content: "\2014  "; }
   #featured .date::after { content: "  \2014"; }
   #featured .player { gap: calc(3.4 * var(--u)); padding: 0 calc(2 * var(--u)); }
-  #featured .player button { width: calc(13.5 * var(--u)); height: calc(13.5 * var(--u)); background: #f1e3c2; color: #15363c; }
+  #featured .player button { width: max(44px, 13.5 * var(--u)); height: max(44px, 13.5 * var(--u)); background: #f1e3c2; color: #15363c; }
   #featured .player button:hover:not(:disabled) { background: #fff4dc; filter: none; }
-  #featured .player button::before { width: calc(7 * var(--u)); height: calc(7 * var(--u)); }
+  #featured .player button::before { width: max(22px, 7 * var(--u)); height: max(22px, 7 * var(--u)); }
   #featured .player .seek { height: calc(.9 * var(--u)); background: #f1e3c2; }
   #featured .player .seek::-webkit-slider-thumb { width: calc(4.4 * var(--u)); height: calc(4.4 * var(--u)); background: #f1e3c2; border: calc(.5 * var(--u)) solid #15363c; }
   #featured .player .seek::-moz-range-thumb { width: calc(4.4 * var(--u)); height: calc(4.4 * var(--u)); background: #f1e3c2; border: calc(.5 * var(--u)) solid #15363c; }
   #featured .player::after { width: calc(7.5 * var(--u)); height: calc(7.5 * var(--u)); }
   #featured .player:has(button:disabled)::before { height: calc(4.4 * var(--u)); background: radial-gradient(circle at 40%, #f1e3c2 calc(1.7 * var(--u)), #0000 calc(1.8 * var(--u))), linear-gradient(90deg, #f1e3c2 40%, #f1e3c259 40%) 0 50% / 100% calc(.9 * var(--u)) no-repeat; }
-  #featured .player p { margin-top: calc(1.2 * var(--u)); font-size: calc(3.8 * var(--u)); }
+  #featured .player p { margin-top: calc(1.2 * var(--u)); font-size: max(13px, 3.8 * var(--u)); }
 
   .spotlight { grid-template-columns: minmax(0, 1fr); }
   .spotlight > * { grid-area: 1 / 1; }
@@ -70,4 +70,8 @@ article { --bg: #0b2429; --card: #113238; --panel: #1a4850; --ink: #f4ead6; --di
   #sections li:nth-child(1) a { left: 49.658%; top: 10.089%; width: 15.308%; height: 80.712%; }
   #sections li:nth-child(2) a { left: 65.961%; top: 10.089%; width: 14.935%; height: 80.712%; }
   #sections li:nth-child(3) a { left: 81.954%; top: 10.089%; width: 16.055%; height: 80.712%; }
+}
+/* A small board has no room for the date, which is on the episode's own page. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  #featured .date { display: none; }
 }

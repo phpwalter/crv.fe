@@ -1,5 +1,5 @@
 /* Painted board, black and gold: CBS Radio Mystery Theater. */
-article { --bg: #060606; --card: #0d0d0d; --panel: #1b1814; --ink: #ece4d4; --dim: #a89e8c; --line: #c9a36a66; --go: #c9a36a; --title: #e6c88f; }
+article { --bg: #12100e; --card: #191613; --panel: #231e19; --ink: #ece4d4; --dim: #a89e8c; --line: #c9a36a66; --go: #c9a36a; --title: #e6c88f; }
 
 /* The host's welcome beside a microphone, today's anniversary, and every kind of episode. */
 .host { margin: 12px var(--side) 0; background: #000; }
@@ -15,8 +15,8 @@ article { --bg: #060606; --card: #0d0d0d; --panel: #1b1814; --ink: #ece4d4; --di
 #featured .player:has(button:disabled) { display: none; }
 #featured .player [data-current] { display: inline; }
 #sections { margin-top: 14px; }
-#sections a { color: var(--ink); }
-#sections a:is(:hover, :focus-visible) { background: #161513; }
+#sections a { border: 0; background: var(--panel); color: var(--ink); }
+#sections a:is(:hover, :focus-visible) { background: #30281f; }
 #sections img { mask: linear-gradient(90deg, #000 70%, #0000); }
 #sections b { text-transform: uppercase; }
 @media (max-width: 760px) {
@@ -59,10 +59,11 @@ article { --bg: #060606; --card: #0d0d0d; --panel: #1b1814; --ink: #ece4d4; --di
   #sections p { margin-top: -2px; font-size: 17.92px; }
   #sections a::after { content: "\2192"; grid-area: 1 / 3 / -1; align-self: center; font-size: 17.6px; color: var(--go); }
   #sections a:hover::after { transform: translateX(3px); }
-  #sections b { font-size: 13.76px; letter-spacing: .04em; }
-  #sections small { margin-top: 2px; font-size: 11.84px; letter-spacing: .12em; text-transform: uppercase; }
+  #sections b { font-size: 15px; letter-spacing: .03em; }
+  #sections small { margin-top: 2px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
+  #sections ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #featured .kicker { margin-top: 18px; }
   #featured .teaser { font-size: 16.32px; }
 }

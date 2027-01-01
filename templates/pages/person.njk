@@ -15,7 +15,7 @@
   <header>
     {% if person.portrait %}
     <figure class="portrait"{% if person.portrait.placeholder %} data-placeholder{% endif %}>
-      <img src="{{ person.portrait.src }}" srcset="{{ person.portrait.srcset }}" sizes="{{ person.portrait.sizes }}" width="{{ person.portrait.width }}" height="{{ person.portrait.height }}" alt="{{ '' if person.portrait.placeholder else person.name }}" fetchpriority="high">
+      {% if person.portrait.placeholder %}<span class="initials" aria-hidden="true">{{ person.name | initials }}</span>{% else %}<img src="{{ person.portrait.src }}" srcset="{{ person.portrait.srcset }}" sizes="{{ person.portrait.sizes }}" width="{{ person.portrait.width }}" height="{{ person.portrait.height }}" alt="{{ person.name }}" fetchpriority="high">{% endif %}
       {% if person.portraitYear and not person.portrait.placeholder %}<figcaption>{{ person.portraitYear }}</figcaption>{% endif %}
     </figure>
     {% endif %}

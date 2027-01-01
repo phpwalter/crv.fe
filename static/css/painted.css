@@ -12,7 +12,7 @@ section h2, #sections h2 { font-size: 28px; letter-spacing: .1em; text-transform
 [data-page="show"] header > dl a { color: var(--title); text-decoration: none; }
 
 /* ---------- The sections below ---------- */
-[data-page="show"] .people li > img { height: 84px; }
+[data-page="show"] section:not(#characters) > .people li > img { height: 84px; }
 [data-page="show"] #episodes .all { margin-top: 12px; }
 [data-page="show"] #episodes .all a { display: inline-block; min-height: 0; padding: 9px 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; }
 [data-page="show"] #episodes .all a::after { content: " \2192"; }

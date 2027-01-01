@@ -61,6 +61,7 @@
 
     function setPlaying(playing) {
       el.classList.toggle('is-playing', playing);
+      el.classList.toggle('is-paused', !playing);
       toggle.setAttribute('aria-label', (playing ? 'Pause “' : 'Play “') + title + '”');
     }
 
