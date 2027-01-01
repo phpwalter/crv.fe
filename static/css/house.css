@@ -953,13 +953,11 @@
   [data-page] .show-link ~ .intro { grid-row: 4; max-width: 46em; }
   [data-page] article > header:has(> .show-link) > :not(figure) { grid-column: 2; }
   [data-page] article > header:has(> .show-link):not(:has(figure)) > * { grid-column: 1 / -1; }
-  [data-page] article > header:has(> .show-link) > figure { grid-area: 1 / 1 / -1; align-self: center; }
-  [data-page] article > header:has(> .show-link) > figure img { width: 100%; height: auto; }
-  /* Under the show's title card, which carries its name: the same place and size as on the show's own page. */
+  [data-page] article > header:has(> .show-link) > figure:where(:not(.backdrop)) { grid-area: 1 / 1 / -1; align-self: center; }
+  [data-page] article > header:has(> .show-link) > figure:where(:not(.backdrop)) img { width: 100%; height: auto; }
+  /* The show's title card carries its name, so the name is for screen readers. */
   header > .banner ~ .show-link { display: none; }
   header > .banner ~ h1 > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  @media (min-width: 761px) { [data-page] article > header:has(> .banner ~ .show-link) { grid-template-columns: 560px minmax(0, 1fr); column-gap: 40px; margin-top: 58px; } }
-  @media (min-width: 761px) and (max-width: 1100px) { [data-page] article > header:has(> .banner ~ .show-link) { grid-template-columns: 44cqi minmax(0, 1fr); column-gap: 24px; } }
   #in-this-show { margin: 14px var(--side) 0; border-bottom: 1px solid var(--line); }
   #in-this-show ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
   #in-this-show a { display: block; padding: 8px 0; text-decoration: none; }
@@ -976,15 +974,35 @@
   [data-page="serial"] #characters dd p { margin: 0; }
   @media (max-width: 760px) {
     [data-page] article > header:has(> .show-link) { grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; }
-    [data-page] article > header:has(> .banner ~ .show-link) { grid-template-columns: 150px minmax(0, 1fr); }
+    [data-page] article > header:has(> .backdrop ~ .banner) { grid-template-columns: 150px minmax(0, 1fr); }
     #in-this-show { margin-top: 6px; margin-inline: 0; }
     #in-this-show ul { flex-wrap: nowrap; gap: 18px; padding: 0 var(--side); overflow-x: auto; scrollbar-width: none; }
     #in-this-show a { flex: none; padding: 11px 0 8px; font-size: 16px; }
     #parts li { grid-template-columns: 52px minmax(0, 1fr); column-gap: 8px; padding: 8px 0; }
     #parts .episode { display: none; }
+    header > .backdrop { display: none; }
     .first-heard > ul { columns: 1; }
     [data-page="characters"] summary { padding: 6px 0; font-weight: 700; }
     [data-page="serial"] #characters { display: block; }
     .show-link ~ .intro { display: block; }
+  }
+  /* A painting across the page, softened, with the card or portrait, the name and the links of the show on it. */
+  @media (min-width: 761px) {
+    article:has(> header > .backdrop) { --shade: color-mix(in srgb, var(--bg) 55%, #000); padding-top: 0; }
+    [data-page] article > header:has(> .backdrop) { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: auto minmax(0, 1fr); column-gap: 36px; margin: 0; padding: 30px var(--side) 76px; }
+    [data-page] article > header > .backdrop { position: absolute; z-index: -1; inset: -8px; margin: 0; }
+    [data-page] article > header > .backdrop img { width: 100%; height: 100%; object-fit: cover; filter: blur(3px) saturate(1.15); border: 0; }
+    .backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--shade) 35%, #0000), color-mix(in srgb, var(--shade) 74%, #0000) 40%, color-mix(in srgb, var(--shade) 66%, #0000) 70%, color-mix(in srgb, var(--shade) 25%, #0000)); }
+    [data-page] article > header > .backdrop ~ .banner img { width: 500px; filter: drop-shadow(0 10px 22px #000a); }
+    [data-page] article > header > .backdrop ~ .portrait img { box-sizing: border-box; width: 176px; border: 4px solid var(--go); border-radius: 50%; }
+    .backdrop ~ :is(h1, .intro, .show-link) { text-shadow: 0 2px 12px #000; }
+    .backdrop ~ .intro { color: #fff; }
+    header:has(> .backdrop) + #in-this-show { position: relative; margin: -48px 0 0; padding: 0 calc(var(--side) - 16px); background: color-mix(in srgb, var(--shade) 72%, #0000); border-bottom: 3px solid var(--go); }
+    header:has(> .backdrop) + #in-this-show [aria-current] { border: 0; background: var(--go); }
+  }
+  @media (min-width: 761px) and (max-width: 1100px) {
+    [data-page] article > header:has(> .backdrop) { column-gap: 24px; }
+    [data-page] article > header > .backdrop ~ .banner img { width: 42cqi; }
+    [data-page] article > header > .backdrop ~ .portrait img { width: 150px; }
   }
 }
