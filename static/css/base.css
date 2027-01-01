@@ -3,7 +3,8 @@
    The few things a look must not undo (folding, hiding) are !important, which a layer keeps even against a look. */
 @layer base {
   *, ::before, ::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  /* The scrollbar is always there, so a short page and a long one have the same margins. */
+  html { -webkit-text-size-adjust: 100%; overflow-y: scroll; }
   body, h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
   body { overflow-x: clip; }
   ul, ol { list-style: none; }

@@ -148,10 +148,10 @@
   h1 { font-size: clamp(46px, 5.6vw, 84px); line-height: 1; color: var(--title, inherit); text-shadow: var(--title-shadow, none); -webkit-text-stroke: var(--title-stroke, 0); paint-order: stroke fill; }
   section h2 { margin-bottom: 16px; font-size: 42px; line-height: 1.05; }
   /* A thin line runs from a section heading, at the middle of its letters, to the right margin (after the count, when
-     there is one). Not on the titles of the featured episode, the story cards and the curate banner. On phones it runs
+     there is one). Not on the titles of the featured episode and the curate banner. On phones it runs
      to the plus or minus sign of a section that folds. */
-  section:not(#featured, #story-list, #parts, #curate) > h2:not(:has(button)), #sections h2, h2 + .count, h2 > button { display: flex; align-items: center; gap: 16px; }
-  section:not(#featured, #story-list, #parts, #curate) > h2:not(:has(button), :has(+ .count))::after, #sections h2::after, section > h2 + .count::after, h2 > button::before { content: ""; flex: 1; min-width: 24px; height: 1.5px; background: linear-gradient(90deg, var(--go), color-mix(in srgb, var(--go) 35%, transparent)); }
+  section:not(#featured, #curate) > h2:not(:has(button)), #sections h2, h2 + .count, h2 > button { display: flex; align-items: center; gap: 16px; }
+  section:not(#featured, #curate) > h2:not(:has(button), :has(+ .count))::after, #sections h2::after, section > h2 + .count::after, h2 > button::before { content: ""; flex: 1; min-width: 24px; height: 1.5px; background: linear-gradient(90deg, var(--go), color-mix(in srgb, var(--go) 35%, transparent)); }
   section:has(> h2 + .count) { display: grid; grid-template-columns: fit-content(80%) minmax(0, 1fr); column-gap: 16px; align-items: center; }
   section:has(> h2 + .count) > :not(h2, h2 + .count) { grid-column: 1 / -1; }
   h3 { font-size: inherit; }
@@ -1000,10 +1000,13 @@
     header:has(> .backdrop) + #in-this-show { position: relative; margin: -48px 0 0; padding: 0 calc(var(--side) - 16px); background: color-mix(in srgb, var(--shade) 72%, #0000); border-bottom: 3px solid var(--go); }
     header:has(> .backdrop) + #in-this-show ul { gap: 0 6px; padding: 0; }
     header:has(> .backdrop) + #in-this-show a { padding: 0 16px; line-height: 48px; color: #fff; }
-    header:has(> .backdrop) + #in-this-show [aria-current] { border: 0; background: var(--go); color: var(--bink); }
+    header:has(> .backdrop) + #in-this-show [aria-current] { border: 0; background: var(--go); color: var(--bink); font-weight: inherit; }
+    /* The page name keeps its place from one section to the next, with or without a line under it. */
+    [data-page] article > header:has(> .backdrop ~ .banner) { grid-template-rows: 32px auto auto auto 1fr; }
   }
   @media (min-width: 761px) and (max-width: 1100px) {
     [data-page] article > header:has(> .backdrop) { column-gap: 24px; }
+    [data-page] article > header:has(> .backdrop ~ .banner) { grid-template-rows: 14px auto auto auto 1fr; }
     [data-page] article > header > .backdrop ~ .banner img { width: 42cqi; }
     [data-page] article > header > .backdrop ~ .portrait img { width: 150px; }
   }
