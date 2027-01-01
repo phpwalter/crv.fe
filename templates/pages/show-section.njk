@@ -13,7 +13,7 @@
 <article>
   <header>
     {% if s.image %}
-    <figure{% if s.kind == 'character' %} class="portrait"{% elif s.name %} class="banner"{% endif %}><img src="{{ s.image.src }}" srcset="{{ s.image.srcset }}" sizes="{{ s.image.sizes }}" width="{{ s.image.width }}" height="{{ s.image.height }}" alt="{{ s.image.alt or '' }}"></figure>
+    <figure{% if s.kind == 'character' %} class="portrait"{% elif s.name %} class="title"{% endif %}><img src="{{ s.image.src }}" srcset="{{ s.image.srcset }}" sizes="{{ s.image.sizes }}" width="{{ s.image.width }}" height="{{ s.image.height }}" alt="{{ s.image.alt or '' }}"></figure>
     {% endif %}
     <p class="show-link"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a></p>
     <h1>{% if s.name %}<span>{{ show.title }}: </span>{{ s.name }}{% else %}{{ s.heading }}{% endif %}</h1>

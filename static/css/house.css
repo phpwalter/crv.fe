@@ -955,11 +955,11 @@
   [data-page] article > header:has(> .show-link):not(:has(figure)) > * { grid-column: 1 / -1; }
   [data-page] article > header:has(> .show-link) > figure { grid-area: 1 / 1 / -1; align-self: center; }
   [data-page] article > header:has(> .show-link) > figure img { width: 100%; height: auto; }
-  /* Under the show's title card, which carries its name: the same place and size as on the show's own page. */
-  header > .banner ~ .show-link { display: none; }
-  header > .banner ~ h1 > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  @media (min-width: 761px) { [data-page] article > header:has(> .banner ~ .show-link) { grid-template-columns: 560px minmax(0, 1fr); column-gap: 40px; margin-top: 58px; } }
-  @media (min-width: 761px) and (max-width: 1100px) { [data-page] article > header:has(> .banner ~ .show-link) { grid-template-columns: 44cqi minmax(0, 1fr); column-gap: 24px; } }
+  /* The show's title art stands for its name, so the name is for screen readers. */
+  header > .title ~ .show-link { display: none; }
+  header > .title ~ h1 > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (min-width: 761px) { [data-page] article > header:has(> .title) { grid-template-columns: 560px minmax(0, 1fr); column-gap: 40px; min-height: 120px; margin-top: 58px; } }
+  @media (min-width: 761px) and (max-width: 1100px) { [data-page] article > header:has(> .title) { grid-template-columns: 44cqi minmax(0, 1fr); column-gap: 24px; } }
   #in-this-show { margin: 14px var(--side) 0; border-bottom: 1px solid var(--line); }
   #in-this-show ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
   #in-this-show a { display: block; padding: 8px 0; text-decoration: none; }
@@ -976,7 +976,7 @@
   [data-page="serial"] #characters dd p { margin: 0; }
   @media (max-width: 760px) {
     [data-page] article > header:has(> .show-link) { grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; }
-    [data-page] article > header:has(> .banner ~ .show-link) { grid-template-columns: 150px minmax(0, 1fr); }
+    [data-page] article > header:has(> .title) { grid-template-columns: 150px minmax(0, 1fr); }
     #in-this-show { margin-top: 6px; margin-inline: 0; }
     #in-this-show ul { flex-wrap: nowrap; gap: 18px; padding: 0 var(--side); overflow-x: auto; scrollbar-width: none; }
     #in-this-show a { flex: none; padding: 11px 0 8px; font-size: 16px; }
