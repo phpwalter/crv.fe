@@ -46,7 +46,7 @@
   #genres { grid-column: 1 / -1; min-width: 0; margin: 2px -10px 0; }
   #genres ul { justify-content: space-between; }
   #genres a { padding: 15px 9px 10px; font-size: 17px; font-weight: 600; }
-  #genres a:hover { color: #ffdf94; }
+  #genres a:hover:not([aria-current]) { background: #4a3720; color: #ffdf94; }
   #genres [aria-current] { background: var(--gold); color: #1a120a; }
 
   /* The magnifying glass is 50px from the right of the page, and so is the arrow in the footer. */
@@ -970,6 +970,8 @@
   #in-this-show ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
   #in-this-show a { display: block; padding: 8px 0; text-decoration: none; }
   #in-this-show [aria-current] { border-bottom: 2px solid var(--go); font-weight: 700; }
+  #in-this-show a:hover:not([aria-current]) { --tint: color-mix(in srgb, var(--go) 32%, #0000); background: var(--tint); }
+  #in-this-show a:hover:not([aria-current], :focus-visible) { box-shadow: -8px 0 var(--tint), 8px 0 var(--tint); }   /* room at the sides without moving anything */
   :is(#story-list, #parts) li { padding: 14px 0; border-top: 1px solid var(--line); }
   #parts li { display: grid; grid-template-columns: 90px minmax(0, 1fr); column-gap: 18px; }
   #parts li > :not(.number) { grid-column: 2; }
@@ -1008,6 +1010,7 @@
     header:has(> .backdrop) + #in-this-show { position: relative; margin: -48px 0 0; padding: 0 calc(var(--side) - 16px); background: color-mix(in srgb, var(--shade) 72%, #0000); border-bottom: 3px solid var(--go); }
     header:has(> .backdrop) + #in-this-show ul { gap: 0 6px; padding: 0; }
     header:has(> .backdrop) + #in-this-show a { padding: 0 16px; line-height: 48px; color: #fff; }
+    header:has(> .backdrop) + #in-this-show a:hover:not([aria-current], :focus-visible) { box-shadow: none; }
     header:has(> .backdrop) + #in-this-show [aria-current] { border: 0; background: var(--go); color: var(--bink); font-weight: inherit; }
     /* The page name keeps its place from one section to the next, with or without a line under it. */
     [data-page] article > header:has(> .backdrop ~ .banner) { grid-template-rows: 32px auto auto auto 1fr; }
