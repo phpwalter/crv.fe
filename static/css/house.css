@@ -35,7 +35,7 @@
   :is(.hits, #results) :is(img, .initials) { flex: none; width: 56px; height: 44px; border-radius: 4px; object-fit: cover; object-position: 50% 20%; }
   .initials { display: grid; place-items: center; background: #3a2b18; font-size: 17px; font-weight: 700; color: #f0bd58; }
   .hits mark { color: #ffdf94; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  .hits :is(a:hover, .on) { background: #3a2b18; }
+  .hits a:is(:hover, :focus) { background: #3a2b18; }
   .hits small { display: block; font-size: 15px; opacity: .75; }
   .hits p { padding: 14px 16px; }
   .hits .can { font-weight: 700; line-height: 1.2; white-space: nowrap; color: #f0bd58; }
@@ -123,7 +123,7 @@
   @media (min-width: 761px) and (max-width: 1080px) {
     #genres ul { flex-wrap: wrap; justify-content: start; column-gap: 8px; padding-block: 5px 2px; }
     #genres a { padding: 9px 8px 5px; }
-    section, #all-shows [id] { scroll-margin-top: 92px; }
+    html { scroll-padding-top: 92px; }
   }
 
   /* ---------- Footer: one row at the bottom of the window ---------- */
@@ -232,6 +232,8 @@
   /* ---------- Buttons and what can be heard ---------- */
   .action { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; background: var(--bbg); color: var(--bink); font-size: 19px; font-weight: 700; }
   .action:hover { filter: brightness(1.1); }
+  /* These sit in a box that cuts off what is outside it, so their focus ring goes inside. */
+  :is(#genres a, .filter button, .hits a):focus-visible { outline-offset: -5px; box-shadow: inset 0 0 0 7px #1a120a; }
   article > header > .action { min-height: 44px; padding: 0 16px; gap: 8px; font-size: 16px; }
   article > header > .action::before { content: ""; width: 20px; height: 20px; background: currentColor; mask: var(--play); }
   .stock { --fill: var(--go); display: block; font-weight: 700; line-height: 1.2; color: var(--go); }
@@ -331,7 +333,7 @@
   #curate .action { grid-area: 1 / 2 / 3; align-self: center; min-height: 52px; padding: 3px 26px 0; background: #f0bd58; color: #1a120a; font-size: 18px; line-height: 1; text-transform: uppercase; letter-spacing: .04em; }
   #curate a:hover .action { filter: brightness(1.12); }
   #curate a:focus-visible { outline: 0; }
-  #curate a:focus-visible .action { outline: 3px solid #fff; outline-offset: -6px; }
+  #curate a:focus-visible .action { outline: 3px solid #f0bd58; outline-offset: 4px; }
 
   /* ---------- More in the genre: the art carries each show's name ---------- */
   #related { padding-block: 58px; }
@@ -584,7 +586,7 @@
     #menu ul:not(.more) { font-weight: 700; color: #ffdf94; }
     #menu .more { border-top: 2px solid #c9973a; }
     #genres { margin: 6px -16px 0; }
-    #genres ul { justify-content: start; padding: 0 50px 0 6px; mask: linear-gradient(90deg, #000 86%, #0000); }
+    #genres ul { justify-content: start; padding: 0 50px 0 6px; scroll-padding-inline: 6px 50px; mask: linear-gradient(90deg, #000 86%, #0000); }
     #genres a { padding: 12px 9px 8px; font-size: 16px; }
     #genres a:not([aria-current]) { color: #ffdf94; }
 
@@ -632,7 +634,7 @@
     #curate .action { justify-self: stretch; min-height: 46px; margin-top: 12px; font-size: 16px; }
 
     #related .all { margin-bottom: 14px; font-size: 16px; }
-    .shows { display: flex; gap: 10px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+    .shows { display: flex; gap: 10px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scroll-padding-inline: 16px; scrollbar-width: none; }
     .shows li { flex: 0 0 128px; }
     .shows .stock { font-size: 14px; }
     :is([data-page="genre"], [data-page="home"]) .stock[data-audio] b::before { width: 16px; height: 16px; margin-right: 5px; }
@@ -731,7 +733,7 @@
   option { background: #1d1712; color: #f8ecd2; }
   [data-page="shows"] .filter { margin-bottom: 18px; }
   #all-shows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 34px; margin: 20px var(--side) 0; }
-  #all-shows [id] { grid-column: 1 / -1; padding: 26px 0 8px; scroll-margin-top: 62px; }
+  #all-shows [id] { grid-column: 1 / -1; padding: 26px 0 8px; }
   #all-shows h2 { font: 700 34px/1 var(--disp); }
   #all-shows a { display: grid; grid-template-columns: 86px minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 14px; height: 100%; padding: 13px 0; border-top: 1px solid var(--line); }
   #all-shows a > * { grid-column: 2; }

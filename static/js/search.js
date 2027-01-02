@@ -6,6 +6,7 @@
   const input = document.getElementById('q');
   const form = input.form;
   const hits = form.querySelector('.hits');
+  const said = form.querySelector('.said');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2019.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const get = (file) => fetch(`/assets/${file}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -149,6 +150,7 @@
   button.addEventListener('click', () => open(!isOpen()));
   // The X and Esc clear the box first, then close the panel.
   const back = () => {
+    say('');
     if (input.value) { input.value = ''; hits.hidden = true; label(); input.focus(); } else { open(false); button.focus(); }
   };
   clear.addEventListener('click', back);
@@ -162,17 +164,21 @@
   where.addEventListener('change', () => { picked = form.elements.in.value; label(); suggest(); });
   hits.addEventListener('click', (e) => { if (e.target.closest('button')) { picked = 'all'; scope(); label(); suggest(); input.focus(); } });
 
-  let at = -1;
+  // Tells a screen reader what was found, once the typing pauses.
+  let saying;
+  const say = (text) => { clearTimeout(saying); said.textContent = ''; if (text) saying = setTimeout(() => { said.textContent = text; }, 500); };
+
   async function suggest() {
     const q = input.value.trim(), by = kind(), slug = only();
-    at = -1;
     label();
+    say('');
     if (!q || (by === 'year' && q.length < 4)) { hits.hidden = true; return; }
-    let html;
+    let html, found = '';
     try {
       const lists = (await find(q, by, slug)).filter((l) => l.rows.length);
       const elsewhere = slug && !lists.length ? total(await find(q, by)) : 0;
       if (q !== input.value.trim() || by !== kind() || slug !== only()) return;
+      found = lists.map((l) => `${plural(l.rows.length, l.one)}${l.of || ''}`).join(', ');
       html = lists.map((l) => `<h3>${plural(l.rows.length, l.one)}${l.of || ''}</h3>${l.rows.slice(0, 6).map(l.row).join('')}`).join('');
       html = html ? `${html}<a href="${esc(url(q, by, slug))}"><b>See everything for “${esc(q)}”</b></a>`
         : nothing(q, by, slug) + (elsewhere ? `<button type="button">${allShows(elsewhere)}</button>` : '');
@@ -180,19 +186,19 @@
     hits.toggleAttribute('data-first', hits.hidden);   // the first results come in one after the other
     hits.innerHTML = html;
     hits.hidden = false;
+    say(found ? `${found} found` : [...hits.children].map((el) => el.textContent).join(' '));
   }
   input.addEventListener('focus', () => { load().catch(() => {}); }, { once: true });
   input.addEventListener('input', suggest);
-  input.addEventListener('keydown', (e) => {
-    const links = [...hits.querySelectorAll('a')];
-    if (e.key === 'Escape' && phone.matches) { hits.hidden = true; at = -1; }
-    if (hits.hidden || !links.length) return;
+  // The arrow keys go through what was found and back to the box. Typing carries on in the box.
+  form.addEventListener('keydown', (e) => {
+    if (hits.hidden || (e.target !== input && !hits.contains(e.target))) return;
+    const stops = [input, ...hits.querySelectorAll('a, button')];
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      at = (at + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
-      links.forEach((a, i) => a.classList.toggle('on', i === at));
-      links[at].scrollIntoView({ block: 'nearest' });
-    } else if (e.key === 'Enter' && at >= 0) { e.preventDefault(); links[at].click(); }
+      stops.at((stops.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1)) % stops.length).focus();
+    } else if (e.key === 'Escape' && phone.matches) { hits.hidden = true; input.focus(); }
+    else if (e.target !== input && (e.key === 'Backspace' || (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey))) input.focus();
   });
   document.addEventListener('click', (e) => { const path = e.composedPath(); if (!path.includes(panel) && !path.includes(button)) open(false); });   // the path also holds a button that has just been replaced
 

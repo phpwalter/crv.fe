@@ -1,8 +1,9 @@
 {% extends "layouts/page.njk" %}
-{% from "partials/show-parts.njk" import stock, episode, topEpisode, character, people, facts, survival %}
+{% from "partials/show-parts.njk" import stock, topEpisode, character, people, facts, survival %}
 
-{# Every show has these sections in this order. Where a genre shows them in another order
-   (Adventure and Detective, Walter, 2026-12-28), base.css moves them by data-genre. #}
+{# Every show has these sections in this order, but for two genres (Walter, 2026-12-28): On the Air goes just above Sources,
+   and on Adventure pages the episodes come after the crew. The HTML is in the order shown, so the Tab key and screen readers follow it. #}
+{% set airLast = genre.slug == 'adventure' or genre.slug == 'detective' %}
 
 {% block facts %}data-page="show" data-show="{{ show.slug }}" data-genre="{{ genre.slug if genre }}"{% endblock %}
 
@@ -24,17 +25,7 @@
   {% endblock %}
 
   {% if episodes.length %}
-  {% if not feature or feature.episodeGroups.length %}
-  <section id="episodes" aria-labelledby="episodes-title">
-    <h2 id="episodes-title">Episodes</h2>
-    {% block episodes %}
-    <ol>
-      {% for e in episodesPreview %}{{ episode(e) }}{% endfor %}
-    </ol>
-    {% endblock %}
-    <p class="all"><a href="{{ allEpisodes.href }}">{% if episodes.length == 1 %}See the episode{% else %}See all {{ allEpisodes.count }}{% endif %}</a></p>
-  </section>
-  {% endif %}
+  {% if genre.slug != 'adventure' %}{% include "partials/show-episodes.njk" %}{% endif %}
 
   <section id="most-played" aria-labelledby="most-played-title">
     <h2 id="most-played-title">Most played</h2>
@@ -66,20 +57,14 @@
   </section>
   {% endif %}
 
-  {% if show.runs.length %}
-  <section id="on-the-air" aria-labelledby="on-the-air-title">
-    <h2 id="on-the-air-title">On the Air</h2>
-    <ul>
-      {% for run in show.runs %}
-      <li>{{ run }}</li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
+  {% if not airLast %}{% include "partials/show-on-the-air.njk" %}{% endif %}
 
   {{ people('cast', 'Cast', cast.featured, cast.full, linked) }}
   {{ people('writers', 'Writers', cast.writers.featured, cast.writers.full, linked) }}
   {{ people('crew', 'Crew', cast.crew.featured, cast.crew.full, linked) }}
+
+  {% if genre.slug == 'adventure' and episodes.length %}{% include "partials/show-episodes.njk" %}{% endif %}
+  {% if airLast %}{% include "partials/show-on-the-air.njk" %}{% endif %}
 
   {% if show.sources.length %}
   <section id="sources" aria-labelledby="sources-title">
