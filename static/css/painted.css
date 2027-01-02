@@ -50,6 +50,16 @@ header > .show-link { font-size: 14px; }
 header > .show-link a { display: inline-block; padding: 6px 0; color: var(--go); text-decoration: underline; text-underline-offset: 4px; }
 article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-height: 1.1; }
 .show-link ~ .intro { margin: 4px 0 0; font-size: 16px; line-height: 1.35; }
+/* On smaller screens a serial's introduction runs the full width under its card and title. */
+@media (max-width: 1339px) {
+  [data-page="serial"] article > header > .banner { grid-row: 1 / 4; }
+  [data-page="serial"] article > header > .banner ~ .intro { grid-column: 1 / -1; margin-top: 12px; }
+}
+@media (max-width: 760px) {
+  [data-page="serial"] article > header:has(> .backdrop ~ .banner) { grid-template-rows: repeat(5, auto); }
+  [data-page="serial"] article > header > .banner ~ h1 { display: grid; grid-row: 1 / 4; align-items: center; min-height: 2.2em; }
+  [data-page="serial"] article > header > .banner ~ .intro { min-height: 8lh; margin-top: 8px; }
+}
 #in-this-show a { color: var(--title); font-weight: 400; }
 #in-this-show [aria-current] { color: var(--ink); }
 #in-this-show ~ section { padding-top: 12px; }
@@ -68,9 +78,7 @@ article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-h
 :is(#story-list, #parts) .teaser { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 16px; }
 #parts .teaser { -webkit-line-clamp: 3; line-clamp: 3; line-height: 1.35; }
 #parts li { border-top: 0; border-bottom: 1px solid var(--line); }
-[data-page="serial"] .banner img { border: 1px solid #d4a847; border-radius: 6px; }   /* as on the Stories page; the show's own card has its frame painted on */
-#story p { max-width: 56em; margin: 0; font-size: 19px; line-height: 1.5; }
-@media (max-width: 760px) { #story p { font-size: 17px; } }
+[data-page="serial"] .banner img { outline: 1px solid #d4a847; outline-offset: -1px; border-radius: 6px; }   /* as on the Stories page; the show's own card has its frame painted on */
 [data-page="serial"] #characters dt { font-weight: 700; }
 [data-page="serial"] #characters dd { color: inherit; }
 [data-page="serial"] .neighbors { margin-top: 0; border-top: 0; }
@@ -96,8 +104,10 @@ article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-h
   header > .show-link { font-size: 13.6px; letter-spacing: .16em; text-transform: uppercase; }
   header > .show-link a { padding: 0; text-decoration: none; }
   article .show-link ~ h1 { margin-top: 4px; font-size: clamp(46px, 5.6vw, 84px); line-height: 1; }
-  [data-page="serial"] article .show-link ~ h1 { margin-top: 12px; font-size: min(60px, 4.3cqi); line-height: 1.15; }   /* the longest title fits on one line */
-  @media (max-width: 1100px) { [data-page="serial"] article .show-link ~ h1 { font-size: 3.7cqi; } }
+  /* A serial: its title on one line, and its introduction beside the card. The space for the text is the same for all. */
+  [data-page="serial"] article > header:has(> .backdrop ~ .banner) { grid-template-rows: 0 0 auto auto 1fr; }
+  [data-page="serial"] article .show-link ~ h1 { margin-top: -4px; font-size: min(44px, 3.7cqi); line-height: 1.1; }
+  [data-page="serial"] .backdrop ~ .intro { box-sizing: border-box; max-width: none; min-height: calc(5lh + 10px); margin-top: 3px; padding: 5px 12px; font-size: 17.5px; line-height: 1.35; text-wrap: pretty; border-radius: 6px; background: color-mix(in srgb, var(--shade) 50%, #0000); }
   .show-link ~ .intro { margin-top: 10px; font-size: 17.92px; line-height: 1.45; }
   #in-this-show { margin-bottom: 4px; }
   #in-this-show ul { gap: 6px 22px; padding-block: 8px; }
