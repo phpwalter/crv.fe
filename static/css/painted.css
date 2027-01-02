@@ -69,6 +69,8 @@ article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-h
 #parts .teaser { -webkit-line-clamp: 3; line-clamp: 3; line-height: 1.35; }
 #parts li { border-top: 0; border-bottom: 1px solid var(--line); }
 [data-page="serial"] .banner img { border: 1px solid #d4a847; border-radius: 6px; }   /* as on the Stories page; the show's own card has its frame painted on */
+#story p { max-width: 56em; margin: 0; font-size: 19px; line-height: 1.5; }
+@media (max-width: 760px) { #story p { font-size: 17px; } }
 [data-page="serial"] #characters dt { font-weight: 700; }
 [data-page="serial"] #characters dd { color: inherit; }
 [data-page="serial"] .neighbors { margin-top: 0; border-top: 0; }
