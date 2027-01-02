@@ -58,6 +58,12 @@ article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-h
 :is(#story-list, #parts) h3 a:hover { color: var(--title); }
 #story-list ol { display: grid; gap: 8px; }
 #story-list li { padding: 9px 12px; border: 1.5px solid var(--line); background: var(--card); }
+/* A serial with its own picture: 130 x 130 with 12px around it (Walter, 2027-01-02), and the whole card is the link. */
+#story-list li:has(> img) { position: relative; display: grid; grid-template-columns: 130px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 12px; padding: 12px; }
+#story-list li > img { grid-row: 1 / -1; width: 130px; height: 130px; border: 1px solid #d4a847; border-radius: 6px; box-shadow: 0 4px 10px #0009; }
+#story-list img ~ .teaser { align-self: start; }
+@media (max-width: 1100px) { #story-list ol:has(img) { grid-template-columns: minmax(0, 1fr) !important; } }
+#story-list img ~ h3 a::after { content: ""; position: absolute; inset: 0; }
 #story-list .count, #parts .number { font-size: 14px; color: var(--go); }
 :is(#story-list, #parts) .teaser { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 16px; }
 #parts .teaser { -webkit-line-clamp: 3; line-clamp: 3; line-height: 1.35; }

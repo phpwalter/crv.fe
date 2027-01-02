@@ -20,6 +20,7 @@
     <ol>
       {% for x in s.serials %}
       <li>
+        {% if x.image %}<img src="{{ x.image.src }}" srcset="{{ x.image.srcset }}" sizes="{{ x.image.sizes }}" width="{{ x.image.width }}" height="{{ x.image.height }}" alt="">{% endif %}
         <h3><a href="{{ x.href }}">{{ x.title }}</a></h3>
         {% if x.count %}<p class="count">{{ x.count }}</p>{% endif %}
         {% if x.teaser %}<p class="teaser">{{ x.teaser }}</p>{% endif %}
