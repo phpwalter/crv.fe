@@ -58,16 +58,17 @@ section h2, :where(#all-shows, #sent) h2 { font-weight: 700; font-size: 38px; li
 .kinds a:focus-visible { outline: 5px solid #f0bd58; outline-offset: 2px; }   /* clearly more than the frame it always has */
 /* ---------- Home ---------- */
 [data-page="home"] article > header { background: repeating-conic-gradient(from -90deg at 50% 100%, #2a1e10 0 4deg, #12100e 4deg 8deg); border-bottom: 2px solid #c9973a; }
-/* A spotlight on the banner: it drifts by itself and follows the mouse (js/page.js). The words stay above the dark. */
+/* A spotlight on the banner: it drifts to the actress once, in under five seconds (WCAG 2.2.2), rests there, and follows the mouse (js/page.js). The words stay above the dark. */
 @property --x { syntax: "<percentage>"; inherits: true; initial-value: 70%; }
 @property --y { syntax: "<percentage>"; inherits: true; initial-value: 42%; }
-[data-page="home"] article > header { position: relative; overflow: hidden; animation: spotlight 14s ease-in-out infinite alternate; }
+[data-page="home"] article > header { position: relative; overflow: hidden; animation: spotlight 4.5s ease-in-out; }
 [data-page="home"] article > header[data-held] { animation: none; }
+[data-page="home"] article > header[data-held="rest"] { transition: --x .8s ease-out, --y .8s ease-out; }
 [data-page="home"] article > header > :not(figure) { position: relative; z-index: 2; }
 [data-page="home"] article > header::before, [data-page="home"] article > header::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; }
 [data-page="home"] article > header::before { mix-blend-mode: soft-light; background: radial-gradient(circle at var(--x) var(--y), #ffe6a6 0 120px, #0000 320px); }
 [data-page="home"] article > header::after { background: radial-gradient(circle at var(--x) var(--y), #0000 0 150px, #050302a8 300px, #050302e0 460px); }
-@keyframes spotlight { 0% { --x: 58%; --y: 60%; } 50% { --x: 70%; --y: 40%; } 100% { --x: 88%; --y: 34%; } }
+@keyframes spotlight { from { --x: 88%; --y: 34%; } }
 @media (prefers-reduced-motion: reduce) {
   [data-page="home"] article > header { animation: none; }
 }

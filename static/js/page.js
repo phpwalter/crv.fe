@@ -5,16 +5,16 @@
   const up = document.querySelector('.up');
   new IntersectionObserver(([e]) => { up.hidden = e.isIntersecting; }).observe(document.querySelector('.logo'));
 
-  // The spotlight on the home page's banner follows the mouse.
+  // The spotlight on the home page's banner follows the mouse, and goes back to its resting place after it.
   const banner = document.querySelector('[data-page="home"] article > header');
   if (banner && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
     banner.addEventListener('pointermove', (e) => {
       const box = banner.getBoundingClientRect();
-      banner.toggleAttribute('data-held', true);
+      banner.dataset.held = 'mouse';
       banner.style.setProperty('--x', `${(e.clientX - box.left) / box.width * 100}%`);
       banner.style.setProperty('--y', `${(e.clientY - box.top) / box.height * 100}%`);
     });
-    banner.addEventListener('pointerleave', () => { banner.removeAttribute('data-held'); banner.removeAttribute('style'); });
+    banner.addEventListener('pointerleave', () => { banner.dataset.held = 'rest'; banner.removeAttribute('style'); });
   }
 
   if (!matchMedia('(max-width: 760px)').matches) return;
