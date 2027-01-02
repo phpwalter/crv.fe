@@ -4,7 +4,7 @@
 @layer base {
   *, ::before, ::after { box-sizing: border-box; }
   /* The scrollbar is always there, so a short page and a long one have the same margins. */
-  html { -webkit-text-size-adjust: 100%; overflow-y: scroll; }
+  html { -webkit-text-size-adjust: 100%; overflow-y: scroll; scroll-padding-block: 62px 60px; }   /* what is jumped or tabbed to stops clear of the genre bar and the footer */
   body, h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
   body { overflow-x: clip; }
   ul, ol { list-style: none; }
@@ -15,7 +15,7 @@
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid #f0bd58; outline-offset: 2px; box-shadow: 0 0 0 2px #1a120a, 0 0 0 7px #1a120a; }   /* gold between two dark lines: it shows on every color */
   [hidden] { display: none !important; }
-  .skip:not(:focus), label[for="q"], .plays-here { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .skip:not(:focus), label[for="q"], .plays-here, .said { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .trap { position: absolute !important; left: -9999px; }
   .skip:focus { position: absolute; z-index: 60; left: 10px; top: 10px; padding: 12px 18px; background: #f8ecd2; color: #1a120a; }
   .social { display: flex; }
@@ -32,15 +32,10 @@
   meter::-moz-meter-bar { background: var(--fill, currentColor); }
   mark { background: none; color: inherit; }
   search fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-  section { scroll-margin-top: 62px; }
 
-  /* The HTML order is the same on every show; two genres show whole sections elsewhere (Walter, 2026-12-28):
-     On the Air just above Sources, and on Adventure pages the episodes after the crew. */
-  article { display: flex; flex-direction: column; reading-flow: flex-visual; }
+  /* No order or reading-flow here: the HTML is in the order shown. In Chrome and Edge, reading-flow made the Tab key skip whole sections. */
+  article { display: flex; flex-direction: column; }
   article > * { min-width: 0; }
-  [data-page="show"][data-genre="adventure"] #episodes { order: 1; }
-  [data-page="show"]:is([data-genre="adventure"], [data-genre="detective"]) #on-the-air { order: 2; }
-  [data-page="show"]:is([data-genre="adventure"], [data-genre="detective"]) :is(#sources, .unrecorded, #curate, #related) { order: 3; }
 
   /* One menu: a row of links on a wide screen, opened by the button on a phone. */
   @media (min-width: 761px) {
@@ -48,7 +43,6 @@
     #menu { display: block; position: static; margin: 0; border: 0; padding: 0; background: none; color: inherit; overflow: visible; }
     #menu ul { display: flex; }
     button.find[aria-expanded="false"] + search { display: none !important; }
-    html { scroll-padding-bottom: 60px; }
   }
 
   /* Phones: js/page.js folds the long sections under their headings. */

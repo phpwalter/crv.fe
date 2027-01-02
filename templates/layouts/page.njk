@@ -64,6 +64,8 @@
         <input id="q" type="search" name="q" placeholder="Find a show or episode" autocomplete="off">
         <button class="clear" type="button">Clear</button>
         <div class="hits" hidden></div>
+        {# What the search found, for screen readers (js/search.js). #}
+        <p class="said" role="status"></p>
       </form>
     </search>
     <button class="menu" type="button" popovertarget="menu">Menu</button>

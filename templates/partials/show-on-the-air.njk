@@ -1,0 +1,11 @@
+{# When and where a show was broadcast; pages/show.njk decides where on the page. #}
+{% if show.runs.length %}
+<section id="on-the-air" aria-labelledby="on-the-air-title">
+  <h2 id="on-the-air-title">On the Air</h2>
+  <ul>
+    {% for run in show.runs %}
+    <li>{{ run }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

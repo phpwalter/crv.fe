@@ -1,0 +1,16 @@
+{# The first episodes of a show; pages/show.njk decides where on the page. #}
+{% from "partials/show-parts.njk" import episode, serials %}
+{% if not feature or feature.episodeGroups.length %}
+<section id="episodes" aria-labelledby="episodes-title">
+  <h2 id="episodes-title">Episodes</h2>
+  {% if feature %}
+  {# The first few serials; every episode is on the list of all of them. #}
+  {{ serials(feature.episodeGroups.slice(0, 6), 'h3') }}
+  {% else %}
+  <ol>
+    {% for e in episodesPreview %}{{ episode(e) }}{% endfor %}
+  </ol>
+  {% endif %}
+  <p class="all"><a href="{{ allEpisodes.href }}">{% if episodes.length == 1 %}See the episode{% else %}See all {{ allEpisodes.count }}{% endif %}</a></p>
+</section>
+{% endif %}

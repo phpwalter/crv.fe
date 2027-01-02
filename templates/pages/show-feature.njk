@@ -1,7 +1,7 @@
 {% extends "pages/show.njk" %}
 {# A show with a feature.json in its art folder: a show page that opens with a featured episode (it changes daily) and
    links to the show's own sections. A painted panel around them is the look's: static/css/looks. #}
-{% from "partials/show-parts.njk" import facts, survival, sectionTile, serials %}
+{% from "partials/show-parts.njk" import facts, survival, sectionTile %}
 {% from "partials/player.njk" import player %}
 {% set f = feature %}
 
@@ -51,9 +51,6 @@
     {% endif %}
   </div>
 {% endblock %}
-
-{# The first few serials; every episode is on the list of all of them. #}
-{% block episodes %}{{ serials(f.episodeGroups.slice(0, 6), 'h3') }}{% endblock %}
 
 {% block scripts %}
 {% if f.featured.player %}<script src="{{ assets.js }}/player.js" defer></script>{% endif %}
