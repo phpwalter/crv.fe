@@ -19,11 +19,13 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     msg.hidden = true;
+    form.querySelectorAll('[aria-invalid]').forEach((field) => { field.removeAttribute('aria-invalid'); field.removeAttribute('aria-describedby'); });
     for (const name of Object.keys(PROBLEMS)) {
       const field = form[name];
-      const bad = !field.value.trim() || !field.checkValidity();
-      field.toggleAttribute('aria-invalid', bad);
-      if (bad) return say(PROBLEMS[name], field);
+      if (field.value.trim() && field.checkValidity()) continue;
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', msg.id);
+      return say(PROBLEMS[name], field);
     }
     const data = new FormData(form);
     const body = { ...Object.fromEntries(data), helps_with: data.getAll('helps_with') };

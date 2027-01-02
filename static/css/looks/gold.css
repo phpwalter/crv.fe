@@ -51,6 +51,7 @@ section h2, :where(#all-shows, #sent) h2 { font-weight: 700; font-size: 38px; li
 [data-page="genres"] article, #stories { background: repeating-conic-gradient(from -90deg at 50% 100%, #2a1e10 0 4deg, #12100e 4deg 8deg); border-block: 2px solid #c9973a; }
 @media (max-width: 760px) {
   :is([data-page="genre"], [data-page="home"]) section h2 { gap: 10px; font-size: min(19px, 4.8vw); letter-spacing: .01em; }
+  [data-page="genre"] header p { text-shadow: 0 1px 3px #000, 0 0 8px #000; }   /* the light rays of Science Fiction reach it */
   .kinds a { outline: 0; }
   .kinds b { background: none; letter-spacing: 0; }
 }

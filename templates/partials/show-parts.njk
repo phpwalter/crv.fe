@@ -49,7 +49,7 @@
 
 {% macro person(p, linked) %}
 <li>
-  {% if p.thumb and not p.thumb.placeholder %}<img src="{{ p.thumb.src }}" srcset="{{ p.thumb.srcset }}" sizes="{{ p.thumb.sizes }}" width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="{{ p.name }}" loading="lazy" decoding="async">{% else %}<span class="initials" aria-hidden="true">{{ p.name | initials }}</span>{% endif %}
+  {% if p.thumb and not p.thumb.placeholder %}<img src="{{ p.thumb.src }}" srcset="{{ p.thumb.srcset }}" sizes="{{ p.thumb.sizes }}" width="96" height="{{ (96 * p.thumb.height / p.thumb.width) | round }}" alt="" loading="lazy" decoding="async">{% else %}<span class="initials" aria-hidden="true">{{ p.name | initials }}</span>{% endif %}
   <h3>{% if linked.people %}<a href="/people/{{ p.slug }}/">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
   {% if p.as.length %}<p>as {{ castCharacters(p.as, p.asMore) }}</p>{% elif p.role.code != 'actor' %}<p>{{ p.role.name }}</p>{% endif %}
   {% if p.line %}<p class="credit">{{ p.line }}</p>{% endif %}

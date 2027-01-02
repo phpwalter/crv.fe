@@ -826,6 +826,11 @@
     .kinds b { padding-left: 8px; font-size: 13px; }
     .kinds small { padding-left: 8px; }
   }
+  @media (max-width: 344px) {
+    /* Adventure and Anthology fit at the largest zoom */
+    .kinds a { grid-template-columns: 48px minmax(0, 1fr); }
+    .kinds b { padding-right: 2px; font-size: 12px; }
+  }
 
   /* ---------- Home ---------- */
   [data-page="home"] article > header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 56px; padding: 46px var(--side) 44px; }

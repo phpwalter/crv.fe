@@ -33,6 +33,18 @@
   mark { background: none; color: inherit; }
   search fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 
+  /* Windows high contrast drops the colors that icons and sliders are drawn with: give them the visitor's own. */
+  @media (forced-colors: active) {
+    search form::before, .player::after, .stock b::before, #episodes a::before { background: CanvasText !important; }
+    :is(button.find, button.menu, .clear, .player button)::before { background: ButtonText !important; }
+    :is(.up, .action)::before { background: LinkText !important; }
+    :is(search label:has(:checked), .filter [aria-pressed="true"], #genres [aria-current]) { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }   /* what is chosen */
+    .player button { border: 1px solid ButtonText !important; }
+    .player input { forced-color-adjust: none; border: 1px solid CanvasText !important; background: linear-gradient(90deg, Highlight var(--fill, 0%), Canvas var(--fill, 0%)) !important; }
+    .player input::-webkit-slider-thumb { border-color: Canvas !important; background: CanvasText !important; }
+    .player input::-moz-range-thumb { border-color: Canvas !important; background: CanvasText !important; }
+  }
+
   /* No order or reading-flow here: the HTML is in the order shown. In Chrome and Edge, reading-flow made the Tab key skip whole sections. */
   article { display: flex; flex-direction: column; }
   article > * { min-width: 0; }

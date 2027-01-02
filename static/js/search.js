@@ -130,6 +130,10 @@
     button.setAttribute('aria-expanded', String(on));
     if (on) input.focus(); else hits.hidden = true;
   };
+  // Leaving the panel with the Tab key closes it, so it never covers what is selected next.
+  const leave = (e) => { const to = e.relatedTarget; if (to && to !== button && !panel.contains(to)) { say(''); open(false); } };
+  panel.addEventListener('focusout', leave);
+  button.addEventListener('focusout', leave);
   // The box says what it searches: "Search actors", or "Search Inner Sanctum episodes" on that show's pages.
   const label = () => {
     input.placeholder = kind() ? `Search ${only() ? `${title()} ` : ''}${BY[kind()][0]}` : plain;
@@ -211,6 +215,7 @@
   if (results && !q && !phone.matches) open(true);
   if (results && q) {
     input.value = q;
+    document.title = `“${q}” | ${document.title}`;
     showResults().catch(() => { results.innerHTML = `<h1>Search</h1>${failed}`; });
   }
   async function showResults() {
