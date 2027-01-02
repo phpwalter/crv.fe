@@ -23,7 +23,7 @@
   <figure class="artwork"><img src="{{ episode.art.src }}" srcset="{{ episode.art.srcset }}" sizes="{{ episode.art.sizes }}" width="{{ episode.art.width }}" height="{{ episode.art.height }}" alt="{{ episode.art.alt }}" fetchpriority="high"></figure>
   {% endif %}
   <header>
-    <a class="cover" href="/shows/{{ show.slug }}/">{% if show.img %}<img src="{{ show.img.src }}" srcset="{{ show.img.srcset }}" sizes="240px" width="{{ show.img.width }}" height="{{ show.img.height }}" alt="{{ show.alt }}">{% else %}{{ show.title }}{% endif %}</a>
+    <a class="cover" href="{{ cover.href }}">{% if cover.img %}<img src="{{ cover.img.src }}" srcset="{{ cover.img.srcset }}" sizes="240px" width="{{ cover.img.width }}" height="{{ cover.img.height }}" alt="{{ cover.alt }}">{% else %}{{ show.title }}{% endif %}</a>
     <p class="series"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a>{% if episode.number != null %} · {{ "No. " ~ episode.number ~ " in the show" if episode.arc else "Episode " ~ episode.number }}{% endif %}</p>
     <h1>{{ episode.label }}</h1>
     {% if episode.arc %}<p class="part">Episode {{ episode.arc.part }}{% if episode.arc.of %} of {{ episode.arc.of }}{% endif %} of <cite>{{ episode.arc.title }}</cite></p>{% endif %}
