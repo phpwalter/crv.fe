@@ -13,9 +13,9 @@ section h2, #sections h2 { font-size: 28px; letter-spacing: .1em; text-transform
 
 /* ---------- The sections below ---------- */
 [data-page="show"] section:not(#characters) > .people li > img { height: 84px; }
-[data-page="show"] #episodes .all { margin-top: 12px; }
-[data-page="show"] #episodes .all a { display: inline-block; min-height: 0; padding: 9px 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; }
-[data-page="show"] #episodes .all a::after { content: " \2192"; }
+@media (max-width: 760px) {
+  [data-page="show"] #episodes .all a { display: inline-block; min-height: 0; padding: 9px 0; background: none; color: inherit; text-decoration: underline; }
+}
 #sources span { color: var(--dim); }
 
 /* ---------- The featured episode and the sections, on a phone: a picture, a title and plain buttons ---------- */
@@ -44,24 +44,41 @@ section h2, #sections h2 { font-size: 28px; letter-spacing: .1em; text-transform
 /* ---------- The section pages: Stories, a serial, Characters, a character, Cast, Writers, Crew ---------- */
 header:has(> .show-link) { margin-top: 0; }
 header:has(> .show-link) > figure { margin: 0; }
-header:has(> .show-link) figure img { border: 1.5px solid var(--go); border-radius: 0; }
+header:has(> .show-link):not(:has(> .backdrop)) figure img { border: 1.5px solid var(--go); border-radius: 0; }
 header:has(> .show-link) .portrait img { height: auto; max-height: none; aspect-ratio: 1; }
 header > .show-link { font-size: 14px; }
 header > .show-link a { display: inline-block; padding: 6px 0; color: var(--go); text-decoration: underline; text-underline-offset: 4px; }
 article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-height: 1.1; }
 .show-link ~ .intro { margin: 4px 0 0; font-size: 16px; line-height: 1.35; }
+/* On smaller screens a serial's introduction runs the full width under its card and title. */
+@media (max-width: 1339px) {
+  [data-page="serial"] article > header > .banner { grid-row: 1 / 4; }
+  [data-page="serial"] article > header > .banner ~ .intro { grid-column: 1 / -1; margin-top: 12px; }
+}
+@media (max-width: 760px) {
+  [data-page="serial"] article > header:has(> .backdrop ~ .banner) { grid-template-rows: repeat(5, auto); }
+  [data-page="serial"] article > header > .banner ~ h1 { display: grid; grid-row: 1 / 4; align-items: center; min-height: 2.2em; }
+  [data-page="serial"] article > header > .banner ~ .intro { min-height: 8lh; margin-top: 8px; }
+}
 #in-this-show a { color: var(--title); font-weight: 400; }
 #in-this-show [aria-current] { color: var(--ink); }
 #in-this-show ~ section { padding-top: 12px; }
-:is(#story-list, #parts) h2 { margin: 0; font-size: 20px; font-style: italic; letter-spacing: 0; text-transform: none; }
-:is(#story-list, #parts) h2 a { display: inline-block; padding: 3px 0; color: var(--ink); text-decoration: none; }
-:is(#story-list, #parts) h2 a:hover { color: var(--title); }
+:is(#story-list, #parts) h3 { margin: 0; font-size: 20px; font-weight: 600; font-style: italic; letter-spacing: 0; text-transform: none; }
+:is(#story-list, #parts) h3 a { display: inline-block; padding: 3px 0; color: var(--ink); text-decoration: none; }
+:is(#story-list, #parts) h3 a:hover { color: var(--title); }
 #story-list ol { display: grid; gap: 8px; }
 #story-list li { padding: 9px 12px; border: 1.5px solid var(--line); background: var(--card); }
+/* A serial with its own picture: 130 x 130 with 12px around it (Walter, 2027-01-02), and the whole card is the link. */
+#story-list li:has(> img) { position: relative; display: grid; grid-template-columns: 130px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 12px; padding: 12px; }
+#story-list li > img { grid-row: 1 / -1; width: 130px; height: 130px; border: 1px solid #d4a847; border-radius: 6px; box-shadow: 0 4px 10px #0009; }
+#story-list img ~ .teaser { align-self: start; }
+@media (max-width: 1100px) { #story-list ol:has(img) { grid-template-columns: minmax(0, 1fr) !important; } }
+#story-list img ~ h3 a::after { content: ""; position: absolute; inset: 0; }
 #story-list .count, #parts .number { font-size: 14px; color: var(--go); }
 :is(#story-list, #parts) .teaser { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 16px; }
 #parts .teaser { -webkit-line-clamp: 3; line-clamp: 3; line-height: 1.35; }
 #parts li { border-top: 0; border-bottom: 1px solid var(--line); }
+[data-page="serial"] .banner img { outline: 1px solid #d4a847; outline-offset: -1px; border-radius: 6px; }   /* as on the Stories page; the show's own card has its frame painted on */
 [data-page="serial"] #characters dt { font-weight: 700; }
 [data-page="serial"] #characters dd { color: inherit; }
 [data-page="serial"] .neighbors { margin-top: 0; border-top: 0; }
@@ -82,21 +99,30 @@ article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-h
 #in-this-show ~ .back a::before { content: "\2190  "; }
 
 @media (min-width: 761px) {
-  header:has(> .show-link) { padding: 12px; border: 3px solid var(--go); background: var(--card); }
+  header:has(> .show-link):not(:has(> .backdrop)) { padding: 12px; border: 3px solid var(--go); background: var(--card); }
   header:has(> .show-link):not(:has(figure)) { padding: 18px 22px; }
   header > .show-link { font-size: 13.6px; letter-spacing: .16em; text-transform: uppercase; }
   header > .show-link a { padding: 0; text-decoration: none; }
   article .show-link ~ h1 { margin-top: 4px; font-size: clamp(46px, 5.6vw, 84px); line-height: 1; }
+  /* A serial: its title on one line, and its introduction beside the card. The space for the text is the same for all. */
+  [data-page="serial"] article > header:has(> .backdrop ~ .banner) { grid-template-rows: 0 0 auto auto 1fr; }
+  [data-page="serial"] article .show-link ~ h1 { margin-top: -4px; font-size: min(44px, 3.7cqi); line-height: 1.1; }
+  [data-page="serial"] .backdrop ~ .intro { box-sizing: border-box; max-width: none; min-height: calc(5lh + 10px); margin-top: 3px; padding: 5px 12px; font-size: 17.5px; line-height: 1.35; text-wrap: pretty; border-radius: 6px; background: color-mix(in srgb, var(--shade) 50%, #0000); }
   .show-link ~ .intro { margin-top: 10px; font-size: 17.92px; line-height: 1.45; }
   #in-this-show { margin-bottom: 4px; }
   #in-this-show ul { gap: 6px 22px; padding-block: 8px; }
   #in-this-show a { padding: 0; font-size: 14.4px; letter-spacing: .12em; text-transform: uppercase; }
+  article:has(> header > .backdrop) { --shade: color-mix(in srgb, var(--bg) 55%, #000); }
+  .backdrop ~ .show-link a { color: #fff; }
+  header:has(> .backdrop) + #in-this-show { margin-bottom: 0; }
+  header:has(> .backdrop) + #in-this-show ul { gap: 0 6px; padding: 0; }
+  header:has(> .backdrop) + #in-this-show a { padding: 0 16px; line-height: 48px; }
+  header:has(> .backdrop) + #in-this-show [aria-current] { color: var(--bink); }
   #in-this-show ~ section { padding-top: 26px; }
-  :is(#story-list, #parts):is(#story-list, #parts) { padding-top: 14px; }
   #story-list ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   #story-list li { padding: 14px 18px; }
-  :is(#story-list, #parts) h2 { font-size: 27px; line-height: 1.1; }
-  :is(#story-list, #parts) h2 a { display: inline; }
+  :is(#story-list, #parts) h3 { font-size: 27px; line-height: 1.1; }
+  :is(#story-list, #parts) h3 a { display: inline; }
   #story-list .count { display: block; margin: 2px 0 6px; font-size: 12.8px; letter-spacing: .14em; line-height: 1.45; text-transform: uppercase; }
   :is(#story-list, #parts) .teaser { display: block; font-size: inherit; line-height: 1.45; }
   #parts li { padding: 14px 0; }
@@ -114,5 +140,5 @@ article .show-link ~ h1 { margin: 0; font-size: 27px; font-style: italic; line-h
   #in-this-show ~ section:not(#characters) .people .credit + p { margin-top: 4px; font-size: inherit; }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
-  header:has(> .show-link) { grid-template-columns: 200px minmax(0, 1fr); }
+  header:has(> .show-link):not(:has(> .backdrop)) { grid-template-columns: 200px minmax(0, 1fr); }
 }

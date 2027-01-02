@@ -32,7 +32,7 @@
       {% for e in episodesPreview %}{{ episode(e) }}{% endfor %}
     </ol>
     {% endblock %}
-    <p class="all"><a href="{{ allEpisodes.href }}">{% if episodes.length == 1 %}See the episode{% else %}See all {{ allEpisodes.count }} episodes{% endif %}</a></p>
+    <p class="all"><a href="{{ allEpisodes.href }}">{% if episodes.length == 1 %}See the episode{% else %}See all {{ allEpisodes.count }}{% endif %}</a></p>
   </section>
   {% endif %}
 
@@ -62,7 +62,7 @@
     <ul class="people">
       {% for c in mainChars.main %}{{ character(c) }}{% endfor %}
     </ul>
-    {% if mainChars.href %}<p class="all"><a href="{{ mainChars.href }}">All {{ mainChars.total }} characters →</a></p>{% endif %}
+    {% if mainChars.href %}<p class="all"><a href="{{ mainChars.href }}">See all {{ mainChars.total | number }}</a></p>{% endif %}
   </section>
   {% endif %}
 
@@ -77,9 +77,9 @@
   </section>
   {% endif %}
 
-  {{ people('cast', 'Cast', cast.featured, cast.full, 'Full cast', linked) }}
-  {{ people('writers', 'Writers', cast.writers.featured, cast.writers.full, 'All writers', linked) }}
-  {{ people('crew', 'Crew', cast.crew.featured, cast.crew.full, 'Full crew', linked) }}
+  {{ people('cast', 'Cast', cast.featured, cast.full, linked) }}
+  {{ people('writers', 'Writers', cast.writers.featured, cast.writers.full, linked) }}
+  {{ people('crew', 'Crew', cast.crew.featured, cast.crew.full, linked) }}
 
   {% if show.sources.length %}
   <section id="sources" aria-labelledby="sources-title">

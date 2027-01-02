@@ -2,12 +2,16 @@
 {# /shows/<slug>/characters/<character>/: one main character of a regular show, as on Adventures by Morse:
    portrait, description, who played them and the episodes they are in. #}
 {% from "partials/characters.njk" import player %}
+{% from "partials/show-section-header.njk" import sectionHeader %}
 
 {% block facts %}data-page="character" data-show="{{ show.slug }}" data-genre="{{ show.genre }}"{% endblock %}
 
 {% block main %}
 {% set c = character %}
 <article>
+  {% if section %}
+  {{ sectionHeader(show, section, sections) }}
+  {% else %}
   <p class="back"><a href="{{ charactersHref }}">All {{ show.title }} characters</a></p>
   <header>
     {% if c.portrait %}
@@ -18,6 +22,7 @@
     <h1>{{ c.name }}</h1>
     {% if c.text %}<p class="description">{{ c.text }}</p>{% endif %}
   </header>
+  {% endif %}
   <section id="played-by" aria-labelledby="played-by-title">
     <h2 id="played-by-title">Played By</h2>
     {% if c.playedBy.length or c.uncredited or c.mentioned %}

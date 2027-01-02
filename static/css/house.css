@@ -8,8 +8,15 @@
 @layer house {
   body {
     --gold: linear-gradient(100deg, #a8741f, #ffe6a6 30%, #d79c37 55%, #ffdf94 78%, #a8741f);
-    --play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill-rule='evenodd' d='M16 1a15 15 0 1 0 0 30 15 15 0 0 0 0-30zM12.5 9.5l10 6.5-10 6.5z'/%3E%3C/svg%3E") 50% / contain no-repeat;
-    --speaker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 50% / contain no-repeat;
+    /* Phosphor icons 2.1.1 (phosphoricons.com, MIT): bold, and solid for play and pause. Drawn with a mask, in the text color of their place. */
+    --glass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z'/%3E%3C/svg%3E") 50% / contain no-repeat;
+    --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z'/%3E%3C/svg%3E") 50% / contain no-repeat;
+    --lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z'/%3E%3C/svg%3E") 50% / contain no-repeat;
+    --to-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z'/%3E%3C/svg%3E") 50% / contain no-repeat;
+    --play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm40.55,110.58-52,36A8,8,0,0,1,104,164V92a8,8,0,0,1,12.55-6.58l52,36a8,8,0,0,1,0,13.16Z'/%3E%3C/svg%3E") 50% / contain no-repeat;
+    --play-in: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z'/%3E%3C/svg%3E") 50% / contain no-repeat;
+    --pause-in: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z'/%3E%3C/svg%3E") 50% / contain no-repeat;
+    --speaker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M157.27,21.22a12,12,0,0,0-12.64,1.31L75.88,76H32A20,20,0,0,0,12,96v64a20,20,0,0,0,20,20H75.88l68.75,53.47A12,12,0,0,0,164,224V32A12,12,0,0,0,157.27,21.22ZM36,100H68v56H36Zm104,99.46L92,162.13V93.87l48-37.33ZM212,128a44,44,0,0,1-11,29.11,12,12,0,1,1-18-15.88,20,20,0,0,0,0-26.43,12,12,0,0,1,18-15.86A43.94,43.94,0,0,1,212,128Zm40,0a83.87,83.87,0,0,1-21.39,56,12,12,0,0,1-17.89-16,60,60,0,0,0,0-80,12,12,0,1,1,17.88-16A83.87,83.87,0,0,1,252,128Z'/%3E%3C/svg%3E") 50% / contain no-repeat;
     --side: max(40px, (100% - 1320px) / 2);
     background: #12100e; color: #f8ecd2; font: 18px/1.45 'Josefin Sans', system-ui, sans-serif;
   }
@@ -20,8 +27,7 @@
   .logo img { width: auto; height: 56px; }
   search input { width: 100%; height: 48px; padding: 0 14px 0 46px; border: 0; border-radius: 0; background: #f8ecd2; color: #1a120a; }
   search input::placeholder { color: inherit; opacity: .75; }
-  search form::before { content: ""; position: absolute; left: 16px; top: 15px; width: 19px; height: 19px; border: 2.5px solid #1a120a; border-radius: 50%; }
-  search form::after { content: ""; position: absolute; left: 30px; top: 30px; width: 8px; height: 2.5px; background: #1a120a; transform: rotate(45deg); }
+  search form::before { content: ""; position: absolute; left: 13px; top: 12px; width: 26px; height: 26px; background: #1a120a; mask: var(--glass); }
   .hits { background: #1d1712; color: #f8ecd2; box-shadow: 0 14px 44px #0008; }
   .hits h3 { padding: 12px 16px 4px; font-size: 14px; opacity: .75; }
   .hits a { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 16px; }
@@ -50,8 +56,7 @@
     #genres { margin-right: calc(var(--clear) - max(40px, (100vw - 1320px) / 2) - 10px); }
     button.find { position: absolute; right: 40px; bottom: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; font-size: 0; color: #ffdf94; }
     button.find:hover, button.find[aria-expanded="true"] { color: #fff; }
-    button.find::before { content: ""; position: absolute; left: 10px; top: 10px; width: 19px; height: 19px; border: 3px solid; border-radius: 50%; }
-    button.find::after { content: ""; position: absolute; left: 24px; top: 28px; width: 11px; height: 3px; background: currentColor; transform: rotate(45deg); }
+    button.find::before { content: ""; position: absolute; inset: 7px; background: currentColor; mask: var(--glass); }
     /* Opens from the magnifying glass, over a dimmed page. */
     search { transform-origin: calc(100% - 22px) 0; animation: from-glass .18s ease-out; }
     body:has(button.find[aria-expanded="true"])::after { content: ""; position: fixed; z-index: 39; inset: 0; background: #050302b8; animation: appear .18s; }
@@ -75,12 +80,12 @@
     search .scope label { justify-content: center; }
     search .scope span { overflow: hidden; text-overflow: ellipsis; }
     search .scope label:has(:disabled) { opacity: .45; background: none; cursor: default; }
-    search form::before, search form::after { display: none; }
+    search form::before { display: none; }
     search #q { padding: 3px 52px 0 14px; border: 1.5px solid #c9973a; border-radius: 4px; background: #0f0b08; color: #f8ecd2; transition: box-shadow .2s; }
     search #q:focus { outline: none; border-color: #ffdf94; box-shadow: 0 0 0 1px #ffdf94, 0 0 26px #f0bd5870; }
     search #q::-webkit-search-cancel-button { display: none; }
     search .clear { position: absolute; right: 2px; width: 44px; height: 48px; padding: 0; border: 0; background: none; font-size: 0; color: #ffdf94; }
-    search .clear::before { content: "\2715"; font: 18px/48px system-ui, sans-serif; }
+    search .clear::before { content: ""; position: absolute; inset: 13px 11px; background: currentColor; mask: var(--cross); }
     search .clear:hover { color: #fff; }
     .hits[data-first] a { animation: arrive .22s ease-out backwards; }
     .hits[data-first] a:nth-of-type(2) { animation-delay: 70ms; }
@@ -137,8 +142,7 @@
   }
   .up { position: absolute; right: 40px; top: 3px; width: 44px; height: 44px; font-size: 0; color: #ffdf94; }
   .up:hover { color: #fff; }
-  .up::before { content: ""; position: absolute; left: 14px; top: 17px; width: 13px; height: 13px; border: solid; border-width: 3px 0 0 3px; transform: rotate(45deg); }
-  .up::after { content: ""; position: absolute; left: 20.5px; top: 15px; width: 3px; height: 19px; background: currentColor; }
+  .up::before { content: ""; position: absolute; inset: 8px; background: currentColor; mask: var(--to-top); }
   .social { gap: 6px; }
   .social a { color: #ffdf94; }
 
@@ -148,10 +152,10 @@
   h1 { font-size: clamp(46px, 5.6vw, 84px); line-height: 1; color: var(--title, inherit); text-shadow: var(--title-shadow, none); -webkit-text-stroke: var(--title-stroke, 0); paint-order: stroke fill; }
   section h2 { margin-bottom: 16px; font-size: 42px; line-height: 1.05; }
   /* A thin line runs from a section heading, at the middle of its letters, to the right margin (after the count, when
-     there is one). Not on the titles of the featured episode, the story cards and the curate banner. On phones it runs
+     there is one). Not on the titles of the featured episode and the curate banner. On phones it runs
      to the plus or minus sign of a section that folds. */
-  section:not(#featured, #story-list, #parts, #curate) > h2:not(:has(button)), #sections h2, h2 + .count, h2 > button { display: flex; align-items: center; gap: 16px; }
-  section:not(#featured, #story-list, #parts, #curate) > h2:not(:has(button), :has(+ .count))::after, #sections h2::after, section > h2 + .count::after, h2 > button::before { content: ""; flex: 1; min-width: 24px; height: 1.5px; background: linear-gradient(90deg, var(--go), color-mix(in srgb, var(--go) 35%, transparent)); }
+  section:not(#featured, #curate) > h2:not(:has(button)), #sections h2, h2 + .count, h2 > button { display: flex; align-items: center; gap: 16px; }
+  section:not(#featured, #curate) > h2:not(:has(button), :has(+ .count))::after, #sections h2::after, section > h2 + .count::after, h2 > button::before { content: ""; flex: 1; min-width: 24px; height: 1.5px; background: linear-gradient(90deg, var(--go), color-mix(in srgb, var(--go) 35%, transparent)); }
   section:has(> h2 + .count) { display: grid; grid-template-columns: fit-content(80%) minmax(0, 1fr); column-gap: 16px; align-items: center; }
   section:has(> h2 + .count) > :not(h2, h2 + .count) { grid-column: 1 / -1; }
   h3 { font-size: inherit; }
@@ -226,8 +230,8 @@
   }
 
   /* ---------- Buttons and what can be heard ---------- */
-  .action, #episodes .all a { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; background: var(--bbg); color: var(--bink); font-size: 19px; font-weight: 700; }
-  :is(.action, #episodes .all a):hover { filter: brightness(1.1); }
+  .action { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; background: var(--bbg); color: var(--bink); font-size: 19px; font-weight: 700; }
+  .action:hover { filter: brightness(1.1); }
   article > header > .action { min-height: 44px; padding: 0 16px; gap: 8px; font-size: 16px; }
   article > header > .action::before { content: ""; width: 20px; height: 20px; background: currentColor; mask: var(--play); }
   .stock { --fill: var(--go); display: block; font-weight: 700; line-height: 1.2; color: var(--go); }
@@ -240,6 +244,13 @@
   section a, .all a { text-decoration: underline; text-underline-offset: 4px; }
   .all { margin-top: 12px; font-weight: 700; }
   .all a { display: inline-block; padding: 9px 0; }
+  /* A show's sections: the way to the whole list is at the end of the heading's line. */
+  @media (min-width: 761px) {
+    :is([data-page="show"], [data-page="serial"]) section:has(> .all) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+    :is([data-page="show"], [data-page="serial"]) section:has(> .all) > * { grid-column: 1 / -1; }
+    :is([data-page="show"], [data-page="serial"]) section:has(> .all) > h2 { grid-area: 1 / 1; margin-bottom: 16px; }
+    :is([data-page="show"], [data-page="serial"]) section > .all { grid-area: 1 / 2; align-self: center; margin: 0 0 16px; }
+  }
   .none, .credit, #most-played small { color: var(--dim); }
 
   [data-page="show"]:not([data-genre="adventure"]) #episodes { padding-block: 58px; }
@@ -259,8 +270,6 @@
   #episodes > ol [data-audio="none"] cite { font-weight: 400; color: var(--dim); }
   #episodes > ol [data-audio="play"] a { position: relative; padding-left: 46px; }
   #episodes > ol [data-audio="play"] a::before { content: ""; position: absolute; left: 0; top: calc(50% - 17px); width: 34px; height: 34px; background: var(--go); mask: var(--play); }
-  #episodes .all { margin-top: 26px; }
-  #episodes .all a { padding: 0 26px; text-decoration: none; }
 
   :is(#most-played, #on-the-air, #based-on, #other-productions) li { padding: 9px 0; border-top: 1px solid var(--line); }
   :is([data-genre="adventure"], [data-genre="detective"]) :is(#most-played, #on-the-air) li { padding: 6px 0; border-top: 0; }
@@ -293,9 +302,9 @@
     .shows a:hover::after { box-shadow: 0 0 24px 9px color-mix(in srgb, var(--go) 75%, transparent); }
   }
 
-  [data-page="show"] #characters, #related { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
-  #characters .people, #related .shows { grid-column: 1 / -1; }
-  #characters .all, #related .all { grid-area: 1 / 2; margin: 0 0 16px; }
+  #related { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  #related .shows { grid-column: 1 / -1; }
+  #related .all { grid-area: 1 / 2; margin: 0 0 16px; }
   #characters .people { gap: 24px 40px; }
   #characters li { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: none; align-content: start; column-gap: 12px; line-height: inherit; }
   #characters li > * { grid-area: auto / 1 / auto / -1; }
@@ -410,8 +419,8 @@
 
   .player { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; max-width: 760px; margin: 16px 0 20px; padding: 12px 16px; border: var(--cb); border-radius: var(--r, 0); background: var(--panel); color: var(--panel-ink, var(--ink)); }
   .player button { flex: none; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--bbg); color: var(--bink); }
-  .player button::before { content: ""; width: 28px; height: 28px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l10.5-6.5z'/%3E%3C/svg%3E"); }
-  .player.is-playing button::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 5h3.6v14H7zM13.4 5H17v14h-3.6z'/%3E%3C/svg%3E"); }
+  .player button::before { content: ""; width: 26px; height: 26px; background: currentColor; mask: var(--play-in); }
+  .player.is-playing button::before { mask: var(--pause-in); }
   /* Play answers the press: it gives a little, a ring runs round while the recording loads, and one ring goes out as it starts. */
   .player button { position: relative; transition: transform .12s; }
   .player button:active:not(:disabled) { transform: scale(.92); }
@@ -563,15 +572,12 @@
     .logo img { height: 32px; }
     search { grid-area: 2 / 1 / 3 / -1; }
     search input { height: 44px; }
-    search form::before { top: 13px; }
-    search form::after { top: 28px; }
+    search form::before { top: 10px; }
     .hits .can { font-size: 15px; }
     :is(.hits, #results) :is(img, .initials) { display: none; }   /* no room beside the name */
     button.menu { grid-area: 1 / 2; position: relative; width: 44px; height: 44px; margin-right: -8px; padding: 0; border: 0; background: none; font-size: 0; color: #ffdf94; }
-    button.menu::before, button.menu::after { content: ""; position: absolute; left: 10px; top: 21px; width: 24px; height: 3px; background: currentColor; }
-    button.menu::before { box-shadow: 0 -8px, 0 8px; }
-    button.menu:has(+ :popover-open)::before { box-shadow: none; transform: rotate(45deg); }
-    button.menu:has(+ :popover-open)::after { transform: rotate(-45deg); }
+    button.menu::before { content: ""; position: absolute; inset: 6px; background: currentColor; mask: var(--lines); }
+    button.menu:has(+ :popover-open)::before { mask: var(--cross); }
     #menu { position: absolute; inset: 50px 16px auto auto; min-width: 190px; margin: 0; padding: 0; border: 2px solid #c9973a; background: #1d1712; color: #f8ecd2; box-shadow: 0 14px 40px #000c; }
     #menu a { padding: 14px 18px 11px; font-size: 17px; font-weight: 600; }
     #menu li + li { border-top: 1px solid #c9973a55; }
@@ -612,14 +618,12 @@
     #episodes :is(time, small) { grid-column: 2; }
     #episodes :is(.serial, time, small) { font-size: 14px; }
     #episodes .all { margin-top: 12px; }
-    #episodes .all a { width: 100%; min-height: 46px; font-size: 16px; }
+    #episodes .all a { display: flex; justify-content: center; align-items: center; min-height: 46px; background: var(--bbg); color: var(--bink); font-size: 16px; text-decoration: none; }
     #most-played li { grid-template-columns: 1.6em minmax(0, 1fr) auto; gap: 0 10px; }
     #most-played cite { grid-column: 2 / 4; }
     #most-played small { grid-column: 2; }
     article > header dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
     .people { grid-template-columns: minmax(0, 1fr); }
-    [data-page="show"] #characters { display: block; }
-    #characters .all { margin: 12px 0 0; }
 
     #curate { margin-top: 20px; padding-block: 18px; }
     #curate a { min-height: 0; padding: 21px 23px 21px 139px; font-size: 16px; }
@@ -950,8 +954,11 @@
   [data-page] .show-link ~ .intro { grid-row: 4; max-width: 46em; }
   [data-page] article > header:has(> .show-link) > :not(figure) { grid-column: 2; }
   [data-page] article > header:has(> .show-link):not(:has(figure)) > * { grid-column: 1 / -1; }
-  [data-page] article > header:has(> .show-link) > figure { grid-area: 1 / 1 / -1; align-self: center; }
-  [data-page] article > header:has(> .show-link) > figure img { width: 100%; height: auto; }
+  [data-page] article > header:has(> .show-link) > figure:where(:not(.backdrop)) { grid-area: 1 / 1 / -1; align-self: center; }
+  [data-page] article > header:has(> .show-link) > figure:where(:not(.backdrop)) img { width: 100%; height: auto; }
+  /* The show's title card carries its name, so the name is for screen readers. */
+  header > .banner ~ .show-link { display: none; }
+  header > .banner ~ h1 > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #in-this-show { margin: 14px var(--side) 0; border-bottom: 1px solid var(--line); }
   #in-this-show ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
   #in-this-show a { display: block; padding: 8px 0; text-decoration: none; }
@@ -968,14 +975,40 @@
   [data-page="serial"] #characters dd p { margin: 0; }
   @media (max-width: 760px) {
     [data-page] article > header:has(> .show-link) { grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; }
+    [data-page] article > header:has(> .backdrop ~ .banner) { grid-template-columns: 150px minmax(0, 1fr); }
     #in-this-show { margin-top: 6px; margin-inline: 0; }
     #in-this-show ul { flex-wrap: nowrap; gap: 18px; padding: 0 var(--side); overflow-x: auto; scrollbar-width: none; }
     #in-this-show a { flex: none; padding: 11px 0 8px; font-size: 16px; }
     #parts li { grid-template-columns: 52px minmax(0, 1fr); column-gap: 8px; padding: 8px 0; }
     #parts .episode { display: none; }
+    header > .backdrop { display: none; }
     .first-heard > ul { columns: 1; }
     [data-page="characters"] summary { padding: 6px 0; font-weight: 700; }
     [data-page="serial"] #characters { display: block; }
     .show-link ~ .intro { display: block; }
+  }
+  /* A painting across the page, shaded evenly, with the card or portrait, the name and the links of the show on it. */
+  @media (min-width: 761px) {
+    article:has(> header > .backdrop) { --shade: color-mix(in srgb, var(--bg) 8%, #000); padding-top: 0; }
+    [data-page] article > header:has(> .backdrop) { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: auto minmax(0, 1fr); column-gap: 36px; margin: 0; padding: 30px var(--side) 76px; }
+    [data-page] article > header > .backdrop { position: absolute; z-index: -1; inset: -8px; margin: 0; }
+    [data-page] article > header > .backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; border: 0; }
+    .backdrop::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--shade) 35%, #0000); }
+    [data-page] article > header > .backdrop ~ .banner img { width: 500px; filter: drop-shadow(0 10px 22px #000a); }
+    [data-page] article > header > .backdrop ~ .portrait img { box-sizing: border-box; width: 176px; border: 4px solid var(--go); border-radius: 50%; }
+    .backdrop ~ :is(h1, .intro, .show-link) { text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 14px #000, 0 0 24px #000; }
+    .backdrop ~ :is(h1, .show-link, .intro), .backdrop ~ .show-link a { color: #fff; }
+    header:has(> .backdrop) + #in-this-show { position: relative; margin: -48px 0 0; padding: 0 calc(var(--side) - 16px); background: color-mix(in srgb, var(--shade) 72%, #0000); border-bottom: 3px solid var(--go); }
+    header:has(> .backdrop) + #in-this-show ul { gap: 0 6px; padding: 0; }
+    header:has(> .backdrop) + #in-this-show a { padding: 0 16px; line-height: 48px; color: #fff; }
+    header:has(> .backdrop) + #in-this-show [aria-current] { border: 0; background: var(--go); color: var(--bink); font-weight: inherit; }
+    /* The page name keeps its place from one section to the next, with or without a line under it. */
+    [data-page] article > header:has(> .backdrop ~ .banner) { grid-template-rows: 32px auto auto auto 1fr; }
+  }
+  @media (min-width: 761px) and (max-width: 1100px) {
+    [data-page] article > header:has(> .backdrop) { column-gap: 24px; }
+    [data-page] article > header:has(> .backdrop ~ .banner) { grid-template-rows: 14px auto auto auto 1fr; }
+    [data-page] article > header > .backdrop ~ .banner img { width: 42cqi; }
+    [data-page] article > header > .backdrop ~ .portrait img { width: 150px; }
   }
 }

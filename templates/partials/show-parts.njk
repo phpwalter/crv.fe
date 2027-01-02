@@ -84,7 +84,7 @@
 {% endmacro %}
 
 {# Cast, writers and crew: up to six each, always shown, with a link to the full list. #}
-{% macro people(id, title, featured, full, fullLabel, linked) %}
+{% macro people(id, title, featured, full, linked) %}
 <section id="{{ id }}" aria-labelledby="{{ id }}-title">
   <h2 id="{{ id }}-title">{{ title }}</h2>
   {% if featured.length %}
@@ -94,7 +94,7 @@
   {% else %}
   <p class="none">None recorded yet.</p>
   {% endif %}
-  {% if full %}<p class="all"><a href="{{ full.href }}">{{ fullLabel }} ({{ full.count }}) →</a></p>{% endif %}
+  {% if full %}<p class="all"><a href="{{ full.href }}">See all{% if full.count > 1 %} {{ full.count | number }}{% endif %}</a></p>{% endif %}
 </section>
 {% endmacro %}
 

@@ -3,6 +3,7 @@
    Characters, one character, and Cast, Writers and Crew. All open the same way and link to each other. #}
 {% from "partials/characters.njk" import playedByLine, player %}
 {% from "partials/show-parts.njk" import character, serials %}
+{% from "partials/show-section-header.njk" import sectionHeader %}
 {% set s = section %}
 
 {% macro episodeCount(n) %}<small>{{ n }} {{ 'episode' if n == 1 else 'episodes' }}</small>{% endmacro %}
@@ -11,28 +12,16 @@
 
 {% block main %}
 <article>
-  <header>
-    {% if s.image %}
-    <figure{% if s.kind == 'character' %} class="portrait"{% endif %}><img src="{{ s.image.src }}" srcset="{{ s.image.srcset }}" sizes="{{ s.image.sizes }}" width="{{ s.image.width }}" height="{{ s.image.height }}" alt="{{ s.image.alt or '' }}"></figure>
-    {% endif %}
-    <p class="show-link"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a></p>
-    <h1>{{ s.heading }}</h1>
-    {% if s.intro %}<p class="intro">{{ s.intro }}</p>{% endif %}
-  </header>
-
-  <nav id="in-this-show" aria-label="{{ show.title }}">
-    <ul>
-      <li><a href="/shows/{{ show.slug }}/">Overview</a></li>
-      {% for n in sections %}<li><a href="{{ n.href }}"{% if n.current %} aria-current="page"{% endif %}>{{ n.label }}</a></li>{% endfor %}
-    </ul>
-  </nav>
+  {{ sectionHeader(show, s, sections) }}
 
   {% if s.kind == 'stories' %}
-  <section id="story-list" aria-label="Stories">
+  <section id="story-list" aria-labelledby="story-list-title">
+    <h2 id="story-list-title">All Stories</h2>
     <ol>
       {% for x in s.serials %}
       <li>
-        <h2><a href="{{ x.href }}">{{ x.title }}</a></h2>
+        {% if x.image %}<img src="{{ x.image.src }}" srcset="{{ x.image.srcset }}" sizes="{{ x.image.sizes }}" width="{{ x.image.width }}" height="{{ x.image.height }}" alt="">{% endif %}
+        <h3><a href="{{ x.href }}">{{ x.title }}</a></h3>
         {% if x.count %}<p class="count">{{ x.count }}</p>{% endif %}
         {% if x.teaser %}<p class="teaser">{{ x.teaser }}</p>{% endif %}
       </li>
@@ -41,12 +30,13 @@
   </section>
 
   {% elif s.kind == 'serial' %}
-  <section id="parts" aria-label="Parts">
+  <section id="parts" aria-labelledby="parts-title">
+    <h2 id="parts-title">Parts</h2>
     <ol>
       {% for p in s.parts %}
       <li>
         <p class="number">Part {{ p.part }}</p>
-        <h2><a href="{{ p.href }}">{{ p.chapter or p.title }}</a></h2>
+        <h3><a href="{{ p.href }}">{{ p.chapter or p.title }}</a></h3>
         {% if p.synopsis %}<p class="teaser">{{ p.synopsis }}</p>{% endif %}
         <p class="episode">Episode {{ p.number }}</p>
       </li>
@@ -56,7 +46,7 @@
   {% if s.characters.length %}
   <section id="characters" aria-labelledby="characters-title">
     <h2 id="characters-title">Characters in this Story</h2>
-    {% if s.charactersHref %}<p class="all"><a href="{{ s.charactersHref }}">All characters →</a></p>{% endif %}
+    {% if s.charactersHref %}<p class="all"><a href="{{ s.charactersHref }}">See all</a></p>{% endif %}
     <dl>
       {% for c in s.characters %}
       <div>
@@ -117,8 +107,8 @@
 
   {% elif s.kind == 'people' %}
   {% for g in s.groups %}
-  <section {% if g.role %}aria-labelledby="role-{{ loop.index }}"{% else %}aria-label="{{ s.heading }}"{% endif %}>
-    {% if g.role %}<h2 id="role-{{ loop.index }}">{{ g.role }}</h2>{% endif %}
+  <section aria-labelledby="role-{{ loop.index }}">
+    <h2 id="role-{{ loop.index }}">{{ g.role }}</h2>
     <ul class="people" data-rows="24">
       {% for p in g.people %}
       <li>

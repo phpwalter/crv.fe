@@ -1,0 +1,22 @@
+{# The top of a section page of a show, and the links to its other sections. With a backdrop (the show's banner-card.png)
+   it is a banner across the page. s: { kind, name, heading, intro, image, card, backdrop }. #}
+{% macro sectionHeader(show, s, sections) %}
+  <header>
+    {% if s.backdrop %}
+    <figure class="backdrop"><img src="{{ s.backdrop.src }}" srcset="{{ s.backdrop.srcset }}" sizes="{{ s.backdrop.sizes }}" width="{{ s.backdrop.width }}" height="{{ s.backdrop.height }}" alt=""></figure>
+    {% endif %}
+    {% if s.image %}
+    <figure{% if s.kind == 'character' %} class="portrait"{% elif s.card %} class="banner"{% endif %}><img src="{{ s.image.src }}" srcset="{{ s.image.srcset }}" sizes="{{ s.image.sizes }}" width="{{ s.image.width }}" height="{{ s.image.height }}" alt="{{ s.image.alt or '' }}"></figure>
+    {% endif %}
+    <p class="show-link"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a></p>
+    <h1>{% if s.name %}<span>{{ show.title }}: </span>{{ s.name }}{% else %}{{ s.heading }}{% endif %}</h1>
+    {% if s.intro %}<p class="intro">{{ s.intro }}</p>{% endif %}
+  </header>
+
+  <nav id="in-this-show" aria-label="{{ show.title }}">
+    <ul>
+      <li><a href="/shows/{{ show.slug }}/">Overview</a></li>
+      {% for n in sections %}<li><a href="{{ n.href }}"{% if n.current %} aria-current="page"{% endif %}>{{ n.label }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+{% endmacro %}
