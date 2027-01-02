@@ -16,6 +16,14 @@
     return h ? h + ':' + String(m).padStart(2, '0') + ':' + sec : m + ':' + sec;
   }
 
+  /** "2 minutes 5 seconds", for a screen reader. */
+  function spoken(seconds) {
+    var s = Math.floor(seconds) || 0;
+    return [[Math.floor(s / 3600), 'hour'], [Math.floor((s % 3600) / 60), 'minute'], [s % 60, 'second']]
+      .filter(function (p) { return p[0]; })
+      .map(function (p) { return p[0] + ' ' + p[1] + (p[0] === 1 ? '' : 's'); }).join(' ') || '0 seconds';
+  }
+
   function init(el) {
     var toggle = el.querySelector('button');
     var seek = el.querySelector('.seek');
@@ -40,6 +48,9 @@
       var pct = max ? (parseFloat(input.value) / max) * 100 : 0;
       input.style.setProperty('--fill', pct + '%');
     }
+
+    function speakSeek() { seek.setAttribute('aria-valuetext', spoken(seek.value)); }
+    function speakVolume() { volume.setAttribute('aria-valuetext', Math.round(volume.value * 100) + ' percent'); }
 
     function streamUrl() {
       if (!source) {
@@ -91,6 +102,7 @@
     audio.addEventListener('timeupdate', function () {
       current.textContent = clock(audio.currentTime);
       if (!dragging) { seek.value = String(Math.floor(audio.currentTime)); fill(seek); }
+      if (document.activeElement !== seek) speakSeek();   // not every second while it is selected
     });
     audio.addEventListener('error', function () {
       if (audio.src) say('The recording could not be loaded.');
@@ -101,6 +113,7 @@
       dragging = true;
       current.textContent = clock(parseFloat(seek.value));
       fill(seek);
+      speakSeek();
     });
     seek.addEventListener('change', function () {
       dragging = false;
@@ -109,7 +122,10 @@
     volume.addEventListener('input', function () {
       audio.volume = parseFloat(volume.value);
       fill(volume);
+      speakVolume();
     });
+    speakSeek();
+    speakVolume();
     fill(volume);
     fill(seek);
   }
