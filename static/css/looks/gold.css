@@ -68,7 +68,7 @@ section h2, :where(#all-shows, #sent) h2 { font-weight: 700; font-size: 38px; li
 [data-page="home"] article > header::before, [data-page="home"] article > header::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; }
 [data-page="home"] article > header::before { mix-blend-mode: soft-light; background: radial-gradient(circle at var(--x) var(--y), #ffe6a6 0 120px, #0000 320px); }
 [data-page="home"] article > header::after { background: radial-gradient(circle at var(--x) var(--y), #0000 0 150px, #050302a8 300px, #050302e0 460px); }
-@keyframes spotlight { from { --x: 88%; --y: 34%; } }
+@keyframes spotlight { from { --x: 88%; --y: 34%; } }   /* from the On Air sign to 70% 42%, the values above: the actress's face */
 @media (prefers-reduced-motion: reduce) {
   [data-page="home"] article > header { animation: none; }
 }
