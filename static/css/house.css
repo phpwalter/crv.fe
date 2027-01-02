@@ -467,13 +467,12 @@
   thead th { padding-block: 4px; border: 0; font-size: 15px; font-weight: 400; color: var(--dim); }
   [data-page="episode"] section small { color: var(--dim); }
   #characters dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 60px; }
-  #characters dl div { padding: 10px 0; border-top: 1px solid var(--line); }
+  #characters dl div { padding: 7px 0; }
   #characters dt { font-weight: 700; }
   #characters [data-named="no"] dt { font-weight: 400; }
   #characters dd { color: var(--dim); }
   /* On an episode's page the names stand apart by space alone. */
   [data-page="episode"] :is(#cast, #crew) :is(td, th) { padding-block: 5px; border: 0; }
-  [data-page="episode"] #characters dl div { padding: 7px 0; border: 0; }
   [data-page="episode"] #sources span { font-size: 15px; color: var(--dim); }
   .neighbors { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; align-items: center; margin: 30px var(--side) 0; padding: 14px 0; border-top: 1px solid var(--line); }
   .neighbors a { grid-row: 1; padding: 9px 0; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
