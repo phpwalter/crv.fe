@@ -138,6 +138,7 @@
     };
     box.addEventListener('input', () => { limit = PAGE; draw(); });
     buttons.forEach((b) => b.addEventListener('click', () => { only = b.dataset.have; limit = PAGE; press(buttons, b); draw(); }));
+    box.value = new URLSearchParams(location.search).get('find') || '';   // an episode's page links to its serial this way
     bar.hidden = false;
     draw();
   }

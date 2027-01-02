@@ -410,6 +410,7 @@
   .series { font-weight: 700; }
   .series a { display: inline-block; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
   .part { margin-top: 8px; }
+  .part a { padding: 4px 0; text-decoration: underline; text-underline-offset: 4px; }
   article > header dl { margin-bottom: 22px; }
   article > header dl a { text-decoration: underline; text-underline-offset: 4px; }
   article > header dd small { display: block; font-weight: 400; color: var(--dim); }
