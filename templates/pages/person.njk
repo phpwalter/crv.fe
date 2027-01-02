@@ -69,7 +69,7 @@
             {% for e in l.rows %}
             <tr>
               <td>{{ e.number if e.number else '' }}</td>
-              <td><a href="{{ e.href }}">{{ e.title or 'Untitled' }}</a>{% if e.parts > 1 %} <small>{{ e.parts }} parts</small>{% endif %}</td>
+              <td><a href="{{ e.href }}">{{ e.title or 'Untitled' }}</a>{% if e.parts > 1 %} <small>{{ e.parts }} episodes</small>{% endif %}</td>
               <td>{% if e.datetime %}<time datetime="{{ e.datetime }}">{{ e.date }}</time>{% else %}{{ e.date }}{% endif %}</td>
               <td>{% for c in e.credits %}<p>{{ c.role }}{% if c.characters.length %}, as {{ c.characters | join(', ') }}{% endif %}{% if c.creditedAs %} <small>(credited as {{ c.creditedAs }})</small>{% endif %}</p>{% endfor %}</td>
             </tr>

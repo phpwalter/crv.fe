@@ -36,7 +36,7 @@
       <h2 id="featured-title"><a href="{{ ft.href }}">{{ ft.title }}</a></h2>
       {% if ft.date %}<p class="date"><time datetime="{{ ft.datetime }}">{{ ft.date }}</time></p>{% endif %}
       {% if ft.teaser %}<p class="teaser">{{ ft.teaser }}</p>{% endif %}
-      {% if ft.part1 %}<p class="parts"><a href="{{ ft.part1.href }}">Part 1: {{ ft.part1.title }}</a> · {{ ft.count }}</p>{% endif %}
+      {% if ft.part1 %}<p class="parts"><a href="{{ ft.part1.href }}">Episode 1: {{ ft.part1.title }}</a> · {{ ft.count }}</p>{% endif %}
       {{ player(ft.player, ft.title, 'No recording yet') }}
     </section>
     {% endif %}

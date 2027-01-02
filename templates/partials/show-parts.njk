@@ -12,7 +12,7 @@
   {% if e.listen %}<span class="plays-here">Plays here.</span>{% endif %}
   <span class="number">{{ e.episode_number or '' }}</span>
   <cite>{{ e.title or 'Untitled' }}</cite>
-  {% if e.arc_title and not e.partInTitle %}<span class="serial">{{ e.arc_title }}{% if e.arc_part %}, part {{ e.arc_part }}{% endif %}</span>{% endif %}
+  {% if e.arc_title and not e.partInTitle %}<span class="serial">{{ e.arc_title }}{% if e.arc_part %}, episode {{ e.arc_part }}{% endif %}</span>{% endif %}
   {% if e.date %}<time datetime="{{ e.datetime }}">{{ e.date }}</time>{% endif %}
   {% if e.status or e.plays %}<small>{% if e.status %}<span class="status">{{ e.status }}</span>{% endif %}{% if e.plays %}<span class="plays">{{ ', ' if e.status }}{{ e.plays }} plays</span>{% endif %}</small>{% endif %}
 </a></li>

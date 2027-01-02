@@ -31,14 +31,14 @@
 
   {% elif s.kind == 'serial' %}
   <section id="parts" aria-labelledby="parts-title">
-    <h2 id="parts-title">Parts</h2>
+    <h2 id="parts-title">Episodes</h2>
     <ol>
       {% for p in s.parts %}
       <li>
-        <p class="number">Part {{ p.part }}</p>
+        <p class="number">Episode {{ p.part }}</p>
         <h3><a href="{{ p.href }}">{{ p.chapter or p.title }}</a></h3>
         {% if p.synopsis %}<p class="teaser">{{ p.synopsis }}</p>{% endif %}
-        <p class="episode">Episode {{ p.number }}</p>
+        <p class="episode">No. {{ p.number }} in the show</p>
       </li>
       {% endfor %}
     </ol>

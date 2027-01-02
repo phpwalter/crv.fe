@@ -973,7 +973,7 @@
   #in-this-show a:hover:not([aria-current]) { --tint: color-mix(in srgb, var(--go) 32%, #0000); background: var(--tint); }
   #in-this-show a:hover:not([aria-current], :focus-visible) { box-shadow: -8px 0 var(--tint), 8px 0 var(--tint); }   /* room at the sides without moving anything */
   :is(#story-list, #parts) li { padding: 14px 0; border-top: 1px solid var(--line); }
-  #parts li { display: grid; grid-template-columns: 90px minmax(0, 1fr); column-gap: 18px; }
+  #parts li { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 18px; }
   #parts li > :not(.number) { grid-column: 2; }
   #parts :is(.number, .episode) { color: var(--dim); }
   .first-heard > ul { columns: 3 260px; column-gap: 30px; }
@@ -988,7 +988,7 @@
     #in-this-show { margin-top: 6px; margin-inline: 0; }
     #in-this-show ul { flex-wrap: nowrap; gap: 18px; padding: 0 var(--side); overflow-x: auto; scrollbar-width: none; }
     #in-this-show a { flex: none; padding: 11px 0 8px; font-size: 16px; }
-    #parts li { grid-template-columns: 52px minmax(0, 1fr); column-gap: 8px; padding: 8px 0; }
+    #parts li { grid-template-columns: 68px minmax(0, 1fr); column-gap: 8px; padding: 8px 0; }
     #parts .episode { display: none; }
     header > .backdrop { display: none; }
     .first-heard > ul { columns: 1; }
