@@ -1002,7 +1002,7 @@
     [data-page] article > header:has(> .backdrop) { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: auto minmax(0, 1fr); column-gap: 36px; margin: 0; padding: 30px var(--side) 76px; }
     [data-page] article > header > .backdrop { position: absolute; z-index: -1; inset: -8px; margin: 0; }
     [data-page] article > header > .backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; border: 0; }
-    .backdrop::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--shade) 35%, #0000); }
+    .backdrop::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--shade) 67.5%, #0000); }
     [data-page] article > header > .backdrop ~ .banner img { width: 500px; filter: drop-shadow(0 10px 22px #000a); }
     [data-page] article > header > .backdrop ~ .portrait img { box-sizing: border-box; width: 176px; border: 4px solid var(--go); border-radius: 50%; }
     .backdrop ~ :is(h1, .intro, .show-link) { text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 14px #000, 0 0 24px #000; }
