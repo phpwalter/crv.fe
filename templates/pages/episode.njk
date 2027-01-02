@@ -26,7 +26,7 @@
     <a class="cover" href="{{ cover.href }}">{% if cover.img %}<img src="{{ cover.img.src }}" srcset="{{ cover.img.srcset }}" sizes="240px" width="{{ cover.img.width }}" height="{{ cover.img.height }}" alt="{{ cover.alt }}">{% else %}{{ show.title }}{% endif %}</a>
     <p class="series"><a href="/shows/{{ show.slug }}/">{{ show.title }}</a>{% if episode.number != null %} · {{ "No. " ~ episode.number ~ " in the show" if episode.arc else "Episode " ~ episode.number }}{% endif %}</p>
     <h1>{{ episode.label }}</h1>
-    {% if episode.arc %}<p class="part">Episode {{ episode.arc.part }}{% if episode.arc.of %} of {{ episode.arc.of }}{% endif %}{% if episode.arc.href %} · <a href="{{ episode.arc.href }}">All episodes of <cite>{{ episode.arc.title }}</cite></a>{% else %} of <cite>{{ episode.arc.title }}</cite>{% endif %}</p>{% endif %}
+    {% if episode.arc %}<p class="part">Episode {{ episode.arc.part }}{% if episode.arc.of %} of {{ episode.arc.of }}{% endif %}{% if episode.arc.href %} · <a href="{{ episode.arc.href }}"><cite>{{ episode.arc.title }}</cite></a>{% else %} of <cite>{{ episode.arc.title }}</cite>{% endif %}</p>{% endif %}
 
     {# The player plays where a working stream exists (js/player.js) and says why where not. #}
     {{ player(episode.player, episode.label, episode.off) }}
